@@ -1,425 +1,302 @@
 {
-  "scanTime": "2026-12-06 12:19:15 UTC",
-  "totalMatched": 31,
+  "scanTime": "2026-12-07 13:57:22 UTC",
+  "totalMatched": 36,
   "productsMonitored": 147,
   "tierCounts": {
-    "0": 3,
-    "1": 2,
-    "2": 18,
-    "3": 8
+    "0": 4,
+    "1": 8,
+    "2": 2,
+    "3": 22
   },
   "vulnerabilities": [
     {
-      "id": "CVE-2026-144988",
-      "description": "A vulnerability has been found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This affects the function Form_Login of the file /bin/lighttpd. The manipulation of the argument authCode leads to improper authentication. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used.",
+      "id": "CVE-2026-145810",
+      "description": "NebulaGraph through 3.8.0 contains a missing authentication vulnerability in the metad Thrift MetaService that allows unauthenticated attackers to invoke user and role management RPCs. Attackers with network access to the metad port can list unsalted MD5 password hashes, create accounts, grant GOD roles, and reset passwords to take full control of all graph spaces.",
       "cvss": {
-        "score": 10.0,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "score": 9.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "severity": "CRITICAL"
       },
       "tier": 0,
       "matchedProducts": [
-        "Apache HTTP Server"
+        "ESET"
       ],
       "references": [
-        "https://vuldb.com/cve/CVE-2026-144988",
-        "https://vuldb.com/submit/1097351",
-        "https://vuldb.com/vuln/449766",
-        "https://vuldb.com/vuln/449766/cti",
-        "https://www.appattic.com/cyber/advisories/aa-2026-001"
+        "https://github.com/vesoft-inc/nebula/blob/v3.8.0/src/meta/processors/user/AuthenticationProcessor.cpp#L130-L160",
+        "https://github.com/vesoft-inc/nebula/blob/v3.8.0/src/meta/processors/user/AuthenticationProcessor.cpp#L15-L44",
+        "https://github.com/vesoft-inc/nebula/blob/v3.8.0/src/meta/processors/user/AuthenticationProcessor.cpp#L262-L287",
+        "https://www.vulncheck.com/advisories/nebulagraph-through-3.8.0-missing-authentication-in-metad-user-management-rpcs"
       ],
-      "published": "2026-12-05T16:18:27.787"
+      "published": "2026-12-06T19:16:56.987"
     },
     {
-      "id": "CVE-2026-145615",
-      "description": "Snipe-IT before 8.8.0 ships an insecure default configuration in config/trustedproxy.php that trusts all proxy IP addresses and all proxy-related HTTP headers, allowing source IP address spoofing. Remote unauthenticated attackers can send forged headers such as X-Forwarded-For to bypass login rate-limits, password reset limits, and other IP-based restrictions, or to obscure their real IP address.",
+      "id": "CVE-2026-142118",
+      "description": "ONLYOFFICE Workspace versions 12.8.0 and earlier use a shared default key to sign authentication tokens. An unauthenticated remote attacker who knows this key can forge authentication tokens and obtain administrator-level access to the Workspace portal.",
       "cvss": {
-        "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-        "severity": "MEDIUM"
+        "score": 9.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "CRITICAL"
+      },
+      "tier": 0,
+      "matchedProducts": [
+        "ONLYOFFICE"
+      ],
+      "references": [
+        "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+      ],
+      "published": "2026-12-07T09:18:44.847"
+    },
+    {
+      "id": "CVE-2026-142119",
+      "description": "ONLYOFFICE Workspace versions 12.8 and earlier running on Mono do not validate the integrity of ViewState data on the affected authentication page. An unauthenticated remote attacker can exploit this weakness to execute arbitrary commands with the privileges of the ONLYOFFICE service account.",
+      "cvss": {
+        "score": 9.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "CRITICAL"
+      },
+      "tier": 0,
+      "matchedProducts": [
+        "ONLYOFFICE"
+      ],
+      "references": [
+        "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+      ],
+      "published": "2026-12-07T09:18:45.063"
+    },
+    {
+      "id": "CVE-2026-145649",
+      "description": "JeecgBoot before 3.9.6 fails to limit verification attempts for the 6-digit SMS code in the anonymous password-reset flow, allowing unauthenticated attackers to brute force reset codes. Attackers knowing a victim's username and phone number can submit unlimited smscode guesses to /sys/user/passwordChange within the 600-second window to reset passwords and take over administrator accounts.",
+      "cvss": {
+        "score": 7.4,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "severity": "HIGH"
       },
       "tier": 0,
       "matchedProducts": [
         "ESET"
       ],
       "references": [
-        "https://github.com/grokability/snipe-it/security/advisories/GHSA-4p5q-926j-f3px",
-        "https://www.vulncheck.com/advisories/snipe-it-before-8.8.0-insecure-default-trusted-proxy-configuration"
+        "https://github.com/jeecgboot/JeecgBoot/blob/v3.9.5/jeecg-boot/jeecg-module-system/jeecg-system-biz/src/main/java/org/jeecg/modules/system/controller/SysUserController.java#L1343-L1383",
+        "https://github.com/jeecgboot/JeecgBoot/commit/22666de2ce01512c212ec26e68a4df0222b3dc76",
+        "https://github.com/jeecgboot/JeecgBoot/releases/tag/v3.9.6",
+        "https://www.vulncheck.com/advisories/jeecgboot-before-3.9.6-password-reset-sms-code-brute-force-via-passwordchange"
       ],
-      "published": "2026-12-06T01:18:16.787"
+      "published": "2026-12-06T15:16:42.500"
     },
     {
-      "id": "CVE-2026-145663",
-      "description": "RabbitMQ Server 3.13.0 before 3.13.19, 4.0.0 before 4.0.24, 4.1.0 before 4.1.15, 4.2.0 before 4.2.10, and 4.3.0 before 4.3.5 does not enforce the 64KB unauthenticated STOMP frame size limit, because rabbit_stomp_reader applies the 4MB limit to all connections. Unauthenticated remote attackers can open many STOMP connections sending 4MB frames to exhaust server memory.",
-      "cvss": {
-        "score": 3.7,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
-        "severity": "LOW"
-      },
-      "tier": 0,
-      "matchedProducts": [
-        "RabbitMQ"
-      ],
-      "references": [
-        "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-6xpg-rfmh-grhq",
-        "https://www.vulncheck.com/advisories/rabbitmq-server-3.13.0-before-3.13.19-stomp-pre-authentication-frame-size-limit-bypass"
-      ],
-      "published": "2026-12-06T01:18:29.587"
-    },
-    {
-      "id": "CVE-2026-136104",
-      "description": "Deserialization of Untrusted Data vulnerability in ServMask, Inc All-in-One WP Migration all-in-one-wp-migration allows Object Injection.This issue affects All-in-One WP Migration: from n/a before 7.114.",
+      "id": "CVE-2026-142121",
+      "description": "ONLYOFFICE Workspace Docker deployments version 12.8 and earlier allow the onlyoffice service account to execute service-management commands with excessive passwordless sudo privileges. A local attacker with access to this account can escalate privileges to root inside the container.",
       "cvss": {
         "score": 8.8,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
         "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "ONLYOFFICE"
+      ],
+      "references": [
+        "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+      ],
+      "published": "2026-12-07T09:18:45.230"
+    },
+    {
+      "id": "CVE-2026-145762",
+      "description": "A vulnerability was found in Brainstorm Force SureMembers Plugin up to 1.4.1 on WordPress. Affected by this issue is the function Template_Redirect::processed_content of the file inc/template-redirect.php of the component Content Handler. The manipulation results in improper access controls. The attack can be launched remotely. Upgrading to version 1.4.3 can resolve this issue. It is recommended to upgrade the affected component. The vendor was contacted early, responded in a very professional m",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "MEDIUM"
       },
       "tier": 1,
       "matchedProducts": [
         "WordPress"
       ],
       "references": [
-        "https://patchstack.com/database/wordpress/plugin/all-in-one-wp-migration/vulnerability/wordpress-all-in-one-wp-migration-plugin-7-114-php-object-injection-vulnerability?_s_id=cve"
+        "https://github.com/geo-chen/oss/blob/main/SureMember.md",
+        "https://suremembers.com/whats-new/#suremembers-core-1-4-3-important-security-update",
+        "https://vuldb.com/cve/CVE-2026-145762",
+        "https://vuldb.com/submit/1066877",
+        "https://vuldb.com/vuln/450793"
       ],
-      "published": "2026-12-06T09:18:36.727"
+      "published": "2026-12-06T23:17:02.940"
     },
     {
-      "id": "CVE-2026-145575",
-      "description": "HAXcms Node.js 25.0.0 before 26.11.0 contains a stored cross-site scripting vulnerability that allows authenticated users with media upload permission to bypass the files/ HTML download guard using percent-encoded paths. Attackers can upload an HTML file containing script and send victims links like /files/evil%2ehtml, which are served inline as text/html, executing script in the HAXcms origin with the victim's session context.",
+      "id": "CVE-2026-107468",
+      "description": "The RFC 6528 initial sequence number (ISN) generator in the Zephyr TCP stack (subsys/net/ip/tcp.c, tcpv4_init_isn() / tcpv6_init_isn()) asked psa_hash_compute() for a SHA-256 digest into a 16-byte buffer and ignored the return status. SHA-256 needs 32 bytes, so the call always failed with PSA_ERROR_BUFFER_TOO_SMALL. With the built-in Mbed TLS / TF-PSA-Crypto driver, the output buffer is filled with '!' on failure, so the keyed hash term was the constant 0x21212121. With other PSA drivers the ter",
       "cvss": {
-        "score": 5.4,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+        "score": 4.8,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
         "severity": "MEDIUM"
       },
       "tier": 1,
       "matchedProducts": [
-        "Node.js"
+        "ESET"
       ],
       "references": [
-        "https://github.com/haxtheweb/haxcms-nodejs/blob/v26.8.1/src/app.js#L897-L902",
-        "https://github.com/haxtheweb/haxcms-nodejs/commit/15cb9613e0f24ed09b47ca4bd978a13e6c018684",
-        "https://github.com/haxtheweb/haxcms-nodejs/commit/24775b35d125f417d11c716d4bb023c091eda5e0",
-        "https://github.com/haxtheweb/haxcms-nodejs/releases/tag/v26.11.0",
-        "https://github.com/haxtheweb/issues/security/advisories/GHSA-2v95-f3j5-3cpp"
+        "https://github.com/zephyrproject-rtos/zephyr/commit/f98adb866fc0b75a21dc649d0c1f31b389ac7eaf",
+        "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-vrhm-4557-8r42"
       ],
-      "published": "2026-12-05T15:17:36.103"
+      "published": "2026-12-06T16:17:53.420"
     },
     {
-      "id": "CVE-2026-138496",
-      "description": "Missing Authorization vulnerability in PluginUs.Net MDTF wp-meta-data-filter-and-taxonomy-filter allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects MDTF: from n/a before 1.4.3.",
+      "id": "CVE-2026-143472",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ni40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam\n\nTemporary Tx rings built by i40e_set_ringparam() while resizing\ndescriptor counts are shallow struct copies of the live vsi->tx_rings[]\nentries, so they retain the same ring->netdev and ring->queue_index as\nthe live ring they are staged to replace.\n\nIf an error path frees one of these clones with\ni40e_free_tx_resources() before i40e_down() has run",
       "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "severity": "HIGH"
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
       },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-meta-data-filter-and-taxonomy-filter/vulnerability/wordpress-mdtf-plugin-1-4-3-broken-access-control-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T13:18:14.813"
-    },
-    {
-      "id": "CVE-2026-145555",
-      "description": "ProFTPD 1.3.6rc1 through 1.3.9f and 1.3.10rc1 through 1.3.10rc6 contains a login timeout bypass vulnerability in modules/mod_auth.c that allows unauthenticated attackers to evade TimeoutLogin by sending repeated HOST commands. Attackers can periodically switch between name-based virtual hosts to reset the login timer, holding server processes open indefinitely and preventing mod_ban login-timeout events.",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
+      "tier": 1,
       "matchedProducts": [
         "ESET"
       ],
       "references": [
-        "https://github.com/proftpd/proftpd/blob/d06d978448e2f58007873f30ac14ce74873b00ae/modules/mod_auth.c#L237-L242",
-        "https://github.com/proftpd/proftpd/commit/2fb9acc6c32a1dac6fa787e9d9f7cef60db71cf3",
-        "https://github.com/proftpd/proftpd/commit/69dda27195e61d39183ba5669abd0a19d2960d2b",
-        "https://github.com/proftpd/proftpd/pull/2532",
-        "https://www.vulncheck.com/advisories/proftpd-1.3-6rc1-through-1.3-9f-and-1.3-10rc6-timeoutlogin-bypass-via-host"
+        "https://git.kernel.org/stable/c/2a4cdc0bf6229fe87b601d6812682e68c94a2e0e",
+        "https://git.kernel.org/stable/c/a7cd7650d10dae35d4aeace96caaeddfb037effe",
+        "https://git.kernel.org/stable/c/e3916fa03f4d300be91468a7b7a608d38b6b3277"
       ],
-      "published": "2026-12-05T14:17:18.377"
+      "published": "2026-12-07T02:18:14.913"
     },
     {
-      "id": "CVE-2026-145602",
-      "description": "SiYuan from 3.8.10 before 3.8.12 contains a DOM-based cross-site scripting vulnerability in AgentSessionPanel.ts, where model-generated session titles are inserted into an aria-label without escaping double quotes. Attackers can use prompt injection in a document to make the model return a title carrying an event handler, executing script and, on desktop, OS-level code via Node.js when the user hovers the session row.",
+      "id": "CVE-2026-143537",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nocfs2: advance locking_state through the live cursor\n\nlocking_state copies each lock resource under ocfs2_dlm_tracking_lock so\nits containing inode or quota object can be freed during the dump.  The\ncopied l_debug_list pointers do not have that lifetime protection.  Yet\nocfs2_dlm_seq_next() follows them to find the next record.\n\nRemounting read-only can free a quota-info object while a debugfs read is\nbetween the snapshot and t",
       "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
       },
-      "tier": 2,
+      "tier": 1,
       "matchedProducts": [
-        "Node.js"
+        "Ubuntu"
       ],
       "references": [
-        "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-w76m-fh7h-34m6",
-        "https://www.vulncheck.com/advisories/siyuan-3.8.10-before-3.8.12-dom-xss-via-ai-agent-session-title"
+        "https://git.kernel.org/stable/c/2422497bb5a8ad2e387afa55fb77b08031663124",
+        "https://git.kernel.org/stable/c/77febc9305075a62f1969079aa0afc6340ea6e96",
+        "https://git.kernel.org/stable/c/7bf1802ec5f9a1677141656de3314a763216a7c9",
+        "https://git.kernel.org/stable/c/940752bfa9b86c7c7399a40a1b3e5be1768ee97c",
+        "https://git.kernel.org/stable/c/ac3146bad3bb17aedc9cfb1504ead9aa33a8321b"
       ],
-      "published": "2026-12-06T01:18:14.450"
+      "published": "2026-12-07T02:18:23.527"
     },
     {
-      "id": "CVE-2026-145667",
-      "description": "pyLoad (pyload-ng) before 0.5.0b3.dev102 preserves setuid/setgid mode bits on extracted regular files because UnTar._safe_extractall calls tarfile.extractall without a filter argument, which defaults to fully_trusted on Python 3.9-3.13. Attackers can deliver a crafted tar download that ExtractArchive extracts with setuid intact, leaving a setuid-root binary on root-run instances that enables local privilege escalation.",
+      "id": "CVE-2026-143636",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/vmwgfx: keep cursor mappings and pins with each plane state\n\nCursor plane states duplicate the user object reference without acquiring\nits mapping or pin. Preparing the duplicated state nevertheless unmaps\nthat object, and only pins the new buffer if it is not already pinned.\nCleanup of an older state can therefore remove a mapping or pin still\nneeded by another cursor commit. Repeated cursor updates from KMS clients\ncan th",
       "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
       },
-      "tier": 2,
-      "matchedProducts": [
-        "Python"
-      ],
-      "references": [
-        "https://github.com/pyload/pyload/security/advisories/GHSA-5jwq-cx34-fx6v",
-        "https://www.vulncheck.com/advisories/pyload-before-0.5-0b3-dev102-privilege-escalation-via-tar-setuid-bit-preservation"
-      ],
-      "published": "2026-12-06T01:18:30.360"
-    },
-    {
-      "id": "CVE-2026-136032",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Premio Quick 301 Redirects for WordPress quick-301-redirects allows Reflected XSS.This issue affects Quick 301 Redirects for WordPress: from n/a through 1.1.8.",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/quick-301-redirects/vulnerability/wordpress-quick-301-redirects-for-wordpress-plugin-1-1-8-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T13:18:07.857"
-    },
-    {
-      "id": "CVE-2026-136045",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Nks wordpress vertical image slider plugin wp-vertical-image-slider allows Stored XSS.This issue affects wordpress vertical image slider plugin: from n/a before 1.3.20.",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-vertical-image-slider/vulnerability/wordpress-wordpress-vertical-image-slider-plugin-plugin-1-3-20-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T13:18:08.217"
-    },
-    {
-      "id": "CVE-2026-136062",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Roland Murg WP Booking System wp-booking-system allows Reflected XSS.This issue affects WP Booking System: from n/a before 2.1.0.10.",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-booking-system/vulnerability/wordpress-wp-booking-system-plugin-2-1-0-10-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T13:18:08.477"
-    },
-    {
-      "id": "CVE-2026-138123",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in MailUp MailUp for WordPress &#8211; Email and Newsletter Subscription Form mailup-email-and-newsletter-subscription-form allows Stored XSS.This issue affects MailUp for WordPress &#8211; Email and Newsletter Subscription Form: from n/a before 1.3.0.",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/mailup-email-and-newsletter-subscription-form/vulnerability/wordpress-mailup-for-wordpress-email-and-newsletter-subscription-form-plugin-1-3-0-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T13:18:12.120"
-    },
-    {
-      "id": "CVE-2026-138125",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in LuckyWP LuckyWP Table of Contents luckywp-table-of-contents allows Stored XSS.This issue affects LuckyWP Table of Contents: from n/a before 2.1.15.",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/luckywp-table-of-contents/vulnerability/wordpress-luckywp-table-of-contents-plugin-2-1-15-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T13:18:12.473"
-    },
-    {
-      "id": "CVE-2026-138126",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Delight Star Inc. WP Associate Post R2 wp-associate-post-r2 allows Reflected XSS.This issue affects WP Associate Post R2: from n/a before 5.0.3.",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-associate-post-r2/vulnerability/wordpress-wp-associate-post-r2-plugin-5-0-3-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T13:18:12.650"
-    },
-    {
-      "id": "CVE-2026-138544",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Travel Engine WP Travel Engine wp-travel-engine allows Stored XSS.This issue affects WP Travel Engine: from n/a through 6.9.1.",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-travel-engine/vulnerability/wordpress-wp-travel-engine-plugin-6-9-1-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T13:18:17.113"
-    },
-    {
-      "id": "CVE-2026-134721",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in properfraction ProfilePress wp-user-avatar allows Stored XSS.This issue affects ProfilePress: from n/a before 4.18.2.",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-user-avatar/vulnerability/wordpress-profilepress-plugin-4-18-2-cross-site-scripting-xss-vulnerability-2?_s_id=cve"
-      ],
-      "published": "2026-12-05T14:17:09.567"
-    },
-    {
-      "id": "CVE-2026-135940",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Alimir WP ULike wp-ulike allows Stored XSS.This issue affects WP ULike: from n/a through 5.2.6.1.",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-ulike/vulnerability/wordpress-wp-ulike-plugin-5-2-6-1-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T14:17:10.660"
-    },
-    {
-      "id": "CVE-2026-136015",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in HamidReza Yazdani Parsi Date wp-parsidate allows Stored XSS.This issue affects Parsi Date: from n/a before 6.6.",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-parsidate/vulnerability/wordpress-parsi-date-plugin-6-6-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T14:17:11.713"
-    },
-    {
-      "id": "CVE-2026-134722",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in properfraction ProfilePress wp-user-avatar allows Stored XSS.This issue affects ProfilePress: from n/a before 4.18.2.",
-      "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-user-avatar/vulnerability/wordpress-profilepress-plugin-4-18-2-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T13:18:05.067"
-    },
-    {
-      "id": "CVE-2026-135944",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WordPress.org Desktop Mode desktop-mode allows Stored XSS.This issue affects Desktop Mode: from n/a before 1.1.22.",
-      "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/desktop-mode/vulnerability/wordpress-desktop-mode-plugin-1-1-22-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T13:18:06.060"
-    },
-    {
-      "id": "CVE-2026-138469",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Acato WP REST Cache wp-rest-cache allows Code Injection.This issue affects WP REST Cache: from n/a before 2026.4.5.",
-      "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-rest-cache/vulnerability/wordpress-wp-rest-cache-plugin-2026-4-5-content-injection-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-05T14:17:14.710"
-    },
-    {
-      "id": "CVE-2026-145644",
-      "description": "Snipe-IT before 8.8.0 contains an authorization flaw in UsersController sendPasswordReset() that performs only a class-level permission check without verifying access to the target user, allowing company-scoped administrators to act on users in other companies. Attackers can submit an out-of-company user ID to POST /users/{id}/password to disclose that user's email address, confirm their existence, and trigger unsolicited password-reset emails.",
-      "cvss": {
-        "score": 5.4,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
+      "tier": 1,
       "matchedProducts": [
         "ESET"
       ],
       "references": [
-        "https://github.com/grokability/snipe-it/security/advisories/GHSA-cf5r-v839-wvv2",
-        "https://www.vulncheck.com/advisories/snipe-it-before-8.8.0-cross-company-info-disclosure-via-password-reset-endpoint"
+        "https://git.kernel.org/stable/c/556271f0ade9d3f1ed0a386f29d3363be294c1fc",
+        "https://git.kernel.org/stable/c/85fd18d90777bd5fe28f4e1fde2abe1d1ead8b35",
+        "https://git.kernel.org/stable/c/b1cf62e367349ea5be71b04a76c79aceead40555"
       ],
-      "published": "2026-12-06T01:18:26.030"
+      "published": "2026-12-07T02:18:35.387"
     },
     {
-      "id": "CVE-2026-104640",
-      "description": "The Gutenberg Block Editor Toolkit  WordPress plugin through 1.40.6 does not validate a user-supplied URL before using it in a server-side HTTP request and returns the response to the caller, allowing users with the Contributor role and above to perform SSRF attacks against internal services.",
+      "id": "CVE-2026-143743",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: clear skb->mac_len in skb_unset_mac_header()\n\nskb_unset_mac_header() marks the mac header as unset but leaves\nskb->mac_len alone, so an skb can end up with no mac header and a\nnon-zero mac_len. Code that uses mac_len to decide whether a mac\nheader is present is then misled.\n\nend_dt_vrf_rcv() (SRv6 End.DT4/End.DT6) unsets the mac header of the\ndecapsulated packet so that the VRF device can rebuild it. The VRF\ndevice only do",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/18b09ab6fc22c63fee8836768062a6621e522eeb",
+        "https://git.kernel.org/stable/c/20562e9947ec7521b5ed76d4cb3271c6faed7394",
+        "https://git.kernel.org/stable/c/4007f8292918eeb1e909437903746102167136d5",
+        "https://git.kernel.org/stable/c/7a505bb0168a132c2a3ab4efff4c6d6474ca3aa1"
+      ],
+      "published": "2026-12-07T02:18:47.207"
+    },
+    {
+      "id": "CVE-2026-145901",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nreset: Fix reset_control leak when put after controller unregister\n\nAfter commit 8c91302a29bc (\"reset: protect struct reset_control with its\nown mutex\"), reset_control_put_internal() returns early if `rcdev` is\nNULL.\n\nWhen a reset controller is unregistered while consumers still hold\nreset_control handles, reset_controller_unregister() sets `rstc->rcdev`\nto NULL.  When consumers later release their handles via\nreset_control_put",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/409dc015c8e5ecff9d9fb5b19c289ca2792b6b17",
+        "https://git.kernel.org/stable/c/f06482ceb314c8dc19f3d084b29c27af237556b5"
+      ],
+      "published": "2026-12-07T02:18:55.460"
+    },
+    {
+      "id": "CVE-2026-146400",
+      "description": "Webmin before 2.680 contains a credential disclosure vulnerability in send_status_webhook in status/monitor.pl that sends stored monitor user and pass values in webhook query strings. Users with only the sched permission can set the webhook URL via save_sched.cgi to a server they control and collect stored HTTP, FTP, LDAP, and MySQL credentials when monitors change state.",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "MySQL"
+      ],
+      "references": [
+        "https://doi.org/10.5281/zenodo.24396540",
+        "https://github.com/webmin/webmin",
+        "https://github.com/webmin/webmin/blob/2.670/status/monitor.pl#L511-L536",
+        "https://github.com/webmin/webmin/blob/2.670/status/save_sched.cgi#L78-L84",
+        "https://github.com/webmin/webmin/commit/8d9055be577e7a94334b0d22405349e144ac0e0d"
+      ],
+      "published": "2026-12-07T03:18:26.720"
+    },
+    {
+      "id": "CVE-2026-144089",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Ahmad WP Job Portal wp-job-portal allows Code Injection.This issue affects WP Job Portal: from n/a before 2.9.3.",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://patchstack.com/database/wordpress/plugin/wp-job-portal/vulnerability/wordpress-wp-job-portal-plugin-2-9-3-content-injection-vulnerability?_s_id=cve"
+      ],
+      "published": "2026-12-07T09:18:47.027"
+    },
+    {
+      "id": "CVE-2026-145804",
+      "description": "Itthinx Affiliates WordPress plugin before 7.2.0 contains a cross-site request forgery vulnerability in Affiliates_Totals::view() that processes action=close_referrals GET requests without nonce verification. Attackers can induce a logged-in administrator to load a crafted URL with step=2 to bulk close affiliate referrals, disrupting referral and payout records.",
+      "cvss": {
+        "score": 4.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://github.com/itthinx/affiliates/blob/7.1.0/lib/core/class-affiliates-totals.php#L50-L69",
+        "https://github.com/itthinx/affiliates/commit/2331607ac23ed39be819d571eac5e4a5a481e657",
+        "https://github.com/itthinx/affiliates/releases/tag/7.2.0",
+        "https://www.vulncheck.com/advisories/itthinx-affiliates-before-7.2.0-csrf-via-close-referrals-action"
+      ],
+      "published": "2026-12-06T15:16:46.153"
+    },
+    {
+      "id": "CVE-2026-143486",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: fireworks: Abort the transaction on a bus reset\n\nWhen snd_efw_transaction_bus_reset() marks a transaction as\nSTATE_BUS_RESET, snd_efw_transaction_run() sleeps and resends the\ncommand, but leaves the state as it is. The response to the resent\ncommand is then ignored, and the next wait returns at once, so the loop\nkeeps resending the command without a retry limit until sending fails.\n\nFireworks devices also accept AV/C comm",
       "cvss": {
         "score": null,
         "vector": null,
@@ -427,16 +304,20 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "WordPress"
+        "ESET"
       ],
       "references": [
-        "https://wpscan.com/vulnerability/dcd2bad3-a033-4253-aa43-172e58a60a1b/"
+        "https://git.kernel.org/stable/c/7119ffe26734a620d97572d4540c8a5f26048721",
+        "https://git.kernel.org/stable/c/8419b1f64d4d3d65556c89161112174503d61a4c",
+        "https://git.kernel.org/stable/c/86a0c7f5bc7f9580ae944d7120e6e05c9db7e473",
+        "https://git.kernel.org/stable/c/890eff85e8a01012e1d3b6c54cba787416331381",
+        "https://git.kernel.org/stable/c/c23d3eb0bf9ebaed04042843e4f47280eb4c8a7f"
       ],
-      "published": "2026-12-06T06:17:13.310"
+      "published": "2026-12-07T02:18:16.480"
     },
     {
-      "id": "CVE-2026-111968",
-      "description": "The Mail Subscribe List WordPress plugin through 2.1.10 does not perform CSRF checks when updating its widget configuration or when importing subscribers, allowing attackers to make a logged-in administrator carry out those actions through a crafted request.",
+      "id": "CVE-2026-143487",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: firewire-lib: Abort the FCP transaction on a bus reset\n\nWhen fcp_bus_reset() marks a transaction as STATE_BUS_RESET,\nfcp_avc_transaction() sleeps and resends the command, but leaves the\nstate as it is. The response to the resent command is then ignored, and\nthe next wait returns at once, so the loop keeps resending the command\nwithout a retry limit until sending fails.\n\nThe AV/C Digital Interface Command Set General Speci",
       "cvss": {
         "score": null,
         "vector": null,
@@ -444,16 +325,20 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "WordPress"
+        "ESET"
       ],
       "references": [
-        "https://wpscan.com/vulnerability/3af21ef4-64ab-4663-b191-1e5c8c2de988/"
+        "https://git.kernel.org/stable/c/4f6e46570d2354dc7157d9741f3b8b88dd46b1f7",
+        "https://git.kernel.org/stable/c/5e8802bf480da76634a8ac929c29af7b7acde615",
+        "https://git.kernel.org/stable/c/67b2ad77221ae90a3cc32a333ca20dda7435ee46",
+        "https://git.kernel.org/stable/c/8c11a0ce6f579d36628459f0b4dd2c91fc104731",
+        "https://git.kernel.org/stable/c/e83c681656f8aa773d091e67adfa5c79e09ad5f3"
       ],
-      "published": "2026-12-06T06:17:14.807"
+      "published": "2026-12-07T02:18:16.593"
     },
     {
-      "id": "CVE-2026-118419",
-      "description": "The WP Directory Kit WordPress plugin before 1.6.5 does not restrict the URL scheme of its Elementor button widgets' links and gives request data precedence over the stored widget configuration, allowing unauthenticated attackers to replace a button's link with a javascript: URI through a cross-site request, leading to Reflected Cross-Site Scripting against any visitor, including an administrator, who then clicks the button.",
+      "id": "CVE-2026-143488",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: gadget: f_uac1_legacy: fix double close of the ALSA devices\n\nf_audio_bind() records that the ALSA files are open in the function\ninstance flag opts->bound, but keeps the file pointers in the\nper-function gaudio card. Its error path calls gaudio_cleanup(), which\ncloses the files without clearing the filp pointers or opts->bound.\nA failed bind does not destroy the usb_function, configfs_composite_bind()\nputs it back on cfg->",
       "cvss": {
         "score": null,
         "vector": null,
@@ -461,16 +346,20 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "WordPress"
+        "ESET"
       ],
       "references": [
-        "https://wpscan.com/vulnerability/7251ce06-ad59-40cf-812f-7a4f07821f09/"
+        "https://git.kernel.org/stable/c/19cf6085961e4a5e219c9c29898c64f8adc5e581",
+        "https://git.kernel.org/stable/c/5356bf71c5a19e5ad717549a6681af11ff8a57a0",
+        "https://git.kernel.org/stable/c/7d2f4c1b2dd96e23063de7dad6adebb755922d19",
+        "https://git.kernel.org/stable/c/abbf6d9e62ce4f414e146e9913ab7cbd09927bd7",
+        "https://git.kernel.org/stable/c/ba4bbac98e65c6998cac4ea2b63baf2159d00a8c"
       ],
-      "published": "2026-12-06T06:17:14.910"
+      "published": "2026-12-07T02:18:16.713"
     },
     {
-      "id": "CVE-2026-119041",
-      "description": "The WP Crowdfunding WordPress plugin through 2.2.2 does not verify that a requested user profile is intended to be public before returning it, allowing unauthenticated attackers to disclose registered users' names and contact details, including email address, phone number, fax, website and biography, by supplying an arbitrary user ID.",
+      "id": "CVE-2026-143524",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: gianfar: clear the pending Rx skb when freeing the Rx ring\n\ngfar_clean_rx_ring() keeps a frame that spans several Rx buffers in\nrx_queue->skb between NAPI polls. When the interface is stopped (close,\nMTU change, reset), free_skb_rx_queue() frees that skb but leaves the\npointer set, and nothing clears it when the rings are set up again.\n\nAfter the restart, gfar_clean_rx_ring() picks up the stale pointer. The\nfirst buffer it",
       "cvss": {
         "score": null,
         "vector": null,
@@ -478,16 +367,20 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "WordPress"
+        "ESET"
       ],
       "references": [
-        "https://wpscan.com/vulnerability/32ff07be-f52e-4ddb-9f34-b8dcea68221b/"
+        "https://git.kernel.org/stable/c/05937a0c18079cf7752cf7344a3d40cce0d2dca5",
+        "https://git.kernel.org/stable/c/0e2aec986ad3ce65d9ec6abcf48ac929c96603d5",
+        "https://git.kernel.org/stable/c/4eeee54b4e4cf8fc2a3ad9c2b5a614cd765a1858",
+        "https://git.kernel.org/stable/c/64404b65a5ffa4c462c53c53bf970ebd1b2b3308",
+        "https://git.kernel.org/stable/c/c35761f43c582460b45429f51be5c2a0f07ed9af"
       ],
-      "published": "2026-12-06T06:17:15.070"
+      "published": "2026-12-07T02:18:21.950"
     },
     {
-      "id": "CVE-2026-128903",
-      "description": "The Social News Center WordPress plugin through 0.0.8 does not have authorisation and CSRF checks when saving its Instagram application credentials, allowing unauthenticated users to overwrite them.",
+      "id": "CVE-2026-143530",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nuserfaultfd: clear uffd state in child PTEs if uffd is released during fork\n\nWith UFFD_FEATURE_EVENT_FORK the userfaultfd context is duplicated for the\nchild process, the child VMAs are registered with the new context, and\nuffd protection state from the parent PTEs is copied into the child.\n\nIf the parent's userfaultfd is released before the fork event is read,\nuserfaultfd_release_new() resets the VMA flags but keeps uffd state",
       "cvss": {
         "score": null,
         "vector": null,
@@ -495,16 +388,18 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "WordPress"
+        "ESET"
       ],
       "references": [
-        "https://wpscan.com/vulnerability/b091942e-443e-4e57-b6fa-2d10f2558be7/"
+        "https://git.kernel.org/stable/c/06238a31afe6543887e57ba5bb0febc89ec00538",
+        "https://git.kernel.org/stable/c/111894c595a078d8481db34f3355e8531990668e",
+        "https://git.kernel.org/stable/c/3c2b6af5d0b596807fb498d11dc6ce7089e34f0b"
       ],
-      "published": "2026-12-06T06:17:15.170"
+      "published": "2026-12-07T02:18:22.683"
     },
     {
-      "id": "CVE-2026-132060",
-      "description": "The Webcomic WordPress plugin through 5.0.8 does not restrict the post statuses that can be requested through one of its AJAX actions available to unauthenticated users, allowing them to retrieve the artwork of draft, pending, scheduled and private comics.",
+      "id": "CVE-2026-143535",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nocfs2: serialize inode journal access with shutdown\n\nThe downconvert thread can run inode cleanup until ocfs2_dlm_shutdown()\nstops it, but unmount shuts down the journal earlier. A final dentry\npost-unlock put can therefore enter ocfs2_clear_inode() while the journal\nis being destroyed.\n\nocfs2_ci_fully_checkpointed() loads osb->journal before taking\ntrans_inc_lock. Journal shutdown neither takes that lock for removal\nnor waits ",
       "cvss": {
         "score": null,
         "vector": null,
@@ -512,16 +407,20 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "WordPress"
+        "Ubuntu"
       ],
       "references": [
-        "https://wpscan.com/vulnerability/77ddb660-9232-46fc-befd-50e7bc4a09c7/"
+        "https://git.kernel.org/stable/c/031c8e4c75d7b7ec6a3106c611cf19c3ed80883b",
+        "https://git.kernel.org/stable/c/33debab82be70a7938cce804aea4c3ccdda8fc6a",
+        "https://git.kernel.org/stable/c/35e7976be6c1219be18001282d2cb89dc7fa61f0",
+        "https://git.kernel.org/stable/c/6de341f3330582dc5139511924ed812983bb96dc",
+        "https://git.kernel.org/stable/c/ebc67db17ae2e576688e02e68ea55b6c50509d46"
       ],
-      "published": "2026-12-06T06:17:15.270"
+      "published": "2026-12-07T02:18:23.257"
     },
     {
-      "id": "CVE-2026-132067",
-      "description": "The Amazon Product in a Post Plugin WordPress plugin through 5.2.2 does not check authorisation or a nonce before deleting a custom button configuration, allowing unauthenticated attackers who know a button's name to delete it.",
+      "id": "CVE-2026-143548",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nring-buffer: Skip remote reader page swap when on tail\n\nWhen the reader page is also the tail, swap should not be permitted or\nit would insert the tail behind the head, breaking the integrity of the\nring buffer. While __rb_get_reader_page() does correctly prevent this\nsituation, the simple_ring_buffer implementation misses it.\n\nOnce the reader catches up with the tail, make\nsimple_ring_buffer_swap_reader_page() return 0. The re",
       "cvss": {
         "score": null,
         "vector": null,
@@ -529,16 +428,17 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "WordPress"
+        "ESET"
       ],
       "references": [
-        "https://wpscan.com/vulnerability/1a7c1e0e-b5bf-4161-9428-9caed30e84af/"
+        "https://git.kernel.org/stable/c/2a6d7231c79ecb0e6a1d4e6549302e0c47175d22",
+        "https://git.kernel.org/stable/c/7ad2c25d3c7d430d3e2001faf08af1a2f6451188"
       ],
-      "published": "2026-12-06T06:17:15.370"
+      "published": "2026-12-07T02:18:24.853"
     },
     {
-      "id": "CVE-2026-13141",
-      "description": "The Hostinger Tools WordPress plugin before 3.0.70 does not exclude a cloud authentication configuration file from its packaged release, leaving it in a publicly accessible directory and allowing unauthenticated users to disclose internal cloud infrastructure identifiers.",
+      "id": "CVE-2026-143583",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nip6mr: prevent info-leak in ip6mr_cache_report()\n\nThe non-WHOLEPKT branch copies the IPv6 header at offset 0 and then\nappends 40 bytes with skb_put(), but the mrt6msg is written at offset 0\nafter skb_reset_transport_header(), so the appended 40 bytes are never\ninitialized.  They hold stale heap contents.\n\nThe report is queued to the mroute6 socket and copied into the\nIP6MRA_CREPORT_PKT netlink attribute, disclosing the stale by",
       "cvss": {
         "score": null,
         "vector": null,
@@ -546,12 +446,263 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "WordPress"
+        "ESET"
       ],
       "references": [
-        "https://wpscan.com/vulnerability/09d3ff4d-0f18-4143-ade3-0fae77363031/"
+        "https://git.kernel.org/stable/c/1557feeb36c2bad014963f61ae66bb70199f3736",
+        "https://git.kernel.org/stable/c/692cd1a07c369bdf7cfbb25af6ee3cc385e2b15c",
+        "https://git.kernel.org/stable/c/718d614ffd319bfe4ad77ee342b0a7f543a2e1b6",
+        "https://git.kernel.org/stable/c/834c792bc900ad5f2d5e3d347654b157c0851251",
+        "https://git.kernel.org/stable/c/90ba03fb8268c31d8e28dc2eb9889f3d51f5cb1b"
       ],
-      "published": "2026-12-06T06:17:15.460"
+      "published": "2026-12-07T02:18:29.293"
+    },
+    {
+      "id": "CVE-2026-143594",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngve: fix RX page refcount overflow from INT_MAX pagecnt_bias\n\ngve's GQI and DQO-QPL RX paths set every RX page's refcount to INT_MAX and\nhand references to the stack by decrementing page_info->pagecnt_bias, to\navoid an atomic op per packet. This leaves no room for anyone else: while\na fresh page's buffer sits in an skb its refcount is already INT_MAX, so a\nsingle get_page() from the stack overflows it to negative.\n\nsplice() of ",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/3946899dbeac2397fdd1727d74a3547d2b13caf3",
+        "https://git.kernel.org/stable/c/4a10fd3d87fb7da767a761bd6031166cac6f97ce",
+        "https://git.kernel.org/stable/c/e980700076e8cbc49860dceb7a3522215b9b27c3"
+      ],
+      "published": "2026-12-07T02:18:30.543"
+    },
+    {
+      "id": "CVE-2026-143609",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfbdev: smscufx: don't free registered framebuffer on probe error\n\nregister_framebuffer() can return an error after the framebuffer has\nalready been installed: do_register_framebuffer() bumps info->count,\ncreates /dev/fbN and stores the fb_info in registered_fb[] before it\nreturns the result of the console takeover, and that takeover may fail.\nufx_usb_probe() treats any error as \"nothing was registered\" and unwinds\nthrough reset",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/447c50bed0bf305fb4b556b63ed08a54153b782a",
+        "https://git.kernel.org/stable/c/5dceb673c7a19238999c1a8503c7859caccb768e",
+        "https://git.kernel.org/stable/c/5f96fb9eecd9a5caa36a76aaf210b57cf18313d1",
+        "https://git.kernel.org/stable/c/8a9bbb11cdafd369f2b031e6fbcf694796fd3905",
+        "https://git.kernel.org/stable/c/9b475df6ac3a4c23bf5b44adf2ac2f3962d20702"
+      ],
+      "published": "2026-12-07T02:18:32.303"
+    },
+    {
+      "id": "CVE-2026-143615",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndma: swiotlb: Properly tear down the default pool on exit\n\nWith CONFIG_SWIOTLB_DYNAMIC enabled, the default memory pool is added to\nthe io_tlb_default_mem.pools RCU list during initialization. When an IOMMU\ntakes over DMA translation, swiotlb_exit() tears the default pool down and\nclears it with memset(), but leaves its node on the pools list. The list\nthen contains a zeroed entry with a NULL next pointer, and any later walk\nof",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/3b748490490ea813a1544b907be7c01a8a855644",
+        "https://git.kernel.org/stable/c/5484fb8735563c4cb8e9fd8a9c62578d73645f51",
+        "https://git.kernel.org/stable/c/7d4a177d0d9bc0ca04caec9293ccb902a853cc47",
+        "https://git.kernel.org/stable/c/9893f37b4b71b68663ca67d781761a2567cfc54f",
+        "https://git.kernel.org/stable/c/e06f2f919e34100e280fd0f97b30645b8532dc48"
+      ],
+      "published": "2026-12-07T02:18:33.043"
+    },
+    {
+      "id": "CVE-2026-143647",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdkfd: Don't reuse a VRAM page that is still referenced\n\nIn svm_migrate_copy_to_vram(), skip VRAM pages with a non-zero refcount\nand leave those pages in system memory for this migration.\n\nWhen an svm_bo is reused, a VRAM page can still be held by an in-flight\nCPU fault (do_swap_page -> svm_migrate_to_ram). Migrating to VRAM then\nre-initializes the page via zone_device_page_init(), resetting its\nrefcount. The fault's late ",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/0ca316d0f9ed79ed44a01c6422c44c7f76c26b5a",
+        "https://git.kernel.org/stable/c/16b4979b346545d9531072a897df64f6437b7c64",
+        "https://git.kernel.org/stable/c/8cd5429d429eced2441173b3306f7e137a4dc31f",
+        "https://git.kernel.org/stable/c/c7f095ca9a985d7c0ce01736842ede5b4cadfbdf"
+      ],
+      "published": "2026-12-07T02:18:36.640"
+    },
+    {
+      "id": "CVE-2026-143656",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amd/display: Take every stream out of self-refresh before a modeset\n\nCommit 3c108046e1d6 (\"drm/amd/display: Add power module on Linux\")\ndropped amdgpu_dm_psr_disable_all() and amdgpu_dm_replay_disable_all()\nfrom amdgpu_dm_commit_streams(). Since then, a modeset only disables\nself-refresh on the CRTCs in the commit, so an eDP on another CRTC stays\nin PSR through dc_commit_streams()\n\nCommit 6ee90e88b976 (\"drm/amd/display: PSR",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/09b6bf1a04cc6bbcbb8bb29fa1e38fa8a9f8d1dc",
+        "https://git.kernel.org/stable/c/ceb420eaa0d97ee8a96e0332db0ea98244ee2969"
+      ],
+      "published": "2026-12-07T02:18:37.677"
+    },
+    {
+      "id": "CVE-2026-143712",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: systemport: restart DIM from the default profile on start\n\nA close or suspend can cancel the pending profile work and leave DIM in\nDIM_APPLY_NEW_PROFILE, where net_dim() does nothing. Adaptive coalescing\nthen stays stuck after the next open or resume. The poll also calls\nnet_dim() after napi_complete_done(), so it can queue new work after\nnapi_disable() has returned.\n\nRun net_dim() before completing NAPI. Reset the DIM sta",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/3951cade6faac886afe41f9f57f906caeb91f7b7",
+        "https://git.kernel.org/stable/c/4edcbf74b9350c3a205e41f0df3d777a3133bbb8",
+        "https://git.kernel.org/stable/c/64eeb829b6c4778eb49f7f3ff8522ab4348384e5",
+        "https://git.kernel.org/stable/c/8197b3e3d51bc04d0d359bc8a5105ca0d548f206",
+        "https://git.kernel.org/stable/c/8e428e263fa4fd3a752db8d9e1e584307f446aae"
+      ],
+      "published": "2026-12-07T02:18:43.760"
+    },
+    {
+      "id": "CVE-2026-143720",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: fix double release of space when cloning compressed inline extent\n\nIn copy_inline_to_page(), if we fail to decompress the inline extent, we\njump to the out_unlock label and release the reserved data and metadata\nspace with a call to btrfs_delalloc_release_space(). However we leave the\nrange in the inode's io_tree marked as delalloc, which was set by\nbtrfs_reset_extent_delalloc(), and that means when someone later clears\n",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/305c3152318658294447802cab5589a676c9ada1",
+        "https://git.kernel.org/stable/c/ecfc41bdf0df835dfbfd7bdcfe57df659bf5a046",
+        "https://git.kernel.org/stable/c/ee020b5f0eb81a86533a16dcaafcee2b97a0f74d"
+      ],
+      "published": "2026-12-07T02:18:44.630"
+    },
+    {
+      "id": "CVE-2026-143746",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: pcm: Fix potential ABBA deadlock at snd_pcm_action_nonatomic()\n\nsnd_pcm_action_nonatomic() is called for PCM PREPARE and other\noperations, and the function takes snd_pcm_buffer_access_lock() of the\ngiven substream (that takes runtime->buffer_mutex internally) at\nfirst, followed by the call of snd_pcm_action_group() that takes\nbuffer_mutex of other substreams in the same link group again.\nRecently Sashiko suggested it may ",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/3d68a8fa138f8899c859d6677c6a9384f2b15f24",
+        "https://git.kernel.org/stable/c/63a09baf3c68844f78a17712e60f873182aacefa",
+        "https://git.kernel.org/stable/c/bedefcbb8a0827e2758d6fc4a0601756eba7c248",
+        "https://git.kernel.org/stable/c/d1b2479a239fc00ac23e7cef26fd6fc6d2efc77b",
+        "https://git.kernel.org/stable/c/f41af1a5f6a98fe06e05580d4e7e4bef63730a03"
+      ],
+      "published": "2026-12-07T02:18:47.577"
+    },
+    {
+      "id": "CVE-2026-143761",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: magicmouse: disable the multitouch work on removal\n\nDuring USB runtime reset-resume, usbhid can call magicmouse_reset_resume()\nwithout serialization against HID driver unbind. The USB interface\nremains bound to usbhid, so this callback can queue msc->work after\nmagicmouse_remove() cancels it. The delayed work can then run after\ndevres frees msc.\n\nUse disable_delayed_work_sync() to drain the work and reject later\nqueueing. ",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/20267b6492234ce3557a0bc4db6b25d3cc888b23",
+        "https://git.kernel.org/stable/c/270bb8c3f413ef1aee3cee268583569a6d59491f",
+        "https://git.kernel.org/stable/c/348597b22005a8f20d267cdcc503a41dcc658acf",
+        "https://git.kernel.org/stable/c/fb69065c3ad3699cded500f51b1d60954107aca9"
+      ],
+      "published": "2026-12-07T02:18:49.433"
+    },
+    {
+      "id": "CVE-2026-145900",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nreset: Fix circular locking dependency in reset_controller_unregister()\n\nreset_control_acquire() and reset_control_put_internal() acquire\n`rcdev->lock` inside the `rstc->srcu` read-side critical section\n(`rstc->srcu` -> `rcdev->lock`).\n\nHowever, reset_controller_unregister() holds `rcdev->lock` while calling\nsynchronize_srcu(&rstc->srcu) (`rcdev->lock` -> `rstc->srcu`), causing a\nlockdep circular locking dependency warning and ",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/166fbb01e43536050db2d6113a4a8f32803007c4",
+        "https://git.kernel.org/stable/c/d1f583c1eab5e4432c7ad48a8abd27cffbc8a549"
+      ],
+      "published": "2026-12-07T02:18:55.363"
+    },
+    {
+      "id": "CVE-2026-135110",
+      "description": "Rejected reason: This CVE has been rejected at Upstream. Ref: https://bugzilla.samba.org/show_bug.cgi?id=16327#c24",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Samba"
+      ],
+      "references": [],
+      "published": "2026-12-07T09:18:42.143"
+    },
+    {
+      "id": "CVE-2026-144738",
+      "description": "Multiple malformed-packet handling vulnerabilities exist in a number of Nokia 7210 SAS OS control-plane protocols (BGP, DNS, FTP, OAM LSP Ping/Trace, OSPF, RADIUS, LLDP-MED, DHCP autoboot). Successful exploitation can result in a denial of service when receiving specifically crafted malformed packets by causing the CPM card to reset",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://www.nokia.com/we-are-nokia/security/product-security-advisory/cve-2026-144738/"
+      ],
+      "published": "2026-12-07T09:18:47.933"
+    },
+    {
+      "id": "CVE-2026-144739",
+      "description": "Multiple malformed-packet handling vulnerabilities exist in a number of Nokia SAR OS control-plane protocols (BGP, FTP, Microwave, Multi-Chassis Firewall, LLDP, LSP Ping/Trace, OSPFv3, PCEP, PIM and SNMP). Successful exploitation can result in a denial of service when receiving specifically crafted malformed packets by causing the CPM card to reset",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://www.nokia.com/we-are-nokia/security/product-security-advisory/cve-2026-144739/"
+      ],
+      "published": "2026-12-07T09:18:48.053"
     }
   ]
 }
