@@ -1,17 +1,17 @@
 {
-  "scanTime": "2026-12-07 13:57:22 UTC",
-  "totalMatched": 36,
+  "scanTime": "2026-12-08 14:44:23 UTC",
+  "totalMatched": 153,
   "productsMonitored": 147,
   "tierCounts": {
-    "0": 4,
-    "1": 8,
-    "2": 2,
-    "3": 22
+    "0": 3,
+    "1": 21,
+    "2": 17,
+    "3": 112
   },
   "vulnerabilities": [
     {
-      "id": "CVE-2026-145810",
-      "description": "NebulaGraph through 3.8.0 contains a missing authentication vulnerability in the metad Thrift MetaService that allows unauthenticated attackers to invoke user and role management RPCs. Attackers with network access to the metad port can list unsalted MD5 password hashes, create accounts, grant GOD roles, and reset passwords to take full control of all graph spaces.",
+      "id": "CVE-2026-24224",
+      "description": "NVIDIA CUDA-Quantum contains a vulnerability where an attacker could cause an OS command injection. A successful exploit of this vulnerability might lead to code execution, escalation of privileges, information disclosure, data tampering, or denial of service.",
       "cvss": {
         "score": 9.8,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
@@ -19,53 +19,18 @@
       },
       "tier": 0,
       "matchedProducts": [
-        "ESET"
+        "NVIDIA CUDA"
       ],
       "references": [
-        "https://github.com/vesoft-inc/nebula/blob/v3.8.0/src/meta/processors/user/AuthenticationProcessor.cpp#L130-L160",
-        "https://github.com/vesoft-inc/nebula/blob/v3.8.0/src/meta/processors/user/AuthenticationProcessor.cpp#L15-L44",
-        "https://github.com/vesoft-inc/nebula/blob/v3.8.0/src/meta/processors/user/AuthenticationProcessor.cpp#L262-L287",
-        "https://www.vulncheck.com/advisories/nebulagraph-through-3.8.0-missing-authentication-in-metad-user-management-rpcs"
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5934",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-24224",
+        "https://www.cve.org/CVERecord?id=CVE-2026-24224"
       ],
-      "published": "2026-12-06T19:16:56.987"
+      "published": "2026-12-08T14:19:15.107"
     },
     {
-      "id": "CVE-2026-142118",
-      "description": "ONLYOFFICE Workspace versions 12.8.0 and earlier use a shared default key to sign authentication tokens. An unauthenticated remote attacker who knows this key can forge authentication tokens and obtain administrator-level access to the Workspace portal.",
-      "cvss": {
-        "score": 9.8,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "CRITICAL"
-      },
-      "tier": 0,
-      "matchedProducts": [
-        "ONLYOFFICE"
-      ],
-      "references": [
-        "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
-      ],
-      "published": "2026-12-07T09:18:44.847"
-    },
-    {
-      "id": "CVE-2026-142119",
-      "description": "ONLYOFFICE Workspace versions 12.8 and earlier running on Mono do not validate the integrity of ViewState data on the affected authentication page. An unauthenticated remote attacker can exploit this weakness to execute arbitrary commands with the privileges of the ONLYOFFICE service account.",
-      "cvss": {
-        "score": 9.8,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "CRITICAL"
-      },
-      "tier": 0,
-      "matchedProducts": [
-        "ONLYOFFICE"
-      ],
-      "references": [
-        "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
-      ],
-      "published": "2026-12-07T09:18:45.063"
-    },
-    {
-      "id": "CVE-2026-145649",
-      "description": "JeecgBoot before 3.9.6 fails to limit verification attempts for the 6-digit SMS code in the anonymous password-reset flow, allowing unauthenticated attackers to brute force reset codes. Attackers knowing a victim's username and phone number can submit unlimited smscode guesses to /sys/user/passwordChange within the 600-second window to reset passwords and take over administrator accounts.",
+      "id": "CVE-2026-146607",
+      "description": "iFlytek SkillHub 0.2.4 through 0.2.30 lacks brute-force protection on 6-digit password reset codes, allowing unauthenticated attackers to take over accounts. Attackers can rotate Forwarded, X-Forwarded-For or X-Real-IP headers to bypass per-IP rate limits on the password-reset confirm endpoint and enumerate codes to reset administrator passwords.",
       "cvss": {
         "score": 7.4,
         "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
@@ -76,33 +41,361 @@
         "ESET"
       ],
       "references": [
-        "https://github.com/jeecgboot/JeecgBoot/blob/v3.9.5/jeecg-boot/jeecg-module-system/jeecg-system-biz/src/main/java/org/jeecg/modules/system/controller/SysUserController.java#L1343-L1383",
-        "https://github.com/jeecgboot/JeecgBoot/commit/22666de2ce01512c212ec26e68a4df0222b3dc76",
-        "https://github.com/jeecgboot/JeecgBoot/releases/tag/v3.9.6",
-        "https://www.vulncheck.com/advisories/jeecgboot-before-3.9.6-password-reset-sms-code-brute-force-via-passwordchange"
+        "https://github.com/iflytek/skillhub/blob/v0.2.30/server/skillhub-app/src/main/java/com/iflytek/skillhub/ratelimit/ClientIpResolver.java#L16-L36",
+        "https://github.com/iflytek/skillhub/blob/v0.2.30/server/skillhub-auth/src/main/java/com/iflytek/skillhub/auth/local/PasswordResetService.java#L133-L146",
+        "https://vul.yulun.ac.cn/20261119/skillhub/",
+        "https://www.vulncheck.com/advisories/iflytek-skillhub-0.2.4-through-0.2.30-password-reset-code-brute-force-via-x-forwarded-for"
       ],
-      "published": "2026-12-06T15:16:42.500"
+      "published": "2026-12-07T15:22:50.183"
     },
     {
-      "id": "CVE-2026-142121",
-      "description": "ONLYOFFICE Workspace Docker deployments version 12.8 and earlier allow the onlyoffice service account to execute service-management commands with excessive passwordless sudo privileges. A local attacker with access to this account can escalate privileges to root inside the container.",
+      "id": "CVE-2026-107924",
+      "description": "The CoAP client library (subsys/net/lib/coap/coap_client.c) treated any CoAP parse failure in recv_response() as a socket error. When coap_packet_parse() rejected a received datagram (for example one shorter than the 4-byte CoAP header, or one with a reserved token length), handle_poll() called cancel_requests_with(client, -EIO), which aborts every ongoing request, blockwise transfer and Observe registration of that client. In addition, a zero-length datagram made recv_response() return success ",
+      "cvss": {
+        "score": 5.9,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "severity": "MEDIUM"
+      },
+      "tier": 0,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://github.com/zephyrproject-rtos/zephyr/commit/52d1810d0fcf2da4d66919a6125873f1f7f7f340",
+        "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-86q5-4p6r-2rp2"
+      ],
+      "published": "2026-12-07T18:17:45.747"
+    },
+    {
+      "id": "CVE-2026-110781",
+      "description": "ESPHome is a system to control microcontrollers remotely through Home Automation systems. Prior to 2026.7.3, the captive portal page compiled into ESPHome firmware inserted nearby WiFi network names from beacon frames into innerHTML without encoding, and handle_config in captive_portal.cpp wrote network names into /config.json without JSON escaping. An attacker within radio range can broadcast crafted network names that execute arbitrary script in the portal page when an operator joins the devic",
       "cvss": {
         "score": 8.8,
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
         "severity": "HIGH"
       },
       "tier": 1,
       "matchedProducts": [
-        "ONLYOFFICE"
+        "OpenJDK"
       ],
       "references": [
-        "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+        "https://github.com/esphome/esphome-webserver/commit/e9b398929aceae3ba83b274f1a64d456a1868604",
+        "https://github.com/esphome/esphome-webserver/pull/216",
+        "https://github.com/esphome/esphome/commit/56512abb7ed62734f3a7299c6acdc45b3f5a2fde",
+        "https://github.com/esphome/esphome/commit/a930baab7c88f2c8ab5c2bbdae917ee071c3c7e0",
+        "https://github.com/esphome/esphome/commit/d93772fed694d662913047ab6a79e9c7c0a55c91"
       ],
-      "published": "2026-12-07T09:18:45.230"
+      "published": "2026-12-07T18:17:47.767"
     },
     {
-      "id": "CVE-2026-145762",
-      "description": "A vulnerability was found in Brainstorm Force SureMembers Plugin up to 1.4.1 on WordPress. Affected by this issue is the function Template_Redirect::processed_content of the file inc/template-redirect.php of the component Content Handler. The manipulation results in improper access controls. The attack can be launched remotely. Upgrading to version 1.4.3 can resolve this issue. It is recommended to upgrade the affected component. The vendor was contacted early, responded in a very professional m",
+      "id": "CVE-2026-147050",
+      "description": "Privilege escalation due to incorrect boundary conditions in the Networking: HTTP component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2094165",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:00.803"
+    },
+    {
+      "id": "CVE-2026-147054",
+      "description": "Privilege escalation in the Networking component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095086",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:01.923"
+    },
+    {
+      "id": "CVE-2026-147061",
+      "description": "Privilege escalation due to use-after-free in the Graphics: CanvasWebGL component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2057123",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:02.800"
+    },
+    {
+      "id": "CVE-2026-147070",
+      "description": "Privilege escalation in the Safe Browsing component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090752",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:03.710"
+    },
+    {
+      "id": "CVE-2026-147071",
+      "description": "Privilege escalation in the DOM: Navigation component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090797",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:03.860"
+    },
+    {
+      "id": "CVE-2026-147087",
+      "description": "Privilege escalation in the Graphics: CanvasWebGL component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=1873784",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:05.453"
+    },
+    {
+      "id": "CVE-2026-147090",
+      "description": "Privilege escalation in the New Tab Page component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2054747",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:05.803"
+    },
+    {
+      "id": "CVE-2026-147092",
+      "description": "Privilege escalation in the WebExtensions component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2058271",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:06.073"
+    },
+    {
+      "id": "CVE-2026-147094",
+      "description": "Privilege escalation due to incorrect boundary conditions in the Audio/Video component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2061216",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:06.343"
+    },
+    {
+      "id": "CVE-2026-147137",
+      "description": "Privilege escalation in the Request Handling component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2092345",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:12.127"
+    },
+    {
+      "id": "CVE-2026-147139",
+      "description": "Privilege escalation in the Machine Learning: General component. This vulnerability was fixed in Firefox ESR 153.9.",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=1995450",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:12.383"
+    },
+    {
+      "id": "CVE-2026-59972",
+      "description": "unzipper is a cross-platform Node.js ZIP extraction library using streams. Prior to 0.12.4, lib/extract.js and lib/Open/directory.js check extraction paths using a string prefix rather than a directory boundary. A crafted ZIP entry can escape into a sibling directory whose name shares the extraction root's prefix, allowing files to be written outside the intended directory. The bypass is distinct from classic traversal blocked by the earlier mitigation and can overwrite application files or affe",
+      "cvss": {
+        "score": 8.1,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://github.com/ZJONSSON/node-unzipper/commit/dd164d828787396d3b657ec08291dac885c11c87",
+        "https://github.com/ZJONSSON/node-unzipper/security/advisories/GHSA-2756-j7rr-9464",
+        "https://github.com/ZJONSSON/node-unzipper/security/advisories/GHSA-2756-j7rr-9464"
+      ],
+      "published": "2026-12-07T19:17:45.030"
+    },
+    {
+      "id": "CVE-2026-146757",
+      "description": "BlueKitchen BTstack through 1.8.3 contains a heap-based buffer overflow in the AVRCP controller parser in src/classic/avrcp_controller.c because avrcp_parser_reset() does not clear attribute_value_offset. Paired Bluetooth Classic peers can send crafted GET_ELEMENT_ATTRIBUTES responses to write past the 130-byte attribute_value array, causing crashes or potential code execution.",
+      "cvss": {
+        "score": 8.0,
+        "vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://github.com/bluekitchen/btstack/blob/v1.8.3/src/classic/avrcp.c#L1129",
+        "https://github.com/bluekitchen/btstack/blob/v1.8.3/src/classic/avrcp_controller.c#L530-L607",
+        "https://github.com/bluekitchen/btstack/blob/v1.8.3/src/hci.c#L5733",
+        "https://github.com/bluekitchen/btstack/commit/80847419689c627717684551d3dde0e8c47299cf",
+        "https://www.vulncheck.com/advisories/bluekitchen-btstack-through-1.8.3-heap-overflow-via-avrcp-get-element-attributes-parser"
+      ],
+      "published": "2026-12-07T19:17:40.693"
+    },
+    {
+      "id": "CVE-2026-85281",
+      "description": "express-restify-mongoose is a library for exposing Mongoose databases through REST APIs. Prior to 9.0.13, HTTP query parameters parsed by src/middleware/prepareQuery.ts can contain arbitrary MongoDB operators because src/getQuerySchema.ts checks $regex but does not filter other operators, and src/buildQuery.ts passes the query to Mongoose .where(). An attacker who can reach an endpoint can supply $where, or $function and $accumulator in aggregation contexts, to execute server-side JavaScript, po",
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "MongoDB"
+      ],
+      "references": [
+        "https://github.com/florianholzapfel/express-restify-mongoose/commit/a76fa1134b102af8306ccada617f7678e65db6ba",
+        "https://github.com/florianholzapfel/express-restify-mongoose/commit/db9b8dcc0539a8f4ec5149e93840b95d47dcfd83",
+        "https://github.com/florianholzapfel/express-restify-mongoose/releases/tag/9.0.13",
+        "https://github.com/florianholzapfel/express-restify-mongoose/security/advisories/GHSA-5r4m-2pw8-7gvw",
+        "https://github.com/florianholzapfel/express-restify-mongoose/security/advisories/GHSA-5r4m-2pw8-7gvw"
+      ],
+      "published": "2026-12-07T18:18:05.167"
+    },
+    {
+      "id": "CVE-2026-62373",
+      "description": "OpenDJ is an LDAPv3 compliant directory service. Prior to 5.1.2, the JMX connection handler unmarshals invoke() MBean operation arguments without the connector-wide jmx.remote.rmi.server.serial.filter.pattern or JVM-wide jdk.serialFilter after authentication. A directory user with the JMX_READ privilege can supply arbitrary object graphs when the handler is enabled, which may cause resource exhaustion or remote code execution if a suitable gadget is present on the server classpath. The handler i",
+      "cvss": {
+        "score": 6.6,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "MEDIUM"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Oracle Java"
+      ],
+      "references": [
+        "https://github.com/OpenIdentityPlatform/OpenDJ/commit/80e9ebd30a966c3d445575b4d20be77f4b7f8dfb",
+        "https://github.com/OpenIdentityPlatform/OpenDJ/releases/tag/5.1.2",
+        "https://github.com/OpenIdentityPlatform/OpenDJ/security/advisories/GHSA-qj63-3vrg-vcfx"
+      ],
+      "published": "2026-12-07T21:17:50.940"
+    },
+    {
+      "id": "CVE-2026-72635",
+      "description": "Insufficiently Protected Credentials (CWE-522) in Elastic Cloud on Kubernetes (ECK) can lead to information disclosure via Retrieve Embedded Sensitive Data (CAPEC-37). A Logstash API basic authentication credential sourced from a Kubernetes Secret was resolved during operator reconciliation and written to a Kubernetes object that is not subject to Secret access controls. A principal holding read permissions on that object, but no read permission on the Secret, could recover the credential in cle",
+      "cvss": {
+        "score": 6.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Logstash"
+      ],
+      "references": [
+        "https://discuss.elastic.co/t/392330"
+      ],
+      "published": "2026-12-07T19:17:45.900"
+    },
+    {
+      "id": "CVE-2026-146691",
+      "description": "A vulnerability was found in eosphoros-ai DB-GPT up to 0.8.3. This affects the function table_simple_info of the file packages/dbgpt-ext/src/dbgpt_ext/datasource/rdbms/conn_postgresql.py of the component RDBMS PostgreSQL Connector. Performing a manipulation results in information disclosure. The attack may be initiated remotely. The exploit has been made public and could be used. The pull request to fix this issue awaits acceptance.",
       "cvss": {
         "score": 5.3,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
@@ -110,156 +403,322 @@
       },
       "tier": 1,
       "matchedProducts": [
+        "PostgreSQL"
+      ],
+      "references": [
+        "https://github.com/eosphoros-ai/DB-GPT/",
+        "https://github.com/eosphoros-ai/DB-GPT/issues/3398",
+        "https://github.com/eosphoros-ai/DB-GPT/pull/3436",
+        "https://vuldb.com/cve/CVE-2026-146691",
+        "https://vuldb.com/submit/1095299"
+      ],
+      "published": "2026-12-08T00:18:29.427"
+    },
+    {
+      "id": "CVE-2026-139951",
+      "description": "7-Zip before 17.00, p7zip 16.02, and p7zip-project p7zip 17.01 contain a heap buffer over-read in CVersionBlock::Parse in PeHandler.cpp that accepts version resource blocks with TotalLen smaller than the header. Attackers can supply a crafted PE file whose wrapped key-name length causes reads past the .rsrc buffer, disclosing heap memory into version.txt when listed, tested, or extracted.",
+      "cvss": {
+        "score": 3.3,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "severity": "LOW"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "7-Zip"
+      ],
+      "references": [
+        "https://github.com/p7zip-project/p7zip/blob/v17.01/CPP/7zip/Archive/PeHandler.cpp#L1697",
+        "https://github.com/p7zip-project/p7zip/compare/v17.01...v17.02",
+        "https://www.openwall.com/lists/oss-security/2026/12/07/1",
+        "https://www.vulncheck.com/advisories/7-zip-before-17.00-and-p7zip-heap-buffer-over-read-via-pe-handler-cversionblock-parse"
+      ],
+      "published": "2026-12-07T18:17:54.960"
+    },
+    {
+      "id": "CVE-2026-147000",
+      "description": "MISP is an open-source threat intelligence platform. A vulnerability exists where a read-only API key is not restricted from modifying account recovery fields, specifically the email address, GPG public key, and S/MIME certificate. These fields control how password resets are delivered and how encrypted data is protected.\n\nAn authenticated user holding a read-only API key could submit changes to these fields through the user profile editing functionality, potentially enabling account takeover th",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://github.com/MISP/MISP/commit/e5db2304ffa4eb47cb60f6ab517875946baffa70"
+      ],
+      "published": "2026-12-08T10:17:05.723"
+    },
+    {
+      "id": "CVE-2026-132041",
+      "description": "Improper certificate validation in Checkmk <2.5.0p22, <2.4.0p43, and 2.3.0 (EOL) causes Slack and Mattermost notification rules created or edited through the REST API with \"url_prefix_for_links_to_checkmk\" enabled to disable SSL certificate verification regardless of \"disable_ssl_cert_verification\", allowing a network attacker in a privileged position to intercept and modify notifications sent to the webhook URL.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Slack"
+      ],
+      "references": [
+        "https://checkmk.com/werk/22670"
+      ],
+      "published": "2026-12-08T14:18:56.320"
+    },
+    {
+      "id": "CVE-2026-138296",
+      "description": "7-Zip before 21.02, p7zip 16.02, and p7zip-project p7zip through 17.06 contain a heap-based buffer overflow in CHandler::ReadBlock in SquashfsHandler.cpp, caused by an unchecked fragment length from the archive's fragment table. Attackers can craft a SquashFS image where a second file sharing a fragment bypasses the GetPackSize() check, overflowing _cachedBlock to crash or execute code when opened.",
+      "cvss": {
+        "score": 7.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "7-Zip"
+      ],
+      "references": [
+        "https://github.com/p7zip-project/p7zip/blob/v17.06/CPP/7zip/Archive/SquashfsHandler.cpp#L2136",
+        "https://github.com/p7zip-project/p7zip/commit/6c6ed1eba9ff0c0ded9323600f1f3c686d6b6692",
+        "https://www.openwall.com/lists/oss-security/2026/12/07/1",
+        "https://www.vulncheck.com/advisories/7-zip-before-21.02-and-p7zip-heap-overflow-via-squashfs-chandler-readblock"
+      ],
+      "published": "2026-12-07T18:17:53.410"
+    },
+    {
+      "id": "CVE-2026-139947",
+      "description": "7-Zip before 21.02, p7zip 16.02, and p7zip-project p7zip through 17.06 contain a heap-based buffer overflow in CHandler::Read of QcowHandler.cpp caused by an integer underflow in compressed cluster caching. Attackers can supply a crafted qcow2 image whose overlapping compressed clusters overflow _cacheCompressed when listed, tested, or extracted, causing crashes and possibly code execution.",
+      "cvss": {
+        "score": 7.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "7-Zip"
+      ],
+      "references": [
+        "https://github.com/p7zip-project/p7zip/blob/v17.06/CPP/7zip/Archive/QcowHandler.cpp#L172",
+        "https://github.com/p7zip-project/p7zip/commit/6c6ed1eba9ff0c0ded9323600f1f3c686d6b6692",
+        "https://www.openwall.com/lists/oss-security/2026/12/07/1",
+        "https://www.vulncheck.com/advisories/7-zip-before-21.02-and-p7zip-heap-buffer-overflow-via-qcow-handler-chandler-read"
+      ],
+      "published": "2026-12-07T18:17:53.730"
+    },
+    {
+      "id": "CVE-2026-109872",
+      "description": "The ThemeREX Addons plugin for WordPress is vulnerable to Directory Traversal in all versions up to, and including, 2.48.0 via the 'chat' parameter. This makes it possible for unauthenticated attackers to read the contents of arbitrary files on the server, which can contain sensitive information.",
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "HIGH"
+      },
+      "tier": 2,
+      "matchedProducts": [
         "WordPress"
       ],
       "references": [
-        "https://github.com/geo-chen/oss/blob/main/SureMember.md",
-        "https://suremembers.com/whats-new/#suremembers-core-1-4-3-important-security-update",
-        "https://vuldb.com/cve/CVE-2026-145762",
-        "https://vuldb.com/submit/1066877",
-        "https://vuldb.com/vuln/450793"
+        "https://themerex.net/",
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/30cada07-3fd6-474b-af32-07e56538476e?source=cve"
       ],
-      "published": "2026-12-06T23:17:02.940"
+      "published": "2026-12-07T18:17:47.353"
     },
     {
-      "id": "CVE-2026-107468",
-      "description": "The RFC 6528 initial sequence number (ISN) generator in the Zephyr TCP stack (subsys/net/ip/tcp.c, tcpv4_init_isn() / tcpv6_init_isn()) asked psa_hash_compute() for a SHA-256 digest into a 16-byte buffer and ignored the return status. SHA-256 needs 32 bytes, so the call always failed with PSA_ERROR_BUFFER_TOO_SMALL. With the built-in Mbed TLS / TF-PSA-Crypto driver, the output buffer is filled with '!' on failure, so the keyed hash term was the constant 0x21212121. With other PSA drivers the ter",
+      "id": "CVE-2026-146752",
+      "description": "Sleede Fab-manager 5.5.0 before 6.6.0 contains an sql injection vulnerability that allows unauthenticated attackers to inject ORDER BY expressions via the sort parameter of GET /api/products. Attackers can perform boolean-based blind injection using CASE divide-by-zero expressions to read the PostgreSQL database, including bcrypt password hashes and Stripe and PayZen secrets.",
       "cvss": {
-        "score": 4.8,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
-        "severity": "MEDIUM"
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "HIGH"
       },
-      "tier": 1,
+      "tier": 2,
       "matchedProducts": [
-        "ESET"
+        "PostgreSQL"
       ],
       "references": [
-        "https://github.com/zephyrproject-rtos/zephyr/commit/f98adb866fc0b75a21dc649d0c1f31b389ac7eaf",
-        "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-vrhm-4557-8r42"
+        "https://github.com/sleede/fab-manager/blob/v6.5.10/app/services/product_service.rb#L170-L176",
+        "https://github.com/sleede/fab-manager/commit/0608b560f0d3b995ed4de2f671cf82490bbcd600",
+        "https://github.com/sleede/fab-manager/releases/tag/v6.6.0",
+        "https://www.vulncheck.com/advisories/sleede-fab-manager-5.5.0-before-6.6.0-sql-injection-via-product-sort-parameter"
       ],
-      "published": "2026-12-06T16:17:53.420"
+      "published": "2026-12-07T19:17:39.733"
     },
     {
-      "id": "CVE-2026-143472",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ni40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam\n\nTemporary Tx rings built by i40e_set_ringparam() while resizing\ndescriptor counts are shallow struct copies of the live vsi->tx_rings[]\nentries, so they retain the same ring->netdev and ring->queue_index as\nthe live ring they are staged to replace.\n\nIf an error path frees one of these clones with\ni40e_free_tx_resources() before i40e_down() has run",
+      "id": "CVE-2026-8322",
+      "description": "The wpDataTables \u2013 WordPress Data Table, Dynamic Tables & Table Charts (Premium) plugin for WordPress is vulnerable to SQL Injection via the \u2018table\u2019 parameter in all versions up to, and including, 7.3.6 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the",
       "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "HIGH"
       },
-      "tier": 1,
+      "tier": 2,
       "matchedProducts": [
-        "ESET"
+        "WordPress"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/2a4cdc0bf6229fe87b601d6812682e68c94a2e0e",
-        "https://git.kernel.org/stable/c/a7cd7650d10dae35d4aeace96caaeddfb037effe",
-        "https://git.kernel.org/stable/c/e3916fa03f4d300be91468a7b7a608d38b6b3277"
+        "https://wpdatatables.com/help/whats-new-changelog/",
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/35d37264-d5fc-4853-9076-8a02ff88954c?source=cve"
       ],
-      "published": "2026-12-07T02:18:14.913"
+      "published": "2026-12-08T06:17:47.703"
     },
     {
-      "id": "CVE-2026-143537",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nocfs2: advance locking_state through the live cursor\n\nlocking_state copies each lock resource under ocfs2_dlm_tracking_lock so\nits containing inode or quota object can be freed during the dump.  The\ncopied l_debug_list pointers do not have that lifetime protection.  Yet\nocfs2_dlm_seq_next() follows them to find the next record.\n\nRemounting read-only can free a quota-info object while a debugfs read is\nbetween the snapshot and t",
+      "id": "CVE-2026-144689",
+      "description": "A heap-based buffer overflow exists in the DSA signature verification of RNP when it is built with the OpenSSL backend (`pgp::dsa::Key::verify()` in `src/lib/crypto/dsa_ossl.cpp`). The function encodes the signature values r and s into a heap buffer whose size is derived from the q parameter of the key, without first checking that r and s lie within the range that q defines. A crafted signature whose values exceed that range makes the encoding write past the end of the buffer. A process that ver",
       "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "severity": "HIGH"
       },
-      "tier": 1,
+      "tier": 2,
       "matchedProducts": [
-        "Ubuntu"
+        "OpenSSL"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/2422497bb5a8ad2e387afa55fb77b08031663124",
-        "https://git.kernel.org/stable/c/77febc9305075a62f1969079aa0afc6340ea6e96",
-        "https://git.kernel.org/stable/c/7bf1802ec5f9a1677141656de3314a763216a7c9",
-        "https://git.kernel.org/stable/c/940752bfa9b86c7c7399a40a1b3e5be1768ee97c",
-        "https://git.kernel.org/stable/c/ac3146bad3bb17aedc9cfb1504ead9aa33a8321b"
+        "https://github.com/rnpgp/rnp/pull/2506",
+        "https://github.com/rnpgp/rnp/releases/tag/v0.19.0",
+        "https://github.com/rnpgp/rnp/security/advisories/GHSA-45gc-pqf8-xjf9"
       ],
-      "published": "2026-12-07T02:18:23.527"
+      "published": "2026-12-08T11:17:35.927"
     },
     {
-      "id": "CVE-2026-143636",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/vmwgfx: keep cursor mappings and pins with each plane state\n\nCursor plane states duplicate the user object reference without acquiring\nits mapping or pin. Preparing the duplicated state nevertheless unmaps\nthat object, and only pins the new buffer if it is not already pinned.\nCleanup of an older state can therefore remove a mapping or pin still\nneeded by another cursor commit. Repeated cursor updates from KMS clients\ncan th",
+      "id": "CVE-2026-146574",
+      "description": "LastSignal from 1.1.0 before 1.2.0 contains an incorrect authorization vulnerability that allows attackers with mailbox access to obtain a new recovery code by signing in via magic link on delivered accounts with unconfirmed recovery codes. Attackers can read the newly issued recovery code from the page to reset the account, revoking recipients' delivery links, or delete the account and its messages.",
       "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://git.kernel.org/stable/c/556271f0ade9d3f1ed0a386f29d3363be294c1fc",
-        "https://git.kernel.org/stable/c/85fd18d90777bd5fe28f4e1fde2abe1d1ead8b35",
-        "https://git.kernel.org/stable/c/b1cf62e367349ea5be71b04a76c79aceead40555"
-      ],
-      "published": "2026-12-07T02:18:35.387"
-    },
-    {
-      "id": "CVE-2026-143743",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: clear skb->mac_len in skb_unset_mac_header()\n\nskb_unset_mac_header() marks the mac header as unset but leaves\nskb->mac_len alone, so an skb can end up with no mac header and a\nnon-zero mac_len. Code that uses mac_len to decide whether a mac\nheader is present is then misled.\n\nend_dt_vrf_rcv() (SRv6 End.DT4/End.DT6) unsets the mac header of the\ndecapsulated packet so that the VRF device can rebuild it. The VRF\ndevice only do",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://git.kernel.org/stable/c/18b09ab6fc22c63fee8836768062a6621e522eeb",
-        "https://git.kernel.org/stable/c/20562e9947ec7521b5ed76d4cb3271c6faed7394",
-        "https://git.kernel.org/stable/c/4007f8292918eeb1e909437903746102167136d5",
-        "https://git.kernel.org/stable/c/7a505bb0168a132c2a3ab4efff4c6d6474ca3aa1"
-      ],
-      "published": "2026-12-07T02:18:47.207"
-    },
-    {
-      "id": "CVE-2026-145901",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nreset: Fix reset_control leak when put after controller unregister\n\nAfter commit 8c91302a29bc (\"reset: protect struct reset_control with its\nown mutex\"), reset_control_put_internal() returns early if `rcdev` is\nNULL.\n\nWhen a reset controller is unregistered while consumers still hold\nreset_control handles, reset_controller_unregister() sets `rstc->rcdev`\nto NULL.  When consumers later release their handles via\nreset_control_put",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://git.kernel.org/stable/c/409dc015c8e5ecff9d9fb5b19c289ca2792b6b17",
-        "https://git.kernel.org/stable/c/f06482ceb314c8dc19f3d084b29c27af237556b5"
-      ],
-      "published": "2026-12-07T02:18:55.460"
-    },
-    {
-      "id": "CVE-2026-146400",
-      "description": "Webmin before 2.680 contains a credential disclosure vulnerability in send_status_webhook in status/monitor.pl that sends stored monitor user and pass values in webhook query strings. Users with only the sched permission can set the webhook URL via save_sched.cgi to a server they control and collect stored HTTP, FTP, LDAP, and MySQL credentials when monitors change state.",
-      "cvss": {
-        "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "score": 6.8,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:H",
         "severity": "MEDIUM"
       },
       "tier": 2,
       "matchedProducts": [
-        "MySQL"
+        "ESET"
       ],
       "references": [
-        "https://doi.org/10.5281/zenodo.24396540",
-        "https://github.com/webmin/webmin",
-        "https://github.com/webmin/webmin/blob/2.670/status/monitor.pl#L511-L536",
-        "https://github.com/webmin/webmin/blob/2.670/status/save_sched.cgi#L78-L84",
-        "https://github.com/webmin/webmin/commit/8d9055be577e7a94334b0d22405349e144ac0e0d"
+        "https://github.com/giovantenne/lastsignal/commit/e11d8d1712be59afb9f95c0aa39a15b3047e9221",
+        "https://github.com/giovantenne/lastsignal/pull/142",
+        "https://github.com/giovantenne/lastsignal/security/advisories/GHSA-h9wh-257p-hvjh",
+        "https://www.vulncheck.com/advisories/lastsignal-1.1.0-before-1.2.0-incorrect-authorization-via-magic-link-sign-in"
       ],
-      "published": "2026-12-07T03:18:26.720"
+      "published": "2026-12-07T15:22:44.813"
     },
     {
-      "id": "CVE-2026-144089",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Ahmad WP Job Portal wp-job-portal allows Code Injection.This issue affects WP Job Portal: from n/a before 2.9.3.",
+      "id": "CVE-2026-95408",
+      "description": "In multiple files, there is a possible failure to wipe eSE credentials during factory reset due to a logic error. This could lead to physical escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation.",
+      "cvss": {
+        "score": 6.8,
+        "vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://source.android.com/docs/security/bulletin/pixel-watch/2026/2026-12-01"
+      ],
+      "published": "2026-12-07T21:17:52.867"
+    },
+    {
+      "id": "CVE-2026-142597",
+      "description": "Mongoose is a MongoDB object modeling tool designed to work in an asynchronous environment. Prior to 6.13.14, 7.8.14, 8.24.10, and 9.12.2, applications that pass user-controlled projections to select(), find(filter, projection), or query projection options can expose fields when sanitizeProjection converts only strings and passes object or array expressions through to MongoDB. Expressions can copy protected field values under another key, including through nested objects and $slice, or reveal in",
+      "cvss": {
+        "score": 6.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "MongoDB"
+      ],
+      "references": [
+        "https://github.com/Automattic/mongoose/commit/27c94b3f0cb9b6e9f8653f610d91da58d6ae1fb0",
+        "https://github.com/Automattic/mongoose/commit/c369da407ee8bea907bb5af7bb94ce5deeb3e0e4",
+        "https://github.com/Automattic/mongoose/commit/c5483b71438ececde3a272feef65e14666614093",
+        "https://github.com/Automattic/mongoose/commit/e68fc77a51cb5981ef107b823a19120bcd083404",
+        "https://github.com/Automattic/mongoose/security/advisories/GHSA-5554-xpxf-j3jr"
+      ],
+      "published": "2026-12-07T21:17:46.190"
+    },
+    {
+      "id": "CVE-2026-141015",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in eLightUp Meta Box \u2013 WordPress Custom Fields Framework meta-box allows Stored XSS.This issue affects Meta Box \u2013 WordPress Custom Fields Framework: from n/a before 5.15.7.",
+      "cvss": {
+        "score": 6.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://patchstack.com/database/wordpress/plugin/meta-box/vulnerability/wordpress-meta-box-wordpress-custom-fields-framework-plugin-5-15-7-cross-site-scripting-xss-vulnerability?_s_id=cve"
+      ],
+      "published": "2026-12-08T12:18:56.690"
+    },
+    {
+      "id": "CVE-2026-8277",
+      "description": "The wpDataTables \u2013 WordPress Data Table, Dynamic Tables & Table Charts (Premium) plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the \u2018cells\u2019 parameter in all versions up to, and including, 7.3.6 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with Custom-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "cvss": {
+        "score": 6.4,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpdatatables.com/help/whats-new-changelog/",
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/b24169f5-8f41-46e3-8528-905d6fb864b8?source=cve"
+      ],
+      "published": "2026-12-08T06:17:47.227"
+    },
+    {
+      "id": "CVE-2026-139948",
+      "description": "7-Zip before 24.05, p7zip 16.02, and p7zip-project p7zip through 17.06 contain a heap buffer under-read in DmgHandler.cpp because CFile::Parse() does not require the block table to start at offset 0. Attackers can supply a crafted DMG file that, when listed, causes memcpy to read before a heap buffer, crashing the process or exposing heap memory.",
+      "cvss": {
+        "score": 6.1,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "7-Zip"
+      ],
+      "references": [
+        "https://github.com/ip7z/7zip/releases/tag/24.05",
+        "https://github.com/p7zip-project/p7zip/blob/v17.06/CPP/7zip/Archive/DmgHandler.cpp#L1780",
+        "https://www.openwall.com/lists/oss-security/2026/12/07/1",
+        "https://www.vulncheck.com/advisories/7-zip-before-24.05-and-p7zip-heap-buffer-under-read-in-dmg-handler"
+      ],
+      "published": "2026-12-07T18:17:54.043"
+    },
+    {
+      "id": "CVE-2026-139949",
+      "description": "7-Zip before 23.01, p7zip 16.02, and p7zip-project p7zip through 17.06 contain a NULL pointer dereference vulnerability in VhdHandler.cpp when a differencing disk has a fixed-size parent. Attackers can supply a differencing VHD alongside a fixed-size parent lacking a block allocation table, causing CHandler::Read() to crash the process.",
+      "cvss": {
+        "score": 5.5,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "7-Zip"
+      ],
+      "references": [
+        "https://github.com/ip7z/7zip/releases/tag/23.01",
+        "https://github.com/p7zip-project/p7zip/blob/v17.06/CPP/7zip/Archive/VhdHandler.cpp#L544",
+        "https://www.openwall.com/lists/oss-security/2026/12/07/1",
+        "https://www.vulncheck.com/advisories/7-zip-before-23.01-and-p7zip-null-pointer-dereference-in-vhd-handler"
+      ],
+      "published": "2026-12-07T18:17:54.337"
+    },
+    {
+      "id": "CVE-2026-8294",
+      "description": "The wpDataTables \u2013 WordPress Data Table, Dynamic Tables & Table Charts (Premium) plugin for WordPress is vulnerable to unauthorized access of data due to a missing capability check on the `wdtDoShortcode()` function in all versions up to, and including, 7.3.6. This makes it possible for unauthenticated attackers to view the contents of arbitrary tables created by the plugin, including tables that have not been embedded on any post or page or are embedded only on private or password-protected pos",
       "cvss": {
         "score": 5.3,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
@@ -270,16 +729,108 @@
         "WordPress"
       ],
       "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-job-portal/vulnerability/wordpress-wp-job-portal-plugin-2-9-3-content-injection-vulnerability?_s_id=cve"
+        "https://wpdatatables.com/help/whats-new-changelog/",
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/ef3263ce-1b0b-4b83-b5bf-f2c50a94cd94?source=cve"
       ],
-      "published": "2026-12-07T09:18:47.027"
+      "published": "2026-12-08T06:17:47.480"
     },
     {
-      "id": "CVE-2026-145804",
-      "description": "Itthinx Affiliates WordPress plugin before 7.2.0 contains a cross-site request forgery vulnerability in Affiliates_Totals::view() that processes action=close_referrals GET requests without nonce verification. Attackers can induce a logged-in administrator to load a crafted URL with step=2 to bulk close affiliate referrals, disrupting referral and payout records.",
+      "id": "CVE-2026-138471",
+      "description": "Missing Authorization vulnerability in Arraytics WP Event Solution wp-event-solution allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Event Solution: from n/a before 4.1.32.",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://patchstack.com/database/wordpress/plugin/wp-event-solution/vulnerability/wordpress-wp-event-solution-plugin-4-1-32-broken-access-control-vulnerability?_s_id=cve"
+      ],
+      "published": "2026-12-08T09:18:05.507"
+    },
+    {
+      "id": "CVE-2026-141080",
+      "description": "Missing Authorization vulnerability in Arraytics WP Event Solution wp-event-solution allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Event Solution: from n/a before 4.1.32.",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://patchstack.com/database/wordpress/plugin/wp-event-solution/vulnerability/wordpress-wp-event-solution-plugin-4-1-32-broken-access-control-vulnerability-2?_s_id=cve"
+      ],
+      "published": "2026-12-08T09:18:06.297"
+    },
+    {
+      "id": "CVE-2026-145535",
+      "description": "A heap-based buffer overflow exists in the ElGamal encryption of RNP when it is built with the OpenSSL backend. The function that builds the PKCS#1 v1.5 padding in `src/lib/crypto/elgamal_ossl.cpp` writes the key material into a buffer sized from the prime of the recipient key, without checking that the prime is long enough to hold the material and the padding overhead of at least 11 bytes. Encrypting to a recipient key whose prime is shorter therefore writes past the end of the buffer. With Ope",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "OpenSSL"
+      ],
+      "references": [
+        "https://github.com/rnpgp/rnp/releases/tag/v0.19.0",
+        "https://github.com/rnpgp/rnp/security/advisories/GHSA-h3g3-hx4r-pr2f"
+      ],
+      "published": "2026-12-08T11:17:38.660"
+    },
+    {
+      "id": "CVE-2026-124056",
+      "description": "In Progress WhatsUp Gold versions 24.0.3 up to but not including 26.1.0, an insufficient session expiration vulnerability exists in the web console. Active sessions may remain valid after a user's password is reset.",
+      "cvss": {
+        "score": 4.5,
+        "vector": "CVSS:3.1/AV:A/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://community.progress.com/s/article/WhatsUp-Gold-Security-Bulletin-December-2026",
+        "https://docs.progress.com/bundle/whatsupgold-release-notes-26-1/page/WhatsUp-Gold-2026.1-Release-Notes.html",
+        "https://www.progress.com/network-monitoring"
+      ],
+      "published": "2026-12-07T17:17:40.163"
+    },
+    {
+      "id": "CVE-2026-139950",
+      "description": "7-Zip before 16.03, p7zip 16.02 and p7zip-project p7zip 17.01 contain a heap buffer over-read in the HFS+ handler CDatabase::LoadCatalog because it never checks the end offset of catalog leaf records. Attackers can supply a crafted HFS+ image that, when listed, tested or extracted, discloses heap memory through file metadata or crashes the process.",
+      "cvss": {
+        "score": 4.4,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L",
+        "severity": "MEDIUM"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "7-Zip"
+      ],
+      "references": [
+        "https://github.com/p7zip-project/p7zip/blob/v17.01/CPP/7zip/Archive/HfsHandler.cpp#L915-L916",
+        "https://github.com/p7zip-project/p7zip/compare/v17.01...v17.02",
+        "https://www.openwall.com/lists/oss-security/2026/12/07/1",
+        "https://www.vulncheck.com/advisories/7-zip-before-16.03-and-p7zip-heap-buffer-over-read-via-hfs-cdatabase-loadcatalog"
+      ],
+      "published": "2026-12-07T18:17:54.660"
+    },
+    {
+      "id": "CVE-2026-146759",
+      "description": "StockPack - Stock images in WordPress before 3.8.1 contains a missing authorization vulnerability that allows authenticated Subscriber-level users to overwrite the site-wide API token via the token-stockpack AJAX action. Attackers can read the stockpack_token nonce from front-end page builder routes and POST an attacker-chosen token to admin-ajax.php, replacing the site's StockPack API credential and disrupting the integration.",
       "cvss": {
         "score": 4.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
         "severity": "MEDIUM"
       },
       "tier": 3,
@@ -287,58 +838,53 @@
         "WordPress"
       ],
       "references": [
-        "https://github.com/itthinx/affiliates/blob/7.1.0/lib/core/class-affiliates-totals.php#L50-L69",
-        "https://github.com/itthinx/affiliates/commit/2331607ac23ed39be819d571eac5e4a5a481e657",
-        "https://github.com/itthinx/affiliates/releases/tag/7.2.0",
-        "https://www.vulncheck.com/advisories/itthinx-affiliates-before-7.2.0-csrf-via-close-referrals-action"
+        "https://plugins.trac.wordpress.org/browser/stockpack/tags/3.8.0/src/class-stockpackquery.php#L164",
+        "https://plugins.trac.wordpress.org/changeset/3849263/stockpack",
+        "https://wordpress.org/plugins/stockpack/#developers",
+        "https://www.vulncheck.com/advisories/stockpack-stock-images-in-wordpress-before-3.8.1-missing-authorization-via-token-stockpack"
       ],
-      "published": "2026-12-06T15:16:46.153"
+      "published": "2026-12-07T19:17:41.100"
     },
     {
-      "id": "CVE-2026-143486",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: fireworks: Abort the transaction on a bus reset\n\nWhen snd_efw_transaction_bus_reset() marks a transaction as\nSTATE_BUS_RESET, snd_efw_transaction_run() sleeps and resends the\ncommand, but leaves the state as it is. The response to the resent\ncommand is then ignored, and the next wait returns at once, so the loop\nkeeps resending the command without a retry limit until sending fails.\n\nFireworks devices also accept AV/C comm",
+      "id": "CVE-2026-137195",
+      "description": "protobufjs compiles protobuf definitions into JavaScript (JS) functions. From 8.2.0 until 8.7.2, loose UTF-8 decoding through the generic Uint8Array reader, which is the Proto2 default, does not check a string's declared boundary before reading UTF-8 continuation bytes. A malformed string that ends with a truncated multibyte sequence can therefore incorporate one to three bytes from the following wire field into the decoded string. The Node.js Buffer and strict UTF-8 decoding paths are not affec",
       "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
+        "score": 3.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "LOW"
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Node.js"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/7119ffe26734a620d97572d4540c8a5f26048721",
-        "https://git.kernel.org/stable/c/8419b1f64d4d3d65556c89161112174503d61a4c",
-        "https://git.kernel.org/stable/c/86a0c7f5bc7f9580ae944d7120e6e05c9db7e473",
-        "https://git.kernel.org/stable/c/890eff85e8a01012e1d3b6c54cba787416331381",
-        "https://git.kernel.org/stable/c/c23d3eb0bf9ebaed04042843e4f47280eb4c8a7f"
+        "https://github.com/protobufjs/protobuf.js/commit/5851a3bd4cbaee44aef13cc72ce1923e56d995ff",
+        "https://github.com/protobufjs/protobuf.js/pull/2408",
+        "https://github.com/protobufjs/protobuf.js/releases/tag/protobufjs-v8.7.2",
+        "https://github.com/protobufjs/protobuf.js/security/advisories/GHSA-hh68-g4cv-m92f"
       ],
-      "published": "2026-12-07T02:18:16.480"
+      "published": "2026-12-07T22:19:00.260"
     },
     {
-      "id": "CVE-2026-143487",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: firewire-lib: Abort the FCP transaction on a bus reset\n\nWhen fcp_bus_reset() marks a transaction as STATE_BUS_RESET,\nfcp_avc_transaction() sleeps and resends the command, but leaves the\nstate as it is. The response to the resent command is then ignored, and\nthe next wait returns at once, so the loop keeps resending the command\nwithout a retry limit until sending fails.\n\nThe AV/C Digital Interface Command Set General Speci",
+      "id": "CVE-2026-144703",
+      "description": "The OpenSSL backend of RNP releases buffers that hold secret key material to the heap without clearing them: decrypted session keys, key-encryption keys, ECDH and KEM shared secrets and freshly generated private scalars are kept in ordinary `std::vector` containers, BIGNUMs that hold long-term private scalars are freed with `BN_free` instead of `BN_clear_free`, and OSSL_PARAM objects with `OSSL_PARAM_free`. The backend-independent `SecureBytes` type clears its storage only in its destructor and ",
       "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
+        "score": 2.5,
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "LOW"
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "OpenSSL"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/4f6e46570d2354dc7157d9741f3b8b88dd46b1f7",
-        "https://git.kernel.org/stable/c/5e8802bf480da76634a8ac929c29af7b7acde615",
-        "https://git.kernel.org/stable/c/67b2ad77221ae90a3cc32a333ca20dda7435ee46",
-        "https://git.kernel.org/stable/c/8c11a0ce6f579d36628459f0b4dd2c91fc104731",
-        "https://git.kernel.org/stable/c/e83c681656f8aa773d091e67adfa5c79e09ad5f3"
+        "https://github.com/rnpgp/rnp/releases/tag/v0.19.0"
       ],
-      "published": "2026-12-07T02:18:16.593"
+      "published": "2026-12-08T11:17:38.000"
     },
     {
-      "id": "CVE-2026-143488",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: gadget: f_uac1_legacy: fix double close of the ALSA devices\n\nf_audio_bind() records that the ALSA files are open in the function\ninstance flag opts->bound, but keeps the file pointers in the\nper-function gaudio card. Its error path calls gaudio_cleanup(), which\ncloses the files without clearing the filp pointers or opts->bound.\nA failed bind does not destroy the usb_function, configfs_composite_bind()\nputs it back on cfg->",
+      "id": "CVE-2026-137382",
+      "description": "The BasePress plugin for WordPress is vulnerable to unauthorized modification of Knowledge Base sections due to missing capability checks in the `basepress_new_section`, `basepress_update_section`, and `basepress_delete_section` AJAX handlers. This makes it possible for authenticated attackers with Subscriber-level access and above to obtain a valid nonce via the `basepress_get_section_list` AJAX handler and subsequently create, update, or delete Knowledge Base sections that contain no articles,",
       "cvss": {
         "score": null,
         "vector": null,
@@ -346,20 +892,17 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "WordPress"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/19cf6085961e4a5e219c9c29898c64f8adc5e581",
-        "https://git.kernel.org/stable/c/5356bf71c5a19e5ad717549a6681af11ff8a57a0",
-        "https://git.kernel.org/stable/c/7d2f4c1b2dd96e23063de7dad6adebb755922d19",
-        "https://git.kernel.org/stable/c/abbf6d9e62ce4f414e146e9913ab7cbd09927bd7",
-        "https://git.kernel.org/stable/c/ba4bbac98e65c6998cac4ea2b63baf2159d00a8c"
+        "https://cve.knightsquad.academy/ksvri-2026-3woaJiblvj",
+        "https://wordpress.org/plugins/basepress/"
       ],
-      "published": "2026-12-07T02:18:16.713"
+      "published": "2026-12-07T19:17:31.593"
     },
     {
-      "id": "CVE-2026-143524",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: gianfar: clear the pending Rx skb when freeing the Rx ring\n\ngfar_clean_rx_ring() keeps a frame that spans several Rx buffers in\nrx_queue->skb between NAPI polls. When the interface is stopped (close,\nMTU change, reset), free_skb_rx_queue() frees that skb but leaves the\npointer set, and nothing clears it when the rings are set up again.\n\nAfter the restart, gfar_clean_rx_ring() picks up the stale pointer. The\nfirst buffer it",
+      "id": "CVE-2026-147025",
+      "description": "Incorrect boundary conditions in the Networking: Cache component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -367,20 +910,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/05937a0c18079cf7752cf7344a3d40cce0d2dca5",
-        "https://git.kernel.org/stable/c/0e2aec986ad3ce65d9ec6abcf48ac929c96603d5",
-        "https://git.kernel.org/stable/c/4eeee54b4e4cf8fc2a3ad9c2b5a614cd765a1858",
-        "https://git.kernel.org/stable/c/64404b65a5ffa4c462c53c53bf970ebd1b2b3308",
-        "https://git.kernel.org/stable/c/c35761f43c582460b45429f51be5c2a0f07ed9af"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2079409",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:21.950"
+      "published": "2026-12-08T14:18:58.507"
     },
     {
-      "id": "CVE-2026-143530",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nuserfaultfd: clear uffd state in child PTEs if uffd is released during fork\n\nWith UFFD_FEATURE_EVENT_FORK the userfaultfd context is duplicated for the\nchild process, the child VMAs are registered with the new context, and\nuffd protection state from the parent PTEs is copied into the child.\n\nIf the parent's userfaultfd is released before the fork event is read,\nuserfaultfd_release_new() resets the VMA flags but keeps uffd state",
+      "id": "CVE-2026-147026",
+      "description": "Uninitialized memory in the Graphics: CanvasWebGL component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -388,18 +930,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/06238a31afe6543887e57ba5bb0febc89ec00538",
-        "https://git.kernel.org/stable/c/111894c595a078d8481db34f3355e8531990668e",
-        "https://git.kernel.org/stable/c/3c2b6af5d0b596807fb498d11dc6ce7089e34f0b"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2081261",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:22.683"
+      "published": "2026-12-08T14:18:58.607"
     },
     {
-      "id": "CVE-2026-143535",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nocfs2: serialize inode journal access with shutdown\n\nThe downconvert thread can run inode cleanup until ocfs2_dlm_shutdown()\nstops it, but unmount shuts down the journal earlier. A final dentry\npost-unlock put can therefore enter ocfs2_clear_inode() while the journal\nis being destroyed.\n\nocfs2_ci_fully_checkpointed() loads osb->journal before taking\ntrans_inc_lock. Journal shutdown neither takes that lock for removal\nnor waits ",
+      "id": "CVE-2026-147027",
+      "description": "Use-after-free in the SVG component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -407,20 +950,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "Ubuntu"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/031c8e4c75d7b7ec6a3106c611cf19c3ed80883b",
-        "https://git.kernel.org/stable/c/33debab82be70a7938cce804aea4c3ccdda8fc6a",
-        "https://git.kernel.org/stable/c/35e7976be6c1219be18001282d2cb89dc7fa61f0",
-        "https://git.kernel.org/stable/c/6de341f3330582dc5139511924ed812983bb96dc",
-        "https://git.kernel.org/stable/c/ebc67db17ae2e576688e02e68ea55b6c50509d46"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2082015",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:23.257"
+      "published": "2026-12-08T14:18:58.700"
     },
     {
-      "id": "CVE-2026-143548",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nring-buffer: Skip remote reader page swap when on tail\n\nWhen the reader page is also the tail, swap should not be permitted or\nit would insert the tail behind the head, breaking the integrity of the\nring buffer. While __rb_get_reader_page() does correctly prevent this\nsituation, the simple_ring_buffer implementation misses it.\n\nOnce the reader catches up with the tail, make\nsimple_ring_buffer_swap_reader_page() return 0. The re",
+      "id": "CVE-2026-147028",
+      "description": "Sandbox escape due to invalid pointer in the Storage: IndexedDB component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -428,17 +970,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/2a6d7231c79ecb0e6a1d4e6549302e0c47175d22",
-        "https://git.kernel.org/stable/c/7ad2c25d3c7d430d3e2001faf08af1a2f6451188"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2082043",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:24.853"
+      "published": "2026-12-08T14:18:58.790"
     },
     {
-      "id": "CVE-2026-143583",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nip6mr: prevent info-leak in ip6mr_cache_report()\n\nThe non-WHOLEPKT branch copies the IPv6 header at offset 0 and then\nappends 40 bytes with skb_put(), but the mrt6msg is written at offset 0\nafter skb_reset_transport_header(), so the appended 40 bytes are never\ninitialized.  They hold stale heap contents.\n\nThe report is queued to the mroute6 socket and copied into the\nIP6MRA_CREPORT_PKT netlink attribute, disclosing the stale by",
+      "id": "CVE-2026-147029",
+      "description": "Use-after-free in the Layout component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -446,20 +990,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/1557feeb36c2bad014963f61ae66bb70199f3736",
-        "https://git.kernel.org/stable/c/692cd1a07c369bdf7cfbb25af6ee3cc385e2b15c",
-        "https://git.kernel.org/stable/c/718d614ffd319bfe4ad77ee342b0a7f543a2e1b6",
-        "https://git.kernel.org/stable/c/834c792bc900ad5f2d5e3d347654b157c0851251",
-        "https://git.kernel.org/stable/c/90ba03fb8268c31d8e28dc2eb9889f3d51f5cb1b"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2082113",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:29.293"
+      "published": "2026-12-08T14:18:58.880"
     },
     {
-      "id": "CVE-2026-143594",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngve: fix RX page refcount overflow from INT_MAX pagecnt_bias\n\ngve's GQI and DQO-QPL RX paths set every RX page's refcount to INT_MAX and\nhand references to the stack by decrementing page_info->pagecnt_bias, to\navoid an atomic op per packet. This leaves no room for anyone else: while\na fresh page's buffer sits in an skb its refcount is already INT_MAX, so a\nsingle get_page() from the stack overflows it to negative.\n\nsplice() of ",
+      "id": "CVE-2026-147030",
+      "description": "Sandbox escape due to use-after-free in the Networking: Cache component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -467,18 +1010,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/3946899dbeac2397fdd1727d74a3547d2b13caf3",
-        "https://git.kernel.org/stable/c/4a10fd3d87fb7da767a761bd6031166cac6f97ce",
-        "https://git.kernel.org/stable/c/e980700076e8cbc49860dceb7a3522215b9b27c3"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2084718",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:30.543"
+      "published": "2026-12-08T14:18:58.973"
     },
     {
-      "id": "CVE-2026-143609",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfbdev: smscufx: don't free registered framebuffer on probe error\n\nregister_framebuffer() can return an error after the framebuffer has\nalready been installed: do_register_framebuffer() bumps info->count,\ncreates /dev/fbN and stores the fb_info in registered_fb[] before it\nreturns the result of the console takeover, and that takeover may fail.\nufx_usb_probe() treats any error as \"nothing was registered\" and unwinds\nthrough reset",
+      "id": "CVE-2026-147031",
+      "description": "Incorrect boundary conditions in the Web Audio component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -486,20 +1030,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/447c50bed0bf305fb4b556b63ed08a54153b782a",
-        "https://git.kernel.org/stable/c/5dceb673c7a19238999c1a8503c7859caccb768e",
-        "https://git.kernel.org/stable/c/5f96fb9eecd9a5caa36a76aaf210b57cf18313d1",
-        "https://git.kernel.org/stable/c/8a9bbb11cdafd369f2b031e6fbcf694796fd3905",
-        "https://git.kernel.org/stable/c/9b475df6ac3a4c23bf5b44adf2ac2f3962d20702"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2087643",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:32.303"
+      "published": "2026-12-08T14:18:59.063"
     },
     {
-      "id": "CVE-2026-143615",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndma: swiotlb: Properly tear down the default pool on exit\n\nWith CONFIG_SWIOTLB_DYNAMIC enabled, the default memory pool is added to\nthe io_tlb_default_mem.pools RCU list during initialization. When an IOMMU\ntakes over DMA translation, swiotlb_exit() tears the default pool down and\nclears it with memset(), but leaves its node on the pools list. The list\nthen contains a zeroed entry with a NULL next pointer, and any later walk\nof",
+      "id": "CVE-2026-147032",
+      "description": "Use-after-free in the SVG component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -507,20 +1050,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/3b748490490ea813a1544b907be7c01a8a855644",
-        "https://git.kernel.org/stable/c/5484fb8735563c4cb8e9fd8a9c62578d73645f51",
-        "https://git.kernel.org/stable/c/7d4a177d0d9bc0ca04caec9293ccb902a853cc47",
-        "https://git.kernel.org/stable/c/9893f37b4b71b68663ca67d781761a2567cfc54f",
-        "https://git.kernel.org/stable/c/e06f2f919e34100e280fd0f97b30645b8532dc48"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2088656",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:33.043"
+      "published": "2026-12-08T14:18:59.150"
     },
     {
-      "id": "CVE-2026-143647",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdkfd: Don't reuse a VRAM page that is still referenced\n\nIn svm_migrate_copy_to_vram(), skip VRAM pages with a non-zero refcount\nand leave those pages in system memory for this migration.\n\nWhen an svm_bo is reused, a VRAM page can still be held by an in-flight\nCPU fault (do_swap_page -> svm_migrate_to_ram). Migrating to VRAM then\nre-initializes the page via zone_device_page_init(), resetting its\nrefcount. The fault's late ",
+      "id": "CVE-2026-147033",
+      "description": "Use-after-free in the JavaScript Engine component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -528,19 +1070,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/0ca316d0f9ed79ed44a01c6422c44c7f76c26b5a",
-        "https://git.kernel.org/stable/c/16b4979b346545d9531072a897df64f6437b7c64",
-        "https://git.kernel.org/stable/c/8cd5429d429eced2441173b3306f7e137a4dc31f",
-        "https://git.kernel.org/stable/c/c7f095ca9a985d7c0ce01736842ede5b4cadfbdf"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2089670",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:36.640"
+      "published": "2026-12-08T14:18:59.247"
     },
     {
-      "id": "CVE-2026-143656",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amd/display: Take every stream out of self-refresh before a modeset\n\nCommit 3c108046e1d6 (\"drm/amd/display: Add power module on Linux\")\ndropped amdgpu_dm_psr_disable_all() and amdgpu_dm_replay_disable_all()\nfrom amdgpu_dm_commit_streams(). Since then, a modeset only disables\nself-refresh on the CRTCs in the commit, so an eDP on another CRTC stays\nin PSR through dc_commit_streams()\n\nCommit 6ee90e88b976 (\"drm/amd/display: PSR",
+      "id": "CVE-2026-147034",
+      "description": "Incorrect boundary conditions in the SVG component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -548,17 +1090,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/09b6bf1a04cc6bbcbb8bb29fa1e38fa8a9f8d1dc",
-        "https://git.kernel.org/stable/c/ceb420eaa0d97ee8a96e0332db0ea98244ee2969"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2089674",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:37.677"
+      "published": "2026-12-08T14:18:59.343"
     },
     {
-      "id": "CVE-2026-143712",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: systemport: restart DIM from the default profile on start\n\nA close or suspend can cancel the pending profile work and leave DIM in\nDIM_APPLY_NEW_PROFILE, where net_dim() does nothing. Adaptive coalescing\nthen stays stuck after the next open or resume. The poll also calls\nnet_dim() after napi_complete_done(), so it can queue new work after\nnapi_disable() has returned.\n\nRun net_dim() before completing NAPI. Reset the DIM sta",
+      "id": "CVE-2026-147035",
+      "description": "Use-after-free in the Layout: Block and Inline component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -566,20 +1110,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/3951cade6faac886afe41f9f57f906caeb91f7b7",
-        "https://git.kernel.org/stable/c/4edcbf74b9350c3a205e41f0df3d777a3133bbb8",
-        "https://git.kernel.org/stable/c/64eeb829b6c4778eb49f7f3ff8522ab4348384e5",
-        "https://git.kernel.org/stable/c/8197b3e3d51bc04d0d359bc8a5105ca0d548f206",
-        "https://git.kernel.org/stable/c/8e428e263fa4fd3a752db8d9e1e584307f446aae"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2089689",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:43.760"
+      "published": "2026-12-08T14:18:59.433"
     },
     {
-      "id": "CVE-2026-143720",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: fix double release of space when cloning compressed inline extent\n\nIn copy_inline_to_page(), if we fail to decompress the inline extent, we\njump to the out_unlock label and release the reserved data and metadata\nspace with a call to btrfs_delalloc_release_space(). However we leave the\nrange in the inode's io_tree marked as delalloc, which was set by\nbtrfs_reset_extent_delalloc(), and that means when someone later clears\n",
+      "id": "CVE-2026-147036",
+      "description": "Use-after-free in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -587,18 +1130,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/305c3152318658294447802cab5589a676c9ada1",
-        "https://git.kernel.org/stable/c/ecfc41bdf0df835dfbfd7bdcfe57df659bf5a046",
-        "https://git.kernel.org/stable/c/ee020b5f0eb81a86533a16dcaafcee2b97a0f74d"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2089778",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:44.630"
+      "published": "2026-12-08T14:18:59.523"
     },
     {
-      "id": "CVE-2026-143746",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: pcm: Fix potential ABBA deadlock at snd_pcm_action_nonatomic()\n\nsnd_pcm_action_nonatomic() is called for PCM PREPARE and other\noperations, and the function takes snd_pcm_buffer_access_lock() of the\ngiven substream (that takes runtime->buffer_mutex internally) at\nfirst, followed by the call of snd_pcm_action_group() that takes\nbuffer_mutex of other substreams in the same link group again.\nRecently Sashiko suggested it may ",
+      "id": "CVE-2026-147037",
+      "description": "Incorrect boundary conditions in the Audio/Video component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -606,20 +1150,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/3d68a8fa138f8899c859d6677c6a9384f2b15f24",
-        "https://git.kernel.org/stable/c/63a09baf3c68844f78a17712e60f873182aacefa",
-        "https://git.kernel.org/stable/c/bedefcbb8a0827e2758d6fc4a0601756eba7c248",
-        "https://git.kernel.org/stable/c/d1b2479a239fc00ac23e7cef26fd6fc6d2efc77b",
-        "https://git.kernel.org/stable/c/f41af1a5f6a98fe06e05580d4e7e4bef63730a03"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090077",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:47.577"
+      "published": "2026-12-08T14:18:59.620"
     },
     {
-      "id": "CVE-2026-143761",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: magicmouse: disable the multitouch work on removal\n\nDuring USB runtime reset-resume, usbhid can call magicmouse_reset_resume()\nwithout serialization against HID driver unbind. The USB interface\nremains bound to usbhid, so this callback can queue msc->work after\nmagicmouse_remove() cancels it. The delayed work can then run after\ndevres frees msc.\n\nUse disable_delayed_work_sync() to drain the work and reject later\nqueueing. ",
+      "id": "CVE-2026-147038",
+      "description": "Use-after-free in the Layout component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -627,19 +1170,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/20267b6492234ce3557a0bc4db6b25d3cc888b23",
-        "https://git.kernel.org/stable/c/270bb8c3f413ef1aee3cee268583569a6d59491f",
-        "https://git.kernel.org/stable/c/348597b22005a8f20d267cdcc503a41dcc658acf",
-        "https://git.kernel.org/stable/c/fb69065c3ad3699cded500f51b1d60954107aca9"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090116",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:49.433"
+      "published": "2026-12-08T14:18:59.703"
     },
     {
-      "id": "CVE-2026-145900",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nreset: Fix circular locking dependency in reset_controller_unregister()\n\nreset_control_acquire() and reset_control_put_internal() acquire\n`rcdev->lock` inside the `rstc->srcu` read-side critical section\n(`rstc->srcu` -> `rcdev->lock`).\n\nHowever, reset_controller_unregister() holds `rcdev->lock` while calling\nsynchronize_srcu(&rstc->srcu) (`rcdev->lock` -> `rstc->srcu`), causing a\nlockdep circular locking dependency warning and ",
+      "id": "CVE-2026-147039",
+      "description": "Use-after-free in the DOM: Service Workers component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -647,17 +1190,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://git.kernel.org/stable/c/166fbb01e43536050db2d6113a4a8f32803007c4",
-        "https://git.kernel.org/stable/c/d1f583c1eab5e4432c7ad48a8abd27cffbc8a549"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090122",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T02:18:55.363"
+      "published": "2026-12-08T14:18:59.790"
     },
     {
-      "id": "CVE-2026-135110",
-      "description": "Rejected reason: This CVE has been rejected at Upstream. Ref: https://bugzilla.samba.org/show_bug.cgi?id=16327#c24",
+      "id": "CVE-2026-147040",
+      "description": "Use-after-free in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -665,31 +1210,19 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "Samba"
-      ],
-      "references": [],
-      "published": "2026-12-07T09:18:42.143"
-    },
-    {
-      "id": "CVE-2026-144738",
-      "description": "Multiple malformed-packet handling vulnerabilities exist in a number of Nokia 7210 SAS OS control-plane protocols (BGP, DNS, FTP, OAM LSP Ping/Trace, OSPF, RADIUS, LLDP-MED, DHCP autoboot). Successful exploitation can result in a denial of service when receiving specifically crafted malformed packets by causing the CPM card to reset",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://www.nokia.com/we-are-nokia/security/product-security-advisory/cve-2026-144738/"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090136",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T09:18:47.933"
+      "published": "2026-12-08T14:18:59.880"
     },
     {
-      "id": "CVE-2026-144739",
-      "description": "Multiple malformed-packet handling vulnerabilities exist in a number of Nokia SAR OS control-plane protocols (BGP, FTP, Microwave, Multi-Chassis Firewall, LLDP, LSP Ping/Trace, OSPFv3, PCEP, PIM and SNMP). Successful exploitation can result in a denial of service when receiving specifically crafted malformed packets by causing the CPM card to reset",
+      "id": "CVE-2026-147041",
+      "description": "Sandbox escape due to incorrect boundary conditions in the Console component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -697,12 +1230,1705 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "Mozilla Firefox"
       ],
       "references": [
-        "https://www.nokia.com/we-are-nokia/security/product-security-advisory/cve-2026-144739/"
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090149",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
       ],
-      "published": "2026-12-07T09:18:48.053"
+      "published": "2026-12-08T14:18:59.967"
+    },
+    {
+      "id": "CVE-2026-147042",
+      "description": "Frame poisoning in the Layout component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090165",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:00.067"
+    },
+    {
+      "id": "CVE-2026-147043",
+      "description": "Invalid pointer in the XPConnect component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090586",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:00.157"
+    },
+    {
+      "id": "CVE-2026-147044",
+      "description": "Invalid pointer in the Layout component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090670",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:00.247"
+    },
+    {
+      "id": "CVE-2026-147045",
+      "description": "Sandbox escape in the Graphics: WebRender component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090809",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:00.337"
+    },
+    {
+      "id": "CVE-2026-147046",
+      "description": "Use-after-free in the Layout component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2091877",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:00.430"
+    },
+    {
+      "id": "CVE-2026-147047",
+      "description": "Sandbox escape due to incorrect boundary conditions in the Graphics: WebRender component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2092767",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:00.520"
+    },
+    {
+      "id": "CVE-2026-147048",
+      "description": "Use-after-free in the Layout: Grid component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2082180",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090162",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090163",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2093673",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:00.613"
+    },
+    {
+      "id": "CVE-2026-147049",
+      "description": "Incorrect boundary conditions in the DOM: Editor component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2093721",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:00.707"
+    },
+    {
+      "id": "CVE-2026-147051",
+      "description": "Use-after-free in the DOM: Navigation component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2094167",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:00.970"
+    },
+    {
+      "id": "CVE-2026-147052",
+      "description": "Incorrect boundary conditions in the Layout component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2094168",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:01.083"
+    },
+    {
+      "id": "CVE-2026-147053",
+      "description": "Use-after-free in the XSLT component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095001",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:01.760"
+    },
+    {
+      "id": "CVE-2026-147055",
+      "description": "Sandbox escape due to invalid pointer in the Storage: IndexedDB component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095494",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:02.090"
+    },
+    {
+      "id": "CVE-2026-147056",
+      "description": "Use-after-free in the Layout: Images, Video, and HTML Frames component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095630",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:02.200"
+    },
+    {
+      "id": "CVE-2026-147057",
+      "description": "Incorrect boundary conditions in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095633",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:02.313"
+    },
+    {
+      "id": "CVE-2026-147058",
+      "description": "Undefined behavior in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095733",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:02.437"
+    },
+    {
+      "id": "CVE-2026-147059",
+      "description": "Incorrect boundary conditions in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2096565",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:02.553"
+    },
+    {
+      "id": "CVE-2026-147060",
+      "description": "Use-after-free in the Graphics: WebRender component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2093770",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-137/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:02.700"
+    },
+    {
+      "id": "CVE-2026-147062",
+      "description": "Site isolation issue in the Graphics: CanvasWebGL component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2073135",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:02.960"
+    },
+    {
+      "id": "CVE-2026-147063",
+      "description": "Same-origin policy bypass in the DOM: Navigation component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2080493",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:03.060"
+    },
+    {
+      "id": "CVE-2026-147064",
+      "description": "Sandbox escape due to incorrect boundary conditions in the XPCOM component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2081561",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:03.153"
+    },
+    {
+      "id": "CVE-2026-147065",
+      "description": "Sandbox escape due to use-after-free in the Places component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2081952",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:03.247"
+    },
+    {
+      "id": "CVE-2026-147066",
+      "description": "Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2086297",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:03.340"
+    },
+    {
+      "id": "CVE-2026-147067",
+      "description": "Use-after-free in the JavaScript: GC component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2088661",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:03.430"
+    },
+    {
+      "id": "CVE-2026-147068",
+      "description": "Sandbox escape due to use-after-free in the IPC component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2089699",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:03.527"
+    },
+    {
+      "id": "CVE-2026-147069",
+      "description": "Use-after-free in the Layout component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090108",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:03.623"
+    },
+    {
+      "id": "CVE-2026-147072",
+      "description": "Use-after-free in the JavaScript: GC component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2091342",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:04.023"
+    },
+    {
+      "id": "CVE-2026-147073",
+      "description": "Sandbox escape in the Safe Browsing component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2091455",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:04.127"
+    },
+    {
+      "id": "CVE-2026-147074",
+      "description": "Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2093663",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:04.217"
+    },
+    {
+      "id": "CVE-2026-147075",
+      "description": "Use-after-free in the Networking component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2094159",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:04.310"
+    },
+    {
+      "id": "CVE-2026-147076",
+      "description": "Use-after-free in the Layout component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090167",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090169",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090175",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090181",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090194"
+      ],
+      "published": "2026-12-08T14:19:04.400"
+    },
+    {
+      "id": "CVE-2026-147077",
+      "description": "Invalid pointer in the JavaScript Engine component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2094861",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:04.523"
+    },
+    {
+      "id": "CVE-2026-147078",
+      "description": "Use-after-free in the Layout component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095234",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:04.620"
+    },
+    {
+      "id": "CVE-2026-147079",
+      "description": "Use-after-free in the Layout: Text and Fonts component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095608",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:04.710"
+    },
+    {
+      "id": "CVE-2026-147080",
+      "description": "Use-after-free in the Graphics: ImageLib component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095610",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:04.810"
+    },
+    {
+      "id": "CVE-2026-147081",
+      "description": "Invalid pointer in the SVG component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095734",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:04.900"
+    },
+    {
+      "id": "CVE-2026-147082",
+      "description": "Incorrect boundary conditions in the JavaScript Engine component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095735",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:04.997"
+    },
+    {
+      "id": "CVE-2026-147083",
+      "description": "Use-after-free in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095755",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:05.087"
+    },
+    {
+      "id": "CVE-2026-147084",
+      "description": "Incorrect boundary conditions in the Memory Allocator component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095624",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2095627",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2096537",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:05.177"
+    },
+    {
+      "id": "CVE-2026-147085",
+      "description": "Use-after-free in the JavaScript: GC component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2096788",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:05.273"
+    },
+    {
+      "id": "CVE-2026-147086",
+      "description": "Use-after-free in the Networking: HTTP component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2098776",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:05.363"
+    },
+    {
+      "id": "CVE-2026-147088",
+      "description": "Mitigation bypass in the Networking: HTTP component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2047860",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:05.610"
+    },
+    {
+      "id": "CVE-2026-147089",
+      "description": "Sandbox escape in the DOM: Workers component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2054633",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:05.707"
+    },
+    {
+      "id": "CVE-2026-147091",
+      "description": "Sandbox escape due to incorrect boundary conditions in the DLL Services component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2058209",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:05.970"
+    },
+    {
+      "id": "CVE-2026-147093",
+      "description": "Site isolation issue in the Networking: HTTP component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2059236",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:06.243"
+    },
+    {
+      "id": "CVE-2026-147095",
+      "description": "Privilege escalation due to use-after-free in the Machine Learning: On Device component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2071063",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:06.497"
+    },
+    {
+      "id": "CVE-2026-147096",
+      "description": "Information disclosure, site isolation issue in the Networking: Cookies component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2072871",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:06.590"
+    },
+    {
+      "id": "CVE-2026-147097",
+      "description": "Incorrect boundary conditions in the Audio/Video: Playback component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2078274",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:06.690"
+    },
+    {
+      "id": "CVE-2026-147098",
+      "description": "Sandbox escape due to incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2079047",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:06.783"
+    },
+    {
+      "id": "CVE-2026-147099",
+      "description": "Sandbox escape due to incorrect boundary conditions in the Graphics: CanvasWebGL component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2080142",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:06.883"
+    },
+    {
+      "id": "CVE-2026-147100",
+      "description": "Incorrect boundary conditions in the DOM: Editor component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2081546",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:06.980"
+    },
+    {
+      "id": "CVE-2026-147101",
+      "description": "Information disclosure in the Machine Learning: Frontend component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2081891",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:07.070"
+    },
+    {
+      "id": "CVE-2026-147102",
+      "description": "Information disclosure in the Crash Reporting component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2084079",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:07.187"
+    },
+    {
+      "id": "CVE-2026-147103",
+      "description": "Information disclosure in the Session Restore component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2087372",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:07.307"
+    },
+    {
+      "id": "CVE-2026-147104",
+      "description": "Information disclosure in the Layout: Form Controls component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2088015",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:07.467"
+    },
+    {
+      "id": "CVE-2026-147105",
+      "description": "Same-origin policy bypass in the Reader Mode component in Firefox for Android. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2088346",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:07.610"
+    },
+    {
+      "id": "CVE-2026-147106",
+      "description": "Information disclosure in the Crash Reporting component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2088977",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:09.157"
+    },
+    {
+      "id": "CVE-2026-147107",
+      "description": "Incorrect boundary conditions in the Networking: Cache component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2089571",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:09.273"
+    },
+    {
+      "id": "CVE-2026-147108",
+      "description": "Incorrect boundary conditions in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2089584",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:09.393"
+    },
+    {
+      "id": "CVE-2026-147109",
+      "description": "Use-after-free in the Audio/Video component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2089755",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:09.490"
+    },
+    {
+      "id": "CVE-2026-147110",
+      "description": "Incorrect boundary conditions in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2089816",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:09.580"
+    },
+    {
+      "id": "CVE-2026-147111",
+      "description": "Site isolation issue in the DOM: Navigation component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090762",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:09.673"
+    },
+    {
+      "id": "CVE-2026-147112",
+      "description": "Same-origin policy bypass in the Networking: HTTP component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090938",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:09.763"
+    },
+    {
+      "id": "CVE-2026-147113",
+      "description": "Site isolation issue in the WebExtensions component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2091125",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:09.850"
+    },
+    {
+      "id": "CVE-2026-147114",
+      "description": "Information disclosure in the Networking: HTTP component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2092000",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:09.943"
+    },
+    {
+      "id": "CVE-2026-147115",
+      "description": "Incorrect boundary conditions, invalid pointer in the WebRTC: Networking component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2093665",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:10.033"
+    },
+    {
+      "id": "CVE-2026-147116",
+      "description": "Use-after-free in the JavaScript Engine component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2093667",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:10.123"
+    },
+    {
+      "id": "CVE-2026-147117",
+      "description": "Site isolation issue in the Graphics: WebRender component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2094614",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:10.213"
+    },
+    {
+      "id": "CVE-2026-147118",
+      "description": "Use-after-free in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2096550",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:10.300"
+    },
+    {
+      "id": "CVE-2026-147119",
+      "description": "Invalid pointer in the JavaScript Engine component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2061323",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:10.390"
+    },
+    {
+      "id": "CVE-2026-147120",
+      "description": "Frame poisoning in the Layout: Ruby component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2061395",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:10.477"
+    },
+    {
+      "id": "CVE-2026-147121",
+      "description": "Mitigation bypass in the DOM: Web Authentication component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2064175",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:10.567"
+    },
+    {
+      "id": "CVE-2026-147122",
+      "description": "Information disclosure in the Networking: Cookies component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2066934",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:10.657"
+    },
+    {
+      "id": "CVE-2026-147123",
+      "description": "Mitigation bypass in the DOM: Networking component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2068014",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:10.740"
+    },
+    {
+      "id": "CVE-2026-147124",
+      "description": "Mitigation bypass in the DOM: Web Authentication component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2069681",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:10.830"
+    },
+    {
+      "id": "CVE-2026-147125",
+      "description": "Incorrect boundary conditions in the Web Audio component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2075986",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:10.920"
+    },
+    {
+      "id": "CVE-2026-147126",
+      "description": "Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2077262",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:11.003"
+    },
+    {
+      "id": "CVE-2026-147127",
+      "description": "Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2077265",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:11.110"
+    },
+    {
+      "id": "CVE-2026-147128",
+      "description": "Information disclosure in the DOM: Push Subscriptions component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2083894",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:11.220"
+    },
+    {
+      "id": "CVE-2026-147129",
+      "description": "Other issue in the DOM: Credential Management component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2084004",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:11.337"
+    },
+    {
+      "id": "CVE-2026-147130",
+      "description": "Mitigation bypass in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2085708",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:11.450"
+    },
+    {
+      "id": "CVE-2026-147131",
+      "description": "Mitigation bypass in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2085992",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:11.543"
+    },
+    {
+      "id": "CVE-2026-147132",
+      "description": "Mitigation bypass in the DOM: Networking component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2087997",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:11.633"
+    },
+    {
+      "id": "CVE-2026-147133",
+      "description": "Mitigation bypass in the DOM: Security component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2088866",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:11.720"
+    },
+    {
+      "id": "CVE-2026-147134",
+      "description": "Other issue in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2089012",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:11.810"
+    },
+    {
+      "id": "CVE-2026-147135",
+      "description": "Frame poisoning in the Layout: Flexbox component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090088",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:11.900"
+    },
+    {
+      "id": "CVE-2026-147136",
+      "description": "Frame poisoning due to invalid pointer in the Layout component. This vulnerability was fixed in Firefox 162 and Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090117",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:12.010"
+    },
+    {
+      "id": "CVE-2026-147138",
+      "description": "Denial-of-service in the Networking: HTTP component. This vulnerability was fixed in Firefox 162.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2093256",
+        "https://www.mozilla.org/security/advisories/mfsa2026-136/"
+      ],
+      "published": "2026-12-08T14:19:12.293"
+    },
+    {
+      "id": "CVE-2026-147140",
+      "description": "Use-after-free in the Audio/Video: cubeb component. This vulnerability was fixed in Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2090787",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:12.553"
+    },
+    {
+      "id": "CVE-2026-147141",
+      "description": "Information disclosure in the Toolkit component. This vulnerability was fixed in Firefox ESR 153.9.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2096730",
+        "https://www.mozilla.org/security/advisories/mfsa2026-138/"
+      ],
+      "published": "2026-12-08T14:19:12.653"
     }
   ]
 }
