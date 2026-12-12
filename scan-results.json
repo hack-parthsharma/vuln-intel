@@ -1,35 +1,17 @@
 {
-  "scanTime": "2026-12-11 19:58:12 UTC",
-  "totalMatched": 82,
+  "scanTime": "2026-12-12 18:41:33 UTC",
+  "totalMatched": 61,
   "productsMonitored": 147,
   "tierCounts": {
-    "0": 9,
-    "1": 17,
-    "2": 47,
-    "3": 9
+    "0": 11,
+    "1": 13,
+    "2": 31,
+    "3": 6
   },
   "vulnerabilities": [
     {
-      "id": "CVE-2026-125938",
-      "description": "In Sungrow Logger1000A, the password recovery mechanism relies on hardcoded cryptographic material and predictable inputs. An attacker with knowledge of device-specific information may be able to generate valid password reset credentials and gain unauthorized access to privileged accounts.",
-      "cvss": {
-        "score": 9.9,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:L",
-        "severity": "CRITICAL"
-      },
-      "tier": 0,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-04.json",
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-04"
-      ],
-      "published": "2026-12-11T18:22:07.573"
-    },
-    {
-      "id": "CVE-2026-136494",
-      "description": "PostgreSQL Anonymizer contains a vulnerability that allows any login role to execute arbitrary code with the privileges of the PostgreSQL superuser who installed the extension. The eight anon.pseudo_*() pseudonymization functions are declared SECURITY DEFINER, are executable by PUBLIC, and accept a polymorphic seed argument of type ANYELEMENT. Inside the superuser security context, that seed is cast to text. A non-superuser can define a composite type and a cast to text backed by its own functio",
+      "id": "CVE-2026-62261",
+      "description": "Open Access Management (OpenAM) is an access management solution. Prior to 16.1.2, server-side Groovy script compilation permits compile-time transformations such as @groovy.transform.ASTTest and @Grab to execute arbitrary code before the runtime-only org.kohsuke.groovy.sandbox controls apply. CompilerConfiguration lacks a SecureASTCustomizer and does not reject these transformations. An authenticated user with script validation or creation rights in any realm, including a delegated realm admini",
       "cvss": {
         "score": 9.9,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
@@ -37,54 +19,18 @@
       },
       "tier": 0,
       "matchedProducts": [
-        "PostgreSQL"
+        "Oracle Java"
       ],
       "references": [
-        "https://gitlab.com/dalibo/postgresql_anonymizer/-/blob/latest/NEWS.md",
-        "https://gitlab.com/dalibo/postgresql_anonymizer/-/issues/745"
+        "https://github.com/OpenIdentityPlatform/OpenAM/commit/57a39069631f4c79d7d21b86cf244fcfc650ba1a",
+        "https://github.com/OpenIdentityPlatform/OpenAM/releases/tag/16.1.2",
+        "https://github.com/OpenIdentityPlatform/OpenAM/security/advisories/GHSA-5hgj-6j53-p729"
       ],
-      "published": "2026-12-11T18:23:11.807"
+      "published": "2026-12-11T23:17:53.947"
     },
     {
-      "id": "CVE-2026-136498",
-      "description": "PostgreSQL Anonymizer provides SECURITY DEFINER functions, owned by the role that installed the extension and executable by PUBLIC, that use unqualified type casts: anon.hash() and anon.random_hash() cast to BYTEA in anon.digest(), and the anon.pseudo_*() functions cast to TEXT in anon.projection_to_oid(). Although these functions set an empty search_path, PostgreSQL still resolves types and relations in the session temporary schema (pg_temp) before anything else. Any user able to connect and cr",
-      "cvss": {
-        "score": 9.9,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-        "severity": "CRITICAL"
-      },
-      "tier": 0,
-      "matchedProducts": [
-        "PostgreSQL"
-      ],
-      "references": [
-        "https://gitlab.com/dalibo/postgresql_anonymizer/-/issues/764"
-      ],
-      "published": "2026-12-11T18:23:12.307"
-    },
-    {
-      "id": "CVE-2026-149920",
-      "description": "If you have a Craft site with a public GraphQL endpoint that allows anonymous queries, you should update immediately.\n\n\n\nIf you can\u2019t update right away, disable the public GraphQL schema or block anonymous access to the GraphQL API.\n\n\n\nPreconditions:\n\n  *  The GraphQL API is reachable, and the public schema is enabled with read access to at least one section.\n  *  Dev Mode is disabled, which is the recommended setting for production.\n\n\nImpact\n\nAn attacker without an account can run any SQL query",
-      "cvss": {
-        "score": 9.8,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "CRITICAL"
-      },
-      "tier": 0,
-      "matchedProducts": [
-        "MySQL"
-      ],
-      "references": [
-        "https://github.com/craftcms/cms",
-        "https://github.com/craftcms/cms/releases/tag/5.12.6",
-        "https://github.com/craftcms/cms/security/advisories/GHSA-vr5f-x4ch-vcpx",
-        "https://www.hckrt.com/hacktivity/HCKRT-435GN4"
-      ],
-      "published": "2026-12-10T22:21:03.830"
-    },
-    {
-      "id": "CVE-2026-144346",
-      "description": "The JetAppointment (jet-appointments-booking) plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 2.5.3 via deserialization of untrusted input in the appointment booking submission. The public booking-form endpoint is reachable without authentication (it is served to unauthenticated visitors via wp_ajax_nopriv_ and gated only by a nonce emitted on the public booking page). The submitted appointment JSON is JSON-decoded without sanitizing its 'ID' or '",
+      "id": "CVE-2025-8387",
+      "description": "The Zombify plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the zf_createFileFromChunks function in all versions up to, and including, 1.7.5. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible.",
       "cvss": {
         "score": 9.8,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
@@ -95,14 +41,94 @@
         "WordPress"
       ],
       "references": [
-        "https://crocoblock.com/changelog/",
-        "https://www.wordfence.com/threat-intel/vulnerabilities/id/4380dda2-95c2-46df-b2cb-7d8ea93873f2?source=cve"
+        "https://themeforest.net/item/boombox-viral-buzz-wordpress-theme/16596434",
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/76585f83-4581-4344-af17-18563e8f4b30?source=cve"
       ],
-      "published": "2026-12-11T09:17:43.283"
+      "published": "2026-12-12T10:19:00.047"
     },
     {
-      "id": "CVE-2026-125010",
-      "description": "The NOPARCELS / MultiParcels Shipping For WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'set_sender_location' parameter in all versions up to, and including, 1.30.47 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The write endpoint is reachable without authentication because WordPress fires ",
+      "id": "CVE-2026-150649",
+      "description": "Letta through 0.16.8 contains an insecure default configuration in compose.yaml that exposes the letta_db PostgreSQL superuser on port 5432 with default letta/letta credentials. Remote unauthenticated attackers can log in to read and modify every tenant's agents, messages and secrets, and run OS commands via COPY FROM PROGRAM.",
+      "cvss": {
+        "score": 9.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "CRITICAL"
+      },
+      "tier": 0,
+      "matchedProducts": [
+        "PostgreSQL"
+      ],
+      "references": [
+        "https://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/compose.yaml#L17",
+        "https://www.lasso.security/vulnerability-database/cve-2026-77936",
+        "https://www.vulncheck.com/advisories/letta-through-0.16.8-default-postgresql-superuser-credentials-exposed-via-compose-yaml"
+      ],
+      "published": "2026-12-12T17:19:23.550"
+    },
+    {
+      "id": "CVE-2026-148824",
+      "description": "The AliNext \u2013 AliExpress Dropshipping Plugin for WooCommerce plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 3.7.6 via the 'controller' parameter parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where .php file types can",
+      "cvss": {
+        "score": 8.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 0,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://plugins.trac.wordpress.org/browser/ali2woo-lite/trunk/includes/libs/json_api/controllers/core.php#L63",
+        "https://plugins.trac.wordpress.org/browser/ali2woo-lite/trunk/includes/libs/json_api/controllers/core.php#L72",
+        "https://plugins.trac.wordpress.org/browser/ali2woo-lite/trunk/includes/libs/json_api/singletons/api.php#L421",
+        "https://plugins.trac.wordpress.org/browser/ali2woo-lite/trunk/includes/libs/json_api/singletons/api.php#L442",
+        "https://plugins.trac.wordpress.org/browser/ali2woo-lite/trunk/includes/libs/json_api/singletons/query.php#L28"
+      ],
+      "published": "2026-12-12T04:17:29.680"
+    },
+    {
+      "id": "CVE-2026-115756",
+      "description": "e107 is a content management system (CMS). From 2.0.0 until 2.3.10, e107_handlers/user_handler.php generates security-sensitive values through generateRandomString() and resetPassword() using rand(), an alias of the non-cryptographic mt_rand() generator on PHP 7.1 and later, while other consumers combine weak randomness with clock-derived uniqid() values. The unauthenticated fpw.php password-reset flow uses a 12-letter generateRandomString('############') code as the sole secret, and redeeming t",
+      "cvss": {
+        "score": 7.4,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "severity": "HIGH"
+      },
+      "tier": 0,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://github.com/e107inc/e107/commit/0b43e3c05d09cf2dea94793900183d09ddac5b1b",
+        "https://github.com/e107inc/e107/commit/0bbee2c886acc0dd659c3cf51cee637d5f50d57b",
+        "https://github.com/e107inc/e107/commit/79e1d76d51f0803eaf380621027e8f9a2ec9bd7e",
+        "https://github.com/e107inc/e107/commit/f7bce4d4e15639bb4bfd3ce2c316040845413b86",
+        "https://github.com/e107inc/e107/pull/5855"
+      ],
+      "published": "2026-12-11T22:18:15.233"
+    },
+    {
+      "id": "CVE-2026-102288",
+      "description": "fastCRW is a fast, lightweight Rust web scraper, crawler, and search API with an MCP server for AI agents. Prior to 0.26.1, crw-server applies API-key authentication only to the API router, leaving POST /admin/breakers/reset, GET /metrics, and GET /metrics/renderer-breakers on the unauthenticated base router even when API keys are configured. An unauthenticated caller can reset renderer circuit breakers and read internal telemetry, causing availability tampering and information disclosure. A per",
+      "cvss": {
+        "score": 7.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+        "severity": "HIGH"
+      },
+      "tier": 0,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://github.com/fastcrw/crw/commit/1a662473da9a98173c4f7e6d42280049799d3895",
+        "https://github.com/fastcrw/crw/releases/tag/v0.26.1",
+        "https://github.com/fastcrw/crw/security/advisories/GHSA-qq8c-fch4-cxq7"
+      ],
+      "published": "2026-12-11T23:17:46.913"
+    },
+    {
+      "id": "CVE-2026-149866",
+      "description": "The Custom Checkout Fields for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'order_alg_wc_checkout_field_1' parameter in all versions up to, and including, 1.9.7 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected payload is normalised by wp_kses_post() into a legitimate .tagsdiv el",
       "cvss": {
         "score": 7.2,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
@@ -113,346 +139,255 @@
         "WordPress"
       ],
       "references": [
-        "https://plugins.trac.wordpress.org/browser/multiparcels-shipping-for-woocommerce/tags/1.30.45/includes/class-mp-admin.php#L1767",
-        "https://plugins.trac.wordpress.org/browser/multiparcels-shipping-for-woocommerce/tags/1.30.45/includes/class-mp-admin.php#L5604",
-        "https://plugins.trac.wordpress.org/browser/multiparcels-shipping-for-woocommerce/tags/1.30.45/includes/class-mp-admin.php#L973",
-        "https://plugins.trac.wordpress.org/browser/multiparcels-shipping-for-woocommerce/tags/1.30.45/includes/class-mp-options.php#L286",
-        "https://plugins.trac.wordpress.org/changeset/3849459/multiparcels-shipping-for-woocommerce/trunk/includes/class-mp-admin.php"
+        "https://github.com/wpcodefactory/custom-checkout-fields-for-woocommerce",
+        "https://plugins.trac.wordpress.org/browser/custom-checkout-fields-for-woocommerce/tags/1.9.7/includes/class-alg-wc-ccf-frontend.php#L830",
+        "https://plugins.trac.wordpress.org/browser/custom-checkout-fields-for-woocommerce/tags/1.9.7/includes/class-alg-wc-ccf-frontend.php#L834",
+        "https://plugins.trac.wordpress.org/browser/custom-checkout-fields-for-woocommerce/tags/1.9.7/includes/class-alg-wc-ccf-order-details.php#L140",
+        "https://plugins.trac.wordpress.org/browser/custom-checkout-fields-for-woocommerce/tags/1.9.7/includes/class-alg-wc-ccf-order-details.php#L280"
       ],
-      "published": "2026-12-11T08:17:42.483"
+      "published": "2026-12-12T04:17:30.070"
     },
     {
-      "id": "CVE-2026-140258",
-      "description": "The RepairBuddy \u2013 Repair Shop CRM & Booking Plugin for WordPress plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the wc_job_extra_items_add function in all versions up to, and including, 4.1242 This makes it possible for unauthenticated attackers to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php). The nonce gating the vulnerable endpoint is printed",
+      "id": "CVE-2026-144398",
+      "description": "The \uc6cc\ub4dc\ud504\ub808\uc2a4 \uacb0\uc81c \uc2ec\ud50c\ud398\uc774 \u2013 \uc6b0\ucee4\uba38\uc2a4 \uacb0\uc81c \ud50c\ub7ec\uadf8\uc778 plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'refund_bank_account' parameter in all versions up to, and including, 5.7.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The nonce required by the unauthenticated AJAX handler is emitted on the public WooCommerce order-trac",
       "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
-        "severity": "MEDIUM"
+        "score": 7.2,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+        "severity": "HIGH"
       },
       "tier": 0,
       "matchedProducts": [
         "WordPress"
       ],
       "references": [
-        "https://downloads.wordpress.org/plugin/computer-repair-shop.4.1243.zip",
-        "https://plugins.trac.wordpress.org/browser/computer-repair-shop/tags/4.1237/lib/includes/classes/class-wcrb_signature.php#L31",
-        "https://plugins.trac.wordpress.org/browser/computer-repair-shop/tags/4.1237/lib/includes/classes/class-wcrb_signature.php#L715",
-        "https://plugins.trac.wordpress.org/browser/computer-repair-shop/tags/4.1237/lib/includes/classes/class-wcrb_signature.php#L836",
-        "https://plugins.trac.wordpress.org/browser/computer-repair-shop/tags/4.1237/lib/includes/reports/large_invoice.php#L198"
+        "https://plugins.trac.wordpress.org/browser/pgall-for-woocommerce/trunk/includes/class-pafw-ajax.php#L380",
+        "https://plugins.trac.wordpress.org/browser/pgall-for-woocommerce/trunk/includes/class-pafw-ajax.php#L58",
+        "https://plugins.trac.wordpress.org/browser/pgall-for-woocommerce/trunk/includes/class-pafw-exchange-return-manager.php#L163",
+        "https://plugins.trac.wordpress.org/browser/pgall-for-woocommerce/trunk/includes/class-pafw-exchange-return-manager.php#L232",
+        "https://plugins.trac.wordpress.org/browser/pgall-for-woocommerce/trunk/templates/myaccount/exchange-return-request.php#L22"
       ],
-      "published": "2026-12-11T07:17:17.277"
+      "published": "2026-12-12T06:18:54.747"
     },
     {
-      "id": "CVE-2026-149975",
-      "description": "PgBackWeb through 0.5.2 contains an improper restriction of excessive authentication attempts vulnerability in the RateLimit middleware protecting POST /auth/login. Unauthenticated attackers can rotate the X-Forwarded-For header value, trusted by c.RealIP() without an IPExtractor, to reset attempt counters and brute-force account passwords.",
+      "id": "CVE-2026-150654",
+      "description": "WWBN AVideo through 29.14.0 contains a missing authorization vulnerability in its shipped NGINX configuration that allows unauthenticated attackers to access password-protected live streams by requesting /live HLS resources directly. Attackers who know a stream path can download the .m3u8 playlist, AES-128 key files, and segments, bypassing Live password protection and HLS encryption.",
       "cvss": {
-        "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "score": 5.9,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
         "severity": "MEDIUM"
       },
       "tier": 0,
+      "matchedProducts": [
+        "Nginx"
+      ],
+      "references": [
+        "https://github.com/WWBN/AVideo/blob/c3edcc274c389816d434acadac07ee78eaf330c1/deploy/nginx/nginx.conf#L103-L145",
+        "https://github.com/WWBN/AVideo/security/advisories/GHSA-7h6j-2gh9-h9rw",
+        "https://www.vulncheck.com/advisories/wwbn-avideo-through-29.14.0-missing-authorization-in-nginx-live-hls-origin"
+      ],
+      "published": "2026-12-12T17:19:24.487"
+    },
+    {
+      "id": "CVE-2026-121855",
+      "description": "The T\u00edch h\u1ee3p Thanh To\u00e1n Qu\u00e9t M\u00e3 QR Code  WordPress plugin through 1.0.2 does not authenticate payment notifications on a default installation, as the shared secret is empty until the settings are first saved, allowing unauthenticated attackers to mark arbitrary WooCommerce orders as paid without payment.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 0,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpscan.com/vulnerability/ecea834b-2c3b-44ac-9ef2-168b92a68f29/"
+      ],
+      "published": "2026-12-12T06:18:53.670"
+    },
+    {
+      "id": "CVE-2026-121856",
+      "description": "The T\u00edch h\u1ee3p Thanh To\u00e1n Qu\u00e9t M\u00e3 QR Code  WordPress plugin through 1.0.2 does not verify that the requester owns an order before returning its status, allowing unauthenticated visitors to read the status of any WooCommerce order and to enumerate which orders exist.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 0,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpscan.com/vulnerability/7a45fb13-8c5e-47f4-8a20-54a00606eaca/"
+      ],
+      "published": "2026-12-12T06:18:53.790"
+    },
+    {
+      "id": "CVE-2026-84983",
+      "description": "Hestia Control Panel is a lightweight and powerful control panel for the modern web. Prior to 1.9.7, HestiaCP embeds an authenticated user's database password directly in single-quoted MySQL and PostgreSQL management statements in func/db.sh without escaping it for the target SQL dialect. A user who can invoke v-add-database or v-change-database-password, or use the database host password change operation, can terminate the password literal and inject additional statements that execute with the ",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "PostgreSQL",
+        "MySQL"
+      ],
+      "references": [
+        "https://github.com/hestiacp/hestiacp/commit/27ba04570f626a6a82898ac18d10f4d1976161a6",
+        "https://github.com/hestiacp/hestiacp/pull/5511",
+        "https://github.com/hestiacp/hestiacp/releases/tag/1.9.7",
+        "https://github.com/hestiacp/hestiacp/security/advisories/GHSA-8w7m-g9c2-9q9p"
+      ],
+      "published": "2026-12-11T21:20:52.007"
+    },
+    {
+      "id": "CVE-2026-9020",
+      "description": "The Simple User Registration plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 6.8 This is due to a missing role validation on the wp_field array before it is passed to wp_insert_user() in WPR_Register::create_user(), allowing the attacker-supplied 'role' key to be accepted without restriction. This makes it possible for unauthenticated attackers to register accounts with arbitrary roles, including administrator, leading to full site compromise.",
+      "cvss": {
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://plugins.trac.wordpress.org/browser/wp-registration/tags/6.8/inc/classes/class.register.php#L49",
+        "https://plugins.trac.wordpress.org/browser/wp-registration/tags/6.8/inc/hooks.php#L30",
+        "https://plugins.trac.wordpress.org/browser/wp-registration/tags/6.8/wp-registration.php#L128",
+        "https://plugins.trac.wordpress.org/changeset/3625356/wp-registration/trunk/inc/classes/class.register.php",
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/9ccf1503-d9e9-4b3b-ad24-c2c4a4a132c3?source=cve"
+      ],
+      "published": "2026-12-12T13:19:01.040"
+    },
+    {
+      "id": "CVE-2026-63347",
+      "description": "Suricata-Update is a tool for updating Suricata rules. Prior to 1.3.8, embedded-file handling for downloaded tar and zip rule archives does not confine destination paths for files referenced by rule keywords such as lua, filemd5, filesha1 and filesha256. A malicious rule archive can reference members containing parent-directory traversal components and cause attacker-controlled files to be written outside the configured rules directory with the updater's filesystem privileges. Root-running deplo",
+      "cvss": {
+        "score": 8.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
       "matchedProducts": [
         "ESET"
       ],
       "references": [
-        "https://github.com/eduardolat/pgbackweb/blob/v0.5.2/cmd/app/main.go#L49-L52",
-        "https://github.com/eduardolat/pgbackweb/blob/v0.5.2/internal/view/middleware/rate_limit.go#L34-L47",
-        "https://github.com/eduardolat/pgbackweb/blob/v0.5.2/internal/view/web/auth/router.go#L29-L33",
-        "https://github.com/eduardolat/pgbackweb/security/advisories/GHSA-3f22-5fv6-96h7",
-        "https://www.vulncheck.com/advisories/pgbackweb-through-0.5.2-login-rate-limit-bypass-via-x-forwarded-for"
+        "https://github.com/OISF/suricata-update/commit/fae50697dff60364d6f0638908c6762eec3b421c",
+        "https://github.com/OISF/suricata-update/releases/tag/1.3.8",
+        "https://github.com/OISF/suricata-update/security/advisories/GHSA-6v4p-4w5x-9fp2",
+        "https://redmine.openinfosecfoundation.org/issues/8633",
+        "https://lists.debian.org/debian-lts-announce/2026/10/msg00018.html"
       ],
-      "published": "2026-12-11T00:17:18.860"
+      "published": "2026-12-11T22:18:23.450"
     },
     {
-      "id": "CVE-2026-147708",
-      "description": "fastify is a fast and low overhead web framework for Node.js. In versions through 5.12.8, when a route's headers schema is a schema object registered with addSchema and carrying a root $id, fastify compiles the registered schema instead of its case-normalized copy, so header names written in canonical mixed case are checked against the lowercased request headers provided by Node.js and the constraints defined for those headers, such as required properties and dependencies, are not enforced. An u",
+      "id": "CVE-2026-150513",
+      "description": "Luzifer nginx-sso before 0.27.8 contains an incorrect authorization vulnerability that allows authenticated users to bypass ACL group deny rules depending on group ordering. Because checkAccess in acl.go returns on the first matching group, users in both allowed and denied groups can access backends meant to be protected from them.",
       "cvss": {
-        "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-        "severity": "MEDIUM"
+        "score": 8.1,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "severity": "HIGH"
       },
-      "tier": 0,
+      "tier": 1,
+      "matchedProducts": [
+        "Nginx"
+      ],
+      "references": [
+        "https://github.com/Luzifer/nginx-sso/blob/v0.27.7/acl.go#L117-L128",
+        "https://github.com/Luzifer/nginx-sso/commit/83bc0462e47ba7c816985ec2dbc8e33532fb0f08",
+        "https://github.com/Luzifer/nginx-sso/releases/tag/v0.27.8",
+        "https://github.com/Luzifer/nginx-sso/security/advisories/GHSA-8vcm-4gq3-w9fr",
+        "https://www.vulncheck.com/advisories/luzifer-nginx-sso-before-0.27.8-incorrect-authorization-via-acl-group-deny-ordering"
+      ],
+      "published": "2026-12-12T01:17:11.923"
+    },
+    {
+      "id": "CVE-2026-121654",
+      "description": "The Complianz | GDPR/CCPA Cookie Consent plugin for WordPress is vulnerable to unauthenticated Arbitrary File Read in versions up to, and including, 7.5.8 The cookie-blocker output filter scans rendered HTML for images with a regex but allows '|' as a quote delimiter. An unauthenticated user can submit a comment whose author name carries a pipe-quoted carrier URL. When the captured URL contains a google-maps service marker and the unanchored substring maps.googleapis.com/maps/api/staticmap, cmpl",
+      "cvss": {
+        "score": 8.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://plugins.trac.wordpress.org/browser/complianz-gdpr/tags/7.5.6/class-cookie-blocker.php#L539",
+        "https://plugins.trac.wordpress.org/browser/complianz-gdpr/tags/7.5.6/functions.php#L1840",
+        "https://plugins.trac.wordpress.org/browser/complianz-gdpr/tags/7.5.6/functions.php#L1937",
+        "https://plugins.trac.wordpress.org/browser/complianz-gdpr/tags/7.5.6/integrations/services/google-maps.php#L36",
+        "https://plugins.trac.wordpress.org/changeset/3822615/complianz-gdpr/trunk/functions.php"
+      ],
+      "published": "2026-12-12T13:18:57.777"
+    },
+    {
+      "id": "CVE-2026-132253",
+      "description": "The wpDataTables \u2013 WordPress Data Table, Dynamic Tables & Table Charts Plugin plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 6.6.1.2 via the excelBasedConstruct function. This is due to missing file extension and content-type validation on the attacker-supplied source URL, combined with an unconditional file_put_contents write before the reader validates the response body. This makes it possible for authenticated attackers, with subscriber-level",
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://plugins.trac.wordpress.org/browser/wpdatatables/tags/6.6.1.2/controllers/wdt_admin_ajax_actions.php#L103",
+        "https://plugins.trac.wordpress.org/browser/wpdatatables/tags/6.6.1.2/controllers/wdt_admin_ajax_actions.php#L106",
+        "https://plugins.trac.wordpress.org/browser/wpdatatables/tags/6.6.1.2/source/class.wdtconfigcontroller.php#L708",
+        "https://plugins.trac.wordpress.org/browser/wpdatatables/tags/6.6.1.2/source/class.wpdatatable.php#L1800",
+        "https://plugins.trac.wordpress.org/browser/wpdatatables/tags/6.6.1.2/source/class.wpdatatable.php#L1809"
+      ],
+      "published": "2026-12-12T13:18:58.007"
+    },
+    {
+      "id": "CVE-2026-150602",
+      "description": "Node Version Manager (nvm) is a POSIX-compliant shell function for managing multiple node.js versions. In versions 0.14.0 through 0.41.0, nvm runs npm in the current directory, where npm applies the `.npmrc` of the project that directory belongs to. A repository or archive that contains an `.npmrc` can therefore configure npm when the user runs nvm commands inside it, without running any of its code: `nvm debug`, and `nvm use` with npm 8.11 through 10.5, let it choose the directory npm writes it",
+      "cvss": {
+        "score": 7.0,
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
       "matchedProducts": [
         "Node.js"
       ],
       "references": [
-        "https://cna.openjsf.org/security-advisories.html",
-        "https://github.com/fastify/fastify/security/advisories/GHSA-5qj4-j8jg-phhx"
+        "https://github.com/nvm-sh/nvm/commit/d66749b21c38b58eb449f6205259f4a2cb639d23",
+        "https://github.com/nvm-sh/nvm/commit/e837e16067013aed9ad3532c2bae623fae1021c4",
+        "https://github.com/nvm-sh/nvm/commit/f07f4ed8f3c332ef51b8cf93a331e8229eda44f8",
+        "https://github.com/nvm-sh/nvm/security/advisories/GHSA-4gjg-3xjc-m52h"
       ],
-      "published": "2026-12-11T13:17:57.483"
+      "published": "2026-12-12T10:19:06.563"
     },
     {
-      "id": "CVE-2026-149921",
-      "description": "The MongoDB Python Driver's GridFS file API does not validate the type of a caller-supplied file name before using it to build a database query. An application that forwards an externally supplied value into the affected file-management operations may have that value treated as query criteria instead of a name, which can result in unintended modification or removal of stored file data.",
+      "id": "CVE-2026-150608",
+      "description": "Node Version Manager (nvm) is a POSIX-compliant shell function for managing multiple node.js versions. In versions 0.2.0 through 0.41.0, `install.sh` installs nvm with git into a new directory by running `git clone` with the source URL. git first looks for a clone source as a path relative to the current directory, so when the installer runs in a directory containing a repository or bundle at the path the URL also names, such as `https:/github.com/nvm-sh/nvm.git` inside an untrusted checkout or ",
       "cvss": {
-        "score": 9.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
-        "severity": "CRITICAL"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "MongoDB"
-      ],
-      "references": [
-        "https://github.com/mongodb/mongo-python-driver/security/advisories/GHSA-h32m-hh92-jhj8"
-      ],
-      "published": "2026-12-10T23:17:31.150"
-    },
-    {
-      "id": "CVE-2026-110538",
-      "description": "A **missing authorization check** flaw has been found in the extended_base_callback() function in extended_dn_in.c of the AD LDAP directory module in the **Samba** package. The directory resolves a WKGUID name by reading otherWellKnownObjects as the system account, then performs the caller\u2019s operation on the DN stored there. It does not check that the DN is an internal database record. A low-privileged network attacker or user who is authenticated to the directory, and who can write otherWellKno",
-      "cvss": {
-        "score": 8.8,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "score": 7.0,
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
         "severity": "HIGH"
       },
       "tier": 1,
       "matchedProducts": [
-        "Samba"
+        "Node.js"
       ],
       "references": [
-        "https://access.redhat.com/security/cve/CVE-2026-110538",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2595315",
-        "https://bugzilla.samba.org/show_bug.cgi?id=16245",
-        "https://www.samba.org/samba/security/CVE-2026-110538.html"
+        "https://github.com/nvm-sh/nvm/commit/1c2337aa70dd6e5a4944f4000914661cd3c8764f",
+        "https://github.com/nvm-sh/nvm/security/advisories/GHSA-m832-vhw2-3vrr"
       ],
-      "published": "2026-12-11T08:17:41.360"
+      "published": "2026-12-12T10:19:07.790"
     },
     {
-      "id": "CVE-2026-144168",
-      "description": "Incorrect Privilege Assignment vulnerability in axew3.com WP w3all phpBB wp-w3all-phpbb-integration allows Privilege Escalation.This issue affects WP w3all phpBB: from n/a before 3.2.8.9.",
-      "cvss": {
-        "score": 8.8,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-w3all-phpbb-integration/vulnerability/wordpress-wp-w3all-phpbb-plugin-3-2-8-9-privilege-escalation-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-11T18:23:55.333"
-    },
-    {
-      "id": "CVE-2026-120972",
-      "description": "A **missing check** of the session user during SMB reauthentication has been found in the smbd_smb2_reauth_generic_return() function in smb2_sesssetup.c of the SMB file server in the **Samba** package. This occurs because reauthentication keeps the session the first client opened and assigns that session to the user from the new login. A network attacker can open an anonymous session on the file server without an account. The victim has to connect to an SMB or HTTP server that the attacker contr",
-      "cvss": {
-        "score": 8.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "Samba"
-      ],
-      "references": [
-        "https://access.redhat.com/security/cve/CVE-2026-120972",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2574236",
-        "https://bugzilla.samba.org/show_bug.cgi?id=16295",
-        "https://www.samba.org/samba/security/CVE-2026-120972.html"
-      ],
-      "published": "2026-12-11T15:19:07.577"
-    },
-    {
-      "id": "CVE-2026-105519",
-      "description": "Improper resolution of path equivalence in Microsoft Internet Information Services allows an unauthorized attacker to execute code over a network.",
-      "cvss": {
-        "score": 8.1,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "Windows 10"
-      ],
-      "references": [
-        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-105519"
-      ],
-      "published": "2026-12-10T20:17:48.760"
-    },
-    {
-      "id": "CVE-2026-119082",
-      "description": "The OTP Authenticator plugin for WordPress is vulnerable to Authentication Bypass in versions up to, and including, 1.1 This is due to the plugin's passwordless-login API handler returning the generated one-time password inside the JSON response of the unauthenticated `request_otp_code` endpoint (the gateway's `request_code()` attaches `$result['otp_code'] = $otp_code` and `handle_api_request()` forwards the entire result through `wp_send_json_success()`), while the only gate \u2014 an `otpa_nonce` \u2014",
-      "cvss": {
-        "score": 8.1,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/otp-authenticator/tags/2.0",
-        "https://plugins.trac.wordpress.org/browser/otp-authenticator/trunk/inc/class-otpa-passwordless.php#L119",
-        "https://plugins.trac.wordpress.org/browser/otp-authenticator/trunk/inc/class-otpa-passwordless.php#L127",
-        "https://plugins.trac.wordpress.org/browser/otp-authenticator/trunk/inc/class-otpa.php#L284",
-        "https://plugins.trac.wordpress.org/browser/otp-authenticator/trunk/inc/class-otpa.php#L462"
-      ],
-      "published": "2026-12-11T07:17:13.443"
-    },
-    {
-      "id": "CVE-2026-147825",
-      "description": "The WP Directory Kit plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.6.5 via the 'field_type' parameter parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where .php file types can be uploaded and included.",
-      "cvss": {
-        "score": 8.1,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/wpdirectorykit/trunk/application/helpers/Basic.php#L179",
-        "https://plugins.trac.wordpress.org/browser/wpdirectorykit/trunk/application/helpers/Basic.php#L182",
-        "https://plugins.trac.wordpress.org/browser/wpdirectorykit/trunk/elementor-elements/classes/wdk-search.php#L200",
-        "https://plugins.trac.wordpress.org/browser/wpdirectorykit/trunk/vendor/Winter_MVC/core/helpers.php#L770",
-        "https://plugins.trac.wordpress.org/browser/wpdirectorykit/trunk/vendor/Winter_MVC/core/mvc_loader.php#L170"
-      ],
-      "published": "2026-12-11T09:17:43.470"
-    },
-    {
-      "id": "CVE-2026-118236",
-      "description": "The Rencontre \u2013 Dating Site plugin for WordPress is vulnerable to Authentication Bypass via CBC Bitflipping in all versions up to, and including, 3.14 The plugin's auto-login tokens encode `ID|user_login|timestamp` using AES-256-CBC and expose both the ciphertext (`rencoo`) and the IV (`rencii`) as unprotected GET parameters, with the unauthenticated `rencwidget()` handler applying no MAC or authenticated-encryption verification and never confirming that the decrypted ID matches the resolved log",
-      "cvss": {
-        "score": 8.1,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/rencontre/tags/3.14/inc/rencontre_cron.php#L202",
-        "https://plugins.trac.wordpress.org/browser/rencontre/tags/3.14/rencontre.php#L542",
-        "https://plugins.trac.wordpress.org/browser/rencontre/tags/3.14/rencontre.php#L546",
-        "https://plugins.trac.wordpress.org/browser/rencontre/tags/3.14/rencontre.php#L552",
-        "https://www.wordfence.com/threat-intel/vulnerabilities/id/be14a2b6-1d97-42cd-a44e-c2aa6171335a?source=cve"
-      ],
-      "published": "2026-12-11T12:19:56.070"
-    },
-    {
-      "id": "CVE-2026-56106",
-      "description": "Iocharger firmware before 20261027 contains a missing authentication vulnerability in the ctrl202 driver board control service, which accepts checksum-only UDP messages on all interfaces. Attackers on the charger network or default Wi-Fi hotspot can broadcast packets to start or stop charging, unlock cables, clear critical faults, and reboot chargers, creating safety risks.",
-      "cvss": {
-        "score": 8.1,
-        "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "OpenJDK"
-      ],
-      "references": [
-        "https://signal11.io/advisories/iocharger-missing-authentication",
-        "https://signal11.io/advisories/iocharger-test-mode-access-control",
-        "https://www.vulncheck.com/advisories/iocharger-firmware-before-20261027-missing-authentication-in-ctrl202-control-service"
-      ],
-      "published": "2026-12-11T15:19:50.220"
-    },
-    {
-      "id": "CVE-2026-56107",
-      "description": "Iocharger firmware before 20261027 contains a missing authentication vulnerability that allows unauthenticated network attackers to enable the ctrl202 manufacturing test mode via a crafted UDP message. Attackers on the charger network or default Wi-Fi hotspot can control power relays, protective earth, cable lock, Control Pilot, and energy meter values, endangering vehicles and users.",
-      "cvss": {
-        "score": 8.1,
-        "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "OpenJDK"
-      ],
-      "references": [
-        "https://signal11.io/advisories/iocharger-missing-authentication",
-        "https://signal11.io/advisories/iocharger-test-mode-access-control",
-        "https://www.vulncheck.com/advisories/iocharger-firmware-before-20261027-unauthenticated-ctrl202-manufacturing-test-mode-activation",
-        "https://signal11.io/advisories/iocharger-test-mode-access-control"
-      ],
-      "published": "2026-12-11T15:19:50.417"
-    },
-    {
-      "id": "CVE-2026-35017",
-      "description": "Iocharger firmware before 20261027 contains an OS command injection vulnerability that allows authenticated users to execute commands as root by submitting crafted input to the embedded web management interface. Attackers near the charger can connect through the default-enabled Wi-Fi hotspot and inject shell commands to fully compromise the charger.",
-      "cvss": {
-        "score": 8.0,
-        "vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "OpenJDK"
-      ],
-      "references": [
-        "https://signal11.io/advisories/iocharger-web-interface-remote-code-execution",
-        "https://www.vulncheck.com/advisories/iocharger-firmware-before-20261027-os-command-injection-via-web-management-interface"
-      ],
-      "published": "2026-12-11T15:19:49.720"
-    },
-    {
-      "id": "CVE-2026-123885",
-      "description": "Starting Spring Boot applications in Spring Tools with live information mode enabled makes the running application vulnerable to JMX-based remote code execution. It affects the live information feature in all environments (Eclipse, VS Code, Theia, Cursor) except the recently introduced extension for Claude Code.\n\nAffected versions:\n- Spring Tools for Eclipse: 5.4.1 and earlier\n- Spring Tools for VSCode / Cursor / Theia: 2.4.1 and earlier",
-      "cvss": {
-        "score": 7.8,
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "Visual Studio Code"
-      ],
-      "references": [
-        "https://spring.io/security/cve-2026-123885"
-      ],
-      "published": "2026-12-11T03:20:20.773"
-    },
-    {
-      "id": "CVE-2026-126983",
-      "description": "A **nonce reuse** flaw has been found in the smb2_signing_calc_signature() function in libcli/smb/smb2_signing.c of SMB3 signing in the **Samba** package. AES-128-GMAC builds its signature nonce from the SMB message id. Those ids are unique on one connection and start again when the session is bound to another connection, while the binding exchange stays on the existing session's signing key. The server also signs the error reply to a session-setup request that carries an invalid signature, usin",
-      "cvss": {
-        "score": 7.4,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "Samba"
-      ],
-      "references": [
-        "https://access.redhat.com/security/cve/CVE-2026-126983",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2574237",
-        "https://bugzilla.samba.org/show_bug.cgi?id=16314",
-        "https://www.samba.org/samba/security/CVE-2026-126983.html",
-        "https://bugzilla.samba.org/show_bug.cgi?id=16314"
-      ],
-      "published": "2026-12-11T12:19:56.450"
-    },
-    {
-      "id": "CVE-2026-136493",
-      "description": "PostgreSQL Anonymizer contains a vulnerability that allows a user who owns a table, or a database, to inject arbitrary SQL into the masking queries and have it run with the privileges of the role that applies the masking rules. A table owner can declare a sampling rule with a security label such as `TABLESAMPLE BERNOULLI(10)`. The validation of this label only checks that it parses as a single statement; it does not enforce the `anon.restrict_to_trusted_schemas` protection and does not constrain",
-      "cvss": {
-        "score": 6.8,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:L/A:L",
-        "severity": "MEDIUM"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "PostgreSQL"
-      ],
-      "references": [
-        "https://gitlab.com/dalibo/postgresql_anonymizer/-/blob/latest/NEWS.md",
-        "https://gitlab.com/dalibo/postgresql_anonymizer/-/issues/743",
-        "https://gitlab.com/dalibo/postgresql_anonymizer/-/issues/751"
-      ],
-      "published": "2026-12-11T18:23:11.647"
-    },
-    {
-      "id": "CVE-2026-103959",
-      "description": "The WCFM Marketplace \u2013 Multivendor Marketplace for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Vendor Store 'Phone' and 'Social' Fields in all versions up to, and including, 3.8.3 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with custom-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. On marketplaces with WCFM Member",
+      "id": "CVE-2026-142131",
+      "description": "The Advanced Classifieds & Directory Pro plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'custom_fields[].value (key=views)' parameter in all versions up to, and including, 3.5.5 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The int-cast sanitization present in the ",
       "cvss": {
         "score": 6.4,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
@@ -463,132 +398,155 @@
         "WordPress"
       ],
       "references": [
-        "https://plugins.trac.wordpress.org/changeset/3779322/",
-        "https://www.wordfence.com/threat-intel/vulnerabilities/id/a7f6a83f-c7cb-4bc8-8019-1099ab45775f?source=cve"
+        "https://plugins.trac.wordpress.org/browser/advanced-classifieds-and-directory-pro/tags/3.5.5/admin/listings.php#L665",
+        "https://plugins.trac.wordpress.org/browser/advanced-classifieds-and-directory-pro/tags/3.5.5/admin/listings.php#L694",
+        "https://plugins.trac.wordpress.org/browser/advanced-classifieds-and-directory-pro/tags/3.5.5/includes/roles.php#L75",
+        "https://plugins.trac.wordpress.org/changeset/3861101/advanced-classifieds-and-directory-pro/trunk/admin/listings.php",
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/0fb11558-0bca-45c5-b155-a14e3cbd97f8?source=cve"
       ],
-      "published": "2026-12-11T03:20:19.183"
+      "published": "2026-12-12T04:17:28.730"
     },
     {
-      "id": "CVE-2026-92968",
-      "description": "The WCFM \u2013 Frontend Manager for WooCommerce, Multi Vendor Marketplaces plugin for WordPress is vulnerable to Missing Authorization in versions up to, and including, 6.8.1 This is due to the WCFM_Products_Manage_Controller::processing() function accepting an attacker-controlled 'pro_id' in the wcfm_products_manage_form payload and passing it directly to wp_update_post() with no object-level ownership check and no current_user_can('edit_post', $pro_id) check \u2014 the only gate on the wp_ajax_wcfm_aja",
+      "id": "CVE-2026-150600",
+      "description": "Node Version Manager (nvm) is a POSIX-compliant shell function for managing multiple node.js versions. In versions 0.40.0 through 0.41.0, nvm parses `.nvmrc` with external commands that receive part of its content as command-line arguments: the duplicate-key check passes each key (the text before a line's first `=`) to `grep`, and `nvm_is_valid_version` passes prerelease-shaped text to `awk`; in pdksh (OpenBSD's `/bin/sh`) and mksh, which have no `printf` builtin, nvm's internal output also runs",
       "cvss": {
-        "score": 4.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+        "score": 4.4,
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:N/A:N",
         "severity": "MEDIUM"
       },
       "tier": 1,
       "matchedProducts": [
-        "WordPress"
+        "Node.js"
       ],
       "references": [
-        "https://plugins.svn.wordpress.org/wc-frontend-manager/",
-        "https://plugins.trac.wordpress.org/browser/wc-frontend-manager/tags/6.8.1/controllers/products-manager/wcfm-controller-products-manage.php#L108",
-        "https://plugins.trac.wordpress.org/browser/wc-frontend-manager/tags/6.8.1/controllers/products-manager/wcfm-controller-products-manage.php#L96",
-        "https://plugins.trac.wordpress.org/browser/wc-frontend-manager/tags/6.8.1/core/class-wcfm-ajax.php#L151",
-        "https://plugins.trac.wordpress.org/changeset/3779286/wc-frontend-manager/trunk/controllers/products-manager/wcfm-controller-products-manage.php"
+        "https://github.com/nvm-sh/nvm/commit/5671e688d2d4b32b1c1a178c7fbf0cd5c0f5d30c",
+        "https://github.com/nvm-sh/nvm/commit/e4fcf988c561af627e3987470ddac38c1254fead",
+        "https://github.com/nvm-sh/nvm/commit/f7280d116e24ccce822313d13f50f3c8d0748b06",
+        "https://github.com/nvm-sh/nvm/security/advisories/GHSA-3jh4-6rc3-788f"
       ],
-      "published": "2026-12-11T07:17:19.243"
+      "published": "2026-12-12T10:19:06.130"
     },
     {
-      "id": "CVE-2026-136495",
-      "description": "PostgreSQL Anonymizer contains a vulnerability that allows masked roles to run RESTRICTED functions, such as anon.hash(), which they are not supposed to call. With transparent dynamic masking enabled, the check that forbids a masked role from calling a RESTRICTED function only inspects ordinary function calls in the top-level query. A masked role can bypass it by calling the function through a user-defined operator, inside a CREATE TABLE AS statement, or through a column default evaluated by a D",
+      "id": "CVE-2026-130026",
+      "description": "Node Version Manager (nvm) is a POSIX-compliant shell function for managing multiple node.js versions. In versions 0.2.0 through 0.41.0, nvm extracts downloaded node.js and io.js archives, binary and source, with `tar --strip-components 1` (on OpenBSD, an equivalent `-s` name rewrite). Tars without an `openat2`-based extraction jail, including upstream GNU tar through 1.35 and busybox tar, check a member name for a leading `/` before the first component is stripped, so a member named `node-vX.Y.",
       "cvss": {
-        "score": 4.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
-        "severity": "MEDIUM"
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "severity": "LOW"
       },
       "tier": 1,
       "matchedProducts": [
-        "PostgreSQL"
+        "Node.js"
       ],
       "references": [
-        "https://gitlab.com/dalibo/postgresql_anonymizer/-/blob/latest/NEWS.md",
-        "https://gitlab.com/dalibo/postgresql_anonymizer/-/issues/757"
+        "https://github.com/nvm-sh/nvm/commit/6f5767a530d186f013dca720c30858577e773f1d",
+        "https://github.com/nvm-sh/nvm/security/advisories/GHSA-p2mr-6mr4-wh65"
       ],
-      "published": "2026-12-11T18:23:11.967"
+      "published": "2026-12-12T10:19:02.060"
     },
     {
-      "id": "CVE-2026-92264",
-      "description": "Lutece Blobstore is a filesystem-backed blob storage plugin for Lutece applications. Prior to 2.1.3, the unauthenticated /jsp/site/plugins/blobstore/DoDownloadBlob.jsp endpoint built a served file path directly from its blob_key parameter without path sanitization or a signed-request check. An unauthenticated remote attacker could supply traversal sequences to escape the blobstore base directory and read any file accessible to the Tomcat or Lutece process, potentially exposing configuration cred",
+      "id": "CVE-2026-111047",
+      "description": "FOSSBilling is an open source billing and client-management platform. From 0.6.0 until 0.8.8, POST /api/admin/system/update_params passes a submitted setting name to System\\Service::canUpdateParam(), which performs a case-sensitive protected-key comparison, before SettingRepository::findOneByParam() resolves the same name through a case-insensitive MySQL or MariaDB collation. A staff member without manage_company_details can submit a differently cased key such as Company_Account_Number and updat",
       "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "MySQL"
+      ],
+      "references": [
+        "https://github.com/FOSSBilling/FOSSBilling/commit/bac710510e0355c1ce6d1dd048f860fa18e9896b",
+        "https://github.com/FOSSBilling/FOSSBilling/releases/tag/0.8.8",
+        "https://github.com/FOSSBilling/FOSSBilling/security/advisories/GHSA-42g2-977p-7g5c"
+      ],
+      "published": "2026-12-11T21:17:57.960"
+    },
+    {
+      "id": "CVE-2026-68544",
+      "description": "FOSSBilling is an open source billing and client-management platform. From 0.5.5 until 0.8.5, the guest password-reset confirmation methods src/modules/Client/Api/Guest.php::update_password() and src/modules/Staff/Api/Guest.php::update_password() replace account passwords without calling Profile\\Service::invalidateSessions(). A previously obtained client or administrator session therefore remains usable after the account owner completes a password reset, allowing continued account access despite",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://github.com/FOSSBilling/FOSSBilling/commit/48f4d96db870067d5ee8d9ffad7641692f1afcf4",
+        "https://github.com/FOSSBilling/FOSSBilling/pull/3983",
+        "https://github.com/FOSSBilling/FOSSBilling/releases/tag/0.8.5",
+        "https://github.com/FOSSBilling/FOSSBilling/security/advisories/GHSA-rrp7-fvc6-xxrw"
+      ],
+      "published": "2026-12-11T21:20:46.310"
+    },
+    {
+      "id": "CVE-2026-150665",
+      "description": "PyMoDAQ before 4.4.13, before 5.1.15, 5.2.0 before 5.2.14, and 5.3.0 before 5.3.10 contains a code execution vulnerability in the XML settings reader, which passes parameter attributes to eval() in elt_to_dict and set_txt_from_elt. Attackers can trick users into loading crafted preset or settings XML files with malicious limits, states, list, color, dict or date values to execute Python code with the user's privileges.",
+      "cvss": {
+        "score": 7.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
         "severity": "HIGH"
       },
       "tier": 2,
       "matchedProducts": [
-        "Apache Tomcat"
+        "ESET"
       ],
       "references": [
-        "https://github.com/lutece-platform/lutece-tech-plugin-blobstore/commit/f831fa2bef8f8fba05a34cc83820ab8d98a816c2",
-        "https://github.com/lutece-platform/lutece-tech-plugin-blobstore/releases/tag/plugin-blobstore-2.1.3",
-        "https://github.com/lutece-platform/lutece-tech-plugin-blobstore/security/advisories/GHSA-2q8p-7wxr-xj7q"
+        "https://github.com/PyMoDAQ/PyMoDAQ/commit/041e8a22b3dbe3c986ec0ea3c6b46a22f5efe374",
+        "https://github.com/PyMoDAQ/PyMoDAQ/commit/2236a112bf5ac6a09080d3d68a9a7e41b2646424",
+        "https://github.com/PyMoDAQ/PyMoDAQ/commit/77e9ad38c797a6e1404d6fb611d1afc188d831fb",
+        "https://github.com/PyMoDAQ/PyMoDAQ/commit/9f627af9933f625cd56a400d9a7f201ece489269",
+        "https://github.com/PyMoDAQ/PyMoDAQ/releases/tag/4.4.13"
       ],
-      "published": "2026-12-10T20:21:35.840"
+      "published": "2026-12-12T17:19:26.660"
     },
     {
-      "id": "CVE-2026-149986",
-      "description": "Mailu before 2024.06.74 contains an incorrect authorization vulnerability in its Nginx configuration that allows unauthenticated attackers to bypass the /internal route restriction via the unanchored ~ /api regex location. Attackers can request /internal/rspamd/vault/v1/dkim/ paths for domains beginning with api to retrieve private DKIM keys and sign mail as that domain.",
+      "id": "CVE-2026-150447",
+      "description": "parse-nested-form-data from 1.0.0 before 1.1.0 contains an inefficient algorithmic complexity vulnerability in parseFormData that allows unauthenticated remote attackers to block the Node.js event loop. Attackers can submit a form field name with a large array index, forcing sparse array compaction via flat and splice to stall the server and deny service.",
       "cvss": {
         "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
         "severity": "HIGH"
       },
       "tier": 2,
       "matchedProducts": [
-        "Nginx"
+        "Node.js"
       ],
       "references": [
-        "https://github.com/Mailu/Mailu/blob/2024.06.73/core/admin/mailu/internal/views/rspamd.py#L16-L37",
-        "https://github.com/Mailu/Mailu/blob/2024.06.73/core/nginx/conf/nginx.conf#L268-L285",
-        "https://github.com/Mailu/Mailu/commit/0f725391d7733468ebb56925ea362ba0ce4c99e0",
-        "https://github.com/Mailu/Mailu/commit/7b50f69e17c34360ea9cdd2762bafec4a8db8633",
-        "https://github.com/Mailu/Mailu/releases/tag/2024.06.74"
+        "https://github.com/milamer/parse-nested-form-data/blob/v1.0.1/src/index.ts#L527-L531",
+        "https://github.com/milamer/parse-nested-form-data/commit/cd88e9e2f8ff087b6aff85904a581363fcc08834",
+        "https://github.com/milamer/parse-nested-form-data/releases/tag/v1.1.0",
+        "https://github.com/milamer/parse-nested-form-data/security/advisories/GHSA-27g4-8gfp-mm2j",
+        "https://www.vulncheck.com/advisories/parse-nested-form-data-from-1.0.0-before-1.1.0-inefficient-algorithmic-complexity-via-parseformdata"
       ],
-      "published": "2026-12-11T00:17:20.950"
+      "published": "2026-12-11T21:20:43.590"
     },
     {
-      "id": "CVE-2026-16795",
-      "description": "The Quiz Maker Business, Developer, and Agency plugins for WordPress is vulnerable to SQL Injection via the 'user_id' parameter in all versions up to, and including, 8.8.6 (Business), up to, and including, 21.8.6 (Developer), and up to, and including, 31.8.6 (Agency) due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing qu",
+      "id": "CVE-2026-102338",
+      "description": "uhttpd is a small HTTP server. Prior to commit f6c2fcfa539de49ddf6de8f805110c8804602e98, client_parse_header in client.c imposes neither a header-count limit nor a cumulative-header-byte budget before blobmsg_add_string appends headers to the heap-backed cl->hdr buffer. An unauthenticated attacker with network access to the service can keep concurrent requests in the header phase by streaming header lines without a terminating empty line; the approximately 4096-byte per-line limit does not preve",
       "cvss": {
         "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
         "severity": "HIGH"
       },
       "tier": 2,
       "matchedProducts": [
-        "WordPress"
+        "Apache HTTP Server"
       ],
       "references": [
-        "https://ays-pro.com/changelog-for-quiz-maker-pro",
-        "https://www.wordfence.com/threat-intel/vulnerabilities/id/afa25845-492e-4c72-a1c4-1d7f6c2f3020?source=cve"
+        "https://github.com/openwrt/uhttpd/commit/f6c2fcfa539de49ddf6de8f805110c8804602e98",
+        "https://github.com/openwrt/uhttpd/security/advisories/GHSA-vhx4-3p5q-m59q",
+        "https://github.com/openwrt/uhttpd/security/advisories/GHSA-vhx4-3p5q-m59q"
       ],
-      "published": "2026-12-11T06:18:12.300"
+      "published": "2026-12-11T23:17:47.907"
     },
     {
-      "id": "CVE-2026-136525",
-      "description": "The Support Genix \u2013 Helpdesk, AI Chatbot, Knowledge Base & Customer Support Ticketing System plugin for WordPress is vulnerable to time-based SQL Injection via the 'payload' parameter in all versions up to, and including, 1.4.59 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensi",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/support-genix-lite/tags/1.4.59/api/v1/ApbdWpsAPI_Ticket.php#L755",
-        "https://plugins.trac.wordpress.org/browser/support-genix-lite/tags/1.4.59/core/ApbdWpsModel.php#L1173",
-        "https://plugins.trac.wordpress.org/browser/support-genix-lite/tags/1.4.59/core/ApbdWpsModel.php#L1565",
-        "https://plugins.trac.wordpress.org/browser/support-genix-lite/tags/1.4.59/core/ApbdWpsModel.php#L1696",
-        "https://plugins.trac.wordpress.org/browser/support-genix-lite/tags/1.4.59/libs/Apbd_Wps_APIBase.php#L45"
-      ],
-      "published": "2026-12-11T07:17:15.730"
-    },
-    {
-      "id": "CVE-2026-3420",
-      "description": "The Advanced Access Manager \u2013 Access Governance for WordPress plugin for WordPress is vulnerable to Local PHP File Inclusion in all versions up to, and including, 7.0.11 via the 'aam-post-list' shortcode. This makes it possible for authenticated attackers, with Contributor-level access and above, to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution ",
+      "id": "CVE-2026-149593",
+      "description": "The Location Weather \u2013 WordPress Weather Forecast, Air Quality & Weather Widget plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 3.1.2 via the 'attributes[blockName]' parameter parameter. This makes it possible for authenticated attackers, with contributor-level access and above, to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensit",
       "cvss": {
         "score": 7.5,
         "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
@@ -599,92 +557,57 @@
         "WordPress"
       ],
       "references": [
-        "https://plugins.trac.wordpress.org/browser/advanced-access-manager/trunk/application/Backend/tmpl/partial/post-list.php#L15",
-        "https://plugins.trac.wordpress.org/browser/advanced-access-manager/trunk/application/Service/Shortcode/Handler/PostList.php#L47",
-        "https://plugins.trac.wordpress.org/changeset/3477475",
-        "https://www.wordfence.com/threat-intel/vulnerabilities/id/ce35b059-c1fd-443c-ace8-94ce01b3b62e?source=cve"
+        "https://plugins.trac.wordpress.org/browser/location-weather/tags/3.1.1/includes/Blocks/Includes/Render_Blocks_Templates.php#L126",
+        "https://plugins.trac.wordpress.org/browser/location-weather/tags/3.1.1/includes/Blocks/Includes/Render_Blocks_Templates.php#L64",
+        "https://plugins.trac.wordpress.org/browser/location-weather/tags/3.1.1/includes/Blocks/Includes/Render_Blocks_Templates.php#L87",
+        "https://plugins.trac.wordpress.org/browser/location-weather/tags/3.1.1/includes/Blocks/Includes/Weather_Block_Register.php#L118",
+        "https://plugins.trac.wordpress.org/changeset/3861548"
       ],
-      "published": "2026-12-11T07:17:18.897"
+      "published": "2026-12-12T06:18:58.603"
     },
     {
-      "id": "CVE-2026-149121",
-      "description": "The GamiPress \u2013 Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'filter[date_query][before][relation]' parameter in all versions up to, and including, 8.2.3 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that c",
+      "id": "CVE-2026-150603",
+      "description": "Node Version Manager (nvm) is a POSIX-compliant shell function for managing multiple node.js versions. In versions 0.2.0 through 0.41.0, nvm downloads each node.js or io.js archive to a fixed path derived from its name, verifies its checksum there, and then uses it. curl opens its output file only when the response body begins, so the download of an earlier, still running `nvm install` of the same version can open that path after a later install has removed it, and write into it after the later ",
       "cvss": {
         "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
         "severity": "HIGH"
       },
       "tier": 2,
       "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://github.com/nvm-sh/nvm/commit/cb7b66c729a6c7a5d233af103f095beb9b37f67f",
+        "https://github.com/nvm-sh/nvm/security/advisories/GHSA-54hj-mm25-7846"
+      ],
+      "published": "2026-12-12T10:19:06.777"
+    },
+    {
+      "id": "CVE-2026-92614",
+      "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, and more! plugin for WordPress is vulnerable to Missing Authorization leading to Account Takeover in all versions up to, and including, 7.4.3 The vulnerability exists because the bundled OAuth 2.0 authorization server allows unauthenticated dynamic client registration with no host allow-list on redirect URIs, and the consent screen's `collect_params` function passes the attacker-supplied `client_name` parameter through `Support::guess_app_name()`",
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "ESET",
         "WordPress"
       ],
       "references": [
-        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/includes/api.php#L19",
-        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/includes/api/class-wp-rest-gamipress-posts-controller.php#L148",
-        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/includes/api/class-wp-rest-gamipress-posts-controller.php#L200",
-        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/includes/api/class-wp-rest-gamipress-posts-controller.php#L375",
-        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/includes/api/class-wp-rest-gamipress-posts-controller.php#L41"
+        "https://plugins.trac.wordpress.org/browser/events-manager/tags/7.4.3/classes/lib/wp-oauth-app-passwords/src/App_Passwords.php#L68",
+        "https://plugins.trac.wordpress.org/browser/events-manager/tags/7.4.3/classes/lib/wp-oauth-app-passwords/src/Endpoints/Authorize.php#L118",
+        "https://plugins.trac.wordpress.org/browser/events-manager/tags/7.4.3/classes/lib/wp-oauth-app-passwords/src/Endpoints/Register.php#L15",
+        "https://plugins.trac.wordpress.org/browser/events-manager/tags/7.4.3/classes/lib/wp-oauth-app-passwords/src/Server.php#L266",
+        "https://plugins.trac.wordpress.org/browser/events-manager/tags/7.4.3/classes/lib/wp-oauth-app-passwords/src/Support.php#L159"
       ],
-      "published": "2026-12-11T09:17:44.360"
+      "published": "2026-12-12T10:19:08.010"
     },
     {
-      "id": "CVE-2026-133326",
-      "description": "fastify is a fast and low overhead web framework for Node.js. In versions 5.0.0 through 5.12.8, when an async hook rejects a request by sending a response, such as an authentication hook returning a 401, and a later async hook that performs I/O still holds the response, fastify treats the reply as sent as soon as the client disconnects, even though nothing was written, and continues the request lifecycle so the protected route handler runs. An unauthenticated attacker can make a protected handle",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Node.js"
-      ],
-      "references": [
-        "https://cna.openjsf.org/security-advisories.html",
-        "https://github.com/fastify/fastify/security/advisories/GHSA-xf8g-mcp2-r5vm"
-      ],
-      "published": "2026-12-11T13:17:47.540"
-    },
-    {
-      "id": "CVE-2026-135218",
-      "description": "fastify is a fast and low overhead web framework for Node.js. In versions 5.0.0 through 5.12.8, fastify keeps every received request body chunk in memory until the body is complete, while bodyLimit only counts bytes and not chunks, so a client that sends a body in very small pieces, for example one byte per chunk with chunked transfer encoding, makes the server retain about 200 times the body size for bodies under the default 1 MiB limit, and about 30 times in versions before 5.12.6. Because req",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Node.js"
-      ],
-      "references": [
-        "https://cna.openjsf.org/security-advisories.html",
-        "https://github.com/fastify/fastify/security/advisories/GHSA-5jx6-q7gq-p2vm"
-      ],
-      "published": "2026-12-11T13:17:47.883"
-    },
-    {
-      "id": "CVE-2026-150002",
-      "description": "Tinyhttp @tinyhttp/send before 2.2.13 contains an uncaught exception vulnerability in sendFile() that allows unauthenticated remote attackers to crash the Node.js server process. Attackers can request a directory name such as '.' through res.sendFile(), triggering an unhandled EISDIR stream error that terminates the process and denies service to all clients.",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Node.js"
-      ],
-      "references": [
-        "https://github.com/tinyhttp/tinyhttp/blob/a08514de57f9bcc29946f1e5cd0b37588876aac2/packages/send/src/sendFile.ts#L90-L179",
-        "https://github.com/tinyhttp/tinyhttp/commit/bd9b91293c56466a6a8a5e5726b6e3c98717011f",
-        "https://www.vulncheck.com/advisories/tinyhttp-tinyhttp-send-before-2.2.13-denial-of-service-via-sendfile-directory-path"
-      ],
-      "published": "2026-12-11T17:20:45.340"
-    },
-    {
-      "id": "CVE-2026-149870",
-      "description": "Postiz did not invalidate earlier reset links after a successful password reset. The fix gives new reset links a 20-minute validity period and checks that the link was issued after the account\u2019s last invalidation time.",
+      "id": "CVE-2026-150674",
+      "description": "better-auth 1.3.7 before 1.7.16 and 1.8.0-beta.0 before 1.8.0-beta.5 contains an authentication bypass vulnerability in the emailOTP plugin that allows unauthenticated attackers to reset victims' passwords. Attackers controlling an accent-variant email address can request a reset via requestPasswordResetEmailOTP or forgetPasswordEmailOTP on accent-insensitive databases, receiving the victim's OTP to take over the account.",
       "cvss": {
         "score": 7.4,
         "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
@@ -695,438 +618,138 @@
         "ESET"
       ],
       "references": [
-        "https://gadvisory.org/advisories/PSA-2026-9VC346",
-        "https://github.com/gitroomhq/postiz-app",
-        "https://github.com/gitroomhq/postiz-app/commit/6e0a37db918cc3210c742e5f7f0d3d749307fe24"
+        "https://github.com/better-auth/better-auth/commit/f25081ac0476a9a4295f7a9736ae7239974c7b1e",
+        "https://github.com/better-auth/better-auth/pull/12198",
+        "https://github.com/better-auth/better-auth/security/advisories/GHSA-2f9c-7xj7-gh55",
+        "https://www.vulncheck.com/advisories/better-auth-1.3.7-before-1.7.16-and-1.8.0-beta.0-before-1.8.0-beta.5-account-takeover-via-emailotp"
       ],
-      "published": "2026-12-10T21:17:36.737"
+      "published": "2026-12-12T17:19:28.417"
     },
     {
-      "id": "CVE-2026-96517",
-      "description": "A flaw was found in scap-security-guide (ComplianceAsCode/content). The Ansible remediation playbooks for the accounts_users_home_files_ownership and accounts_users_home_files_groupownership rules use ansible.builtin.file with recurse: yes but without setting follow: false. Since Ansible defaults to following symlinks, the remediation follows symbolic links in user home directories into arbitrary system directories and recursively changes file ownership. A local low priviledged attacker or user ",
-      "cvss": {
-        "score": 7.3,
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Ansible"
-      ],
-      "references": [
-        "https://access.redhat.com/security/cve/CVE-2026-96517",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2539374",
-        "https://github.com/ComplianceAsCode/content/commit/a4362984e41f96b381d475d913162ba953960541",
-        "https://github.com/ansible/ansible/issues/77790"
-      ],
-      "published": "2026-12-11T17:20:59.783"
-    },
-    {
-      "id": "CVE-2026-107766",
-      "description": "The WP fail2ban \u2013 Advanced Security plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'purchased_plan' parameter in all versions up to, and including, 5.4.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the site to have previously completed the one-time Freemius connect opt-in flow, w",
+      "id": "CVE-2026-149038",
+      "description": "django CMS is an easy-to-use and developer-friendly enterprise content management system powered by Django. From 3.0 until 5.0.10 and 5.1.1, with CMS_PERMISSION = True, an authenticated staff user holding cms.change_pageuser and GlobalPagePermission(can_change_permissions=True), or an equivalent PagePermission above the target's level, can manage a superuser account registered as a PageUser. In cms/utils/permissions.py, get_subordinate_users() includes superusers in the delegated administrator's",
       "cvss": {
         "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
         "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/wp-fail2ban/tags/5.4.2/vendor/freemius/wordpress-sdk/includes/class-freemius.php#L4548",
-        "https://plugins.trac.wordpress.org/browser/wp-fail2ban/tags/5.4.2/vendor/freemius/wordpress-sdk/includes/fs-html-escaping-functions.php#L18",
-        "https://plugins.trac.wordpress.org/browser/wp-fail2ban/tags/5.4.2/vendor/freemius/wordpress-sdk/includes/managers/class-fs-admin-notice-manager.php#L420",
-        "https://plugins.trac.wordpress.org/browser/wp-fail2ban/tags/5.4.2/vendor/freemius/wordpress-sdk/templates/admin-notice.php#L110",
-        "https://plugins.trac.wordpress.org/changeset?reponame=&new=3757037%40wp-fail2ban%2Ftags%2F5.5.0&old=3721777%40wp-fail2ban%2Ftags%2F5.4.2"
-      ],
-      "published": "2026-12-11T07:17:13.083"
-    },
-    {
-      "id": "CVE-2026-128110",
-      "description": "The Hide My WP Ghost \u2013 Security & Firewall plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 7.0.19 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability is only exploitable on sites running the plugin in Lite or Ninja mode on WordPress 6",
-      "cvss": {
-        "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/hide-my-wp/tags/7.0.18/classes/Tools.php#L1096",
-        "https://plugins.trac.wordpress.org/browser/hide-my-wp/tags/7.0.18/models/Rewrite.php#L151",
-        "https://plugins.trac.wordpress.org/browser/hide-my-wp/tags/7.0.18/models/Rewrite.php#L2590",
-        "https://plugins.trac.wordpress.org/browser/hide-my-wp/tags/7.0.18/models/Rewrite.php#L3152",
-        "https://plugins.trac.wordpress.org/changeset/3819062/hide-my-wp/trunk/models/Rewrite.php"
-      ],
-      "published": "2026-12-11T07:17:14.820"
-    },
-    {
-      "id": "CVE-2026-132197",
-      "description": "The WF Magnific Lightbox plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 0.9.14 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that a first-time commenter's submission passes administrator moderation, after which any visitor \u2014",
-      "cvss": {
-        "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/wf-magnific-lightbox/tags/0.9.14/js/jquery.magnific-popup.min.1.0.1.js#L4",
-        "https://plugins.trac.wordpress.org/browser/wf-magnific-lightbox/tags/0.9.14/js/wfml-init.js#L193",
-        "https://plugins.trac.wordpress.org/browser/wf-magnific-lightbox/tags/0.9.14/js/wfml-init.js#L207",
-        "https://plugins.trac.wordpress.org/browser/wf-magnific-lightbox/tags/0.9.14/js/wfml-init.js#L98",
-        "https://plugins.trac.wordpress.org/browser/wf-magnific-lightbox/tags/0.9.14/wf-magnific-lightbox.php#L34"
-      ],
-      "published": "2026-12-11T07:17:15.150"
-    },
-    {
-      "id": "CVE-2026-136889",
-      "description": "The WP Data Access \u2013 App Builder for Tables, Forms, Dashboards, Charts & Maps plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'val[<hyperlinked-column>]' parameter in all versions up to, and including, 5.5.95 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable only when an administrator has",
-      "cvss": {
-        "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/wp-data-access/tags/5.5.94/WPDataAccess/API/WPDA_Apps.php#L1115",
-        "https://plugins.trac.wordpress.org/browser/wp-data-access/tags/5.5.94/WPDataAccess/API/WPDA_Table.php#L1508",
-        "https://plugins.trac.wordpress.org/browser/wp-data-access/tags/5.5.94/WPDataAccess/API/WPDA_Table.php#L1577",
-        "https://plugins.trac.wordpress.org/browser/wp-data-access/tags/5.5.94/WPDataAccess/List_Table/WPDA_List_Table.php#L927",
-        "https://plugins.trac.wordpress.org/browser/wp-data-access/tags/5.5.94/WPDataAccess/List_Table/WPDA_List_Table.php#L934"
-      ],
-      "published": "2026-12-11T07:17:16.027"
-    },
-    {
-      "id": "CVE-2026-136997",
-      "description": "The WP Photo Album Plus plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wppa-shortcode' parameter in all versions up to, and including, 9.3.08.001 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit requires first obtaining the wppa-check nonce, which is trivially available to unauthenticated user",
-      "cvss": {
-        "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://downloads.wordpress.org/plugin/wp-photo-album-plus.9.3.08.002.zip",
-        "https://plugins.trac.wordpress.org/browser/wp-photo-album-plus/tags/9.3.07.003/wppa-ajax.php#L1222",
-        "https://plugins.trac.wordpress.org/browser/wp-photo-album-plus/tags/9.3.07.003/wppa-filter.php#L685",
-        "https://plugins.trac.wordpress.org/browser/wp-photo-album-plus/tags/9.3.07.003/wppa-maintenance.php#L1702",
-        "https://plugins.trac.wordpress.org/browser/wp-photo-album-plus/tags/9.3.07.003/wppa-utils.php#L1730"
-      ],
-      "published": "2026-12-11T07:17:16.340"
-    },
-    {
-      "id": "CVE-2026-137005",
-      "description": "The Easy Optimizer \u2013 Speed, Cache & Core Web Vitals for PageSpeed (Unused CSS, Delay JS) plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'HTTP_HOST' parameter in all versions up to, and including, 2.8.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the page caching and preload features to b",
-      "cvss": {
-        "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "ESET",
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/easy-optimizer/tags/2.8.1/includes/class-easyopt-cache-preload.php#L1555",
-        "https://plugins.trac.wordpress.org/browser/easy-optimizer/tags/2.8.1/includes/class-easyopt-cache-preload.php#L2049",
-        "https://plugins.trac.wordpress.org/browser/easy-optimizer/tags/2.8.1/includes/class-easyopt-cache.php#L2300",
-        "https://plugins.trac.wordpress.org/browser/easy-optimizer/tags/2.8.1/includes/class-easyopt-cache.php#L531",
-        "https://plugins.trac.wordpress.org/browser/easy-optimizer/tags/2.8.1/includes/class-easyopt-cache.php#L627"
-      ],
-      "published": "2026-12-11T07:17:16.650"
-    },
-    {
-      "id": "CVE-2026-142139",
-      "description": "The Advanced Forms for ACF plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'acf[<wysiwyg_field_key>]' parameter in all versions up to, and including, 1.9.3.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the form's 'Create entries?' setting to be enabled and the form to contain an A",
-      "cvss": {
-        "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/advanced-forms/tags/1.9.3.9/api/api-forms.php#L113",
-        "https://plugins.trac.wordpress.org/browser/advanced-forms/tags/1.9.3.9/core/core-entries.php#L62",
-        "https://plugins.trac.wordpress.org/browser/advanced-forms/tags/1.9.3.9/core/forms/forms-submissions.php#L20",
-        "https://plugins.trac.wordpress.org/browser/advanced-forms/tags/1.9.3.9/core/forms/forms-submissions.php#L330",
-        "https://plugins.trac.wordpress.org/changeset/3859019/advanced-forms"
-      ],
-      "published": "2026-12-11T07:17:17.920"
-    },
-    {
-      "id": "CVE-2026-144221",
-      "description": "The HivePress \u2013 Business Directory, Listings & Classified Ads Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'custom attribute slug (e.g. bionotes)' parameter in all versions up to, and including, 1.8.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that an administrator has ",
-      "cvss": {
-        "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://github.com/hivepress/hivepress/pull/381/changes/f5fedd2d7bc76fde431cafa9e205233fb35373f9",
-        "https://plugins.trac.wordpress.org/browser/hivepress/tags/1.8.3/includes/controllers/class-user.php#L294",
-        "https://plugins.trac.wordpress.org/browser/hivepress/tags/1.8.3/includes/fields/class-field.php#L596",
-        "https://plugins.trac.wordpress.org/browser/hivepress/tags/1.8.3/includes/fields/class-textarea.php#L104",
-        "https://plugins.trac.wordpress.org/changeset/3845022/hivepress/trunk/includes/fields/class-field.php"
-      ],
-      "published": "2026-12-11T07:17:18.250"
-    },
-    {
-      "id": "CVE-2026-144400",
-      "description": "The JetFormBuilder \u2014 Dynamic Blocks Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'f_body (name of the WYSIWYG field in the public submission form)' parameter in all versions up to, and including, 3.6.8.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the targeted site to have",
-      "cvss": {
-        "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/jetformbuilder/tags/3.6.8.3/includes/blocks/types/form.php#L156",
-        "https://plugins.trac.wordpress.org/browser/jetformbuilder/tags/3.6.8.3/includes/classes/arguments/form-arguments.php#L170",
-        "https://plugins.trac.wordpress.org/browser/jetformbuilder/tags/3.6.8.3/includes/classes/tools.php#L108",
-        "https://plugins.trac.wordpress.org/browser/jetformbuilder/tags/3.6.8.3/modules/actions-v2/insert-post/properties/insert-action.php#L32",
-        "https://plugins.trac.wordpress.org/browser/jetformbuilder/tags/3.6.8.3/modules/block-parsers/fields/wysiwyg-field-parser.php#L21"
-      ],
-      "published": "2026-12-11T07:17:18.560"
-    },
-    {
-      "id": "CVE-2026-145550",
-      "description": "The Fancy Product Designer plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'product' parameter in all versions up to, and including, 6.5.4 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The share endpoint is active even when the Enable Share Button (fpd_sharing) option is disabled, as the write path does ",
-      "cvss": {
-        "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://codecanyon.net/item/fancy-product-designer-woocommercewordpress/6318393",
-        "https://www.wordfence.com/threat-intel/vulnerabilities/id/ad456912-651f-42a7-8306-484232cfae72?source=cve"
-      ],
-      "published": "2026-12-11T08:17:43.587"
-    },
-    {
-      "id": "CVE-2026-118206",
-      "description": "The ShortPixel Adaptive Images \u2013 WebP, AVIF, CDN, Image Optimization plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 3.11.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This bypass is possible because WordPress's comment kses allow-list permits t",
-      "cvss": {
-        "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/shortpixel-adaptive-images/tags/3.11.6/includes/controllers/css-parser.class.php#L195",
-        "https://plugins.trac.wordpress.org/browser/shortpixel-adaptive-images/tags/3.11.6/includes/controllers/css-parser.class.php#L263",
-        "https://plugins.trac.wordpress.org/browser/shortpixel-adaptive-images/tags/3.11.6/includes/controllers/regex-parser.class.php#L40",
-        "https://plugins.trac.wordpress.org/browser/shortpixel-adaptive-images/tags/3.11.6/includes/controllers/short-pixel-ai.class.php#L266",
-        "https://plugins.trac.wordpress.org/changeset?reponame=&old=3799080%40shortpixel-adaptive-images&new=3799080%40shortpixel-adaptive-images"
-      ],
-      "published": "2026-12-11T09:17:42.500"
-    },
-    {
-      "id": "CVE-2026-129325",
-      "description": "The Essential Real Estate plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'property_title' parameter in all versions up to, and including, 5.3.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Although the submission form checks for the ere_customer role, unauthenticated attackers can self-register as an e",
-      "cvss": {
-        "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/essential-real-estate/tags/5.3.6/includes/forms/class-ere-form-submit-property.php#L114",
-        "https://plugins.trac.wordpress.org/browser/essential-real-estate/tags/5.3.6/public/partials/property/class-ere-property.php#L376",
-        "https://plugins.trac.wordpress.org/browser/essential-real-estate/tags/5.3.6/public/templates/loop/property-image.php#L55",
-        "https://plugins.trac.wordpress.org/browser/essential-real-estate/tags/5.3.6/public/templates/loop/property-image.php#L56",
-        "https://plugins.trac.wordpress.org/browser/essential-real-estate/tags/5.3.6/public/templates/single-property/gallery.php#L68"
-      ],
-      "published": "2026-12-11T12:19:56.823"
-    },
-    {
-      "id": "CVE-2026-116547",
-      "description": "The NEX-Forms \u2013 Ultimate Forms Plugin for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'page' parameter in all versions up to, and including, 9.3.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected payload must satisfy the file-extension branch check in print_record_table (e.g., by ",
-      "cvss": {
-        "score": 7.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/nex-forms-express-wp-form-builder/tags/9.3.3/includes/classes/class.dashboard.php#L4373",
-        "https://plugins.trac.wordpress.org/browser/nex-forms-express-wp-form-builder/tags/9.3.3/main.php#L2684",
-        "https://plugins.trac.wordpress.org/browser/nex-forms-express-wp-form-builder/tags/9.3.3/main.php#L2994",
-        "https://plugins.trac.wordpress.org/changeset?reponame=&old=3791872%40nex-forms-express-wp-form-builder&new=3791872%40nex-forms-express-wp-form-builder",
-        "https://www.wordfence.com/threat-intel/vulnerabilities/id/d2b6418e-d990-4416-af26-7bf3e13b8703?source=cve"
-      ],
-      "published": "2026-12-11T13:17:45.863"
-    },
-    {
-      "id": "CVE-2026-147309",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in GS Plugins WordPress Team Members \u2013 GS Plugins gs-team-members allows DOM-Based XSS.This issue affects WordPress Team Members \u2013 GS Plugins: from n/a before 2.8.6.",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/gs-team-members/vulnerability/wordpress-wordpress-team-members-gs-plugins-plugin-2-8-6-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-11T10:18:32.577"
-    },
-    {
-      "id": "CVE-2026-147320",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Xylus Themes WP Event Aggregator wp-event-aggregator allows Stored XSS.This issue affects WP Event Aggregator: from n/a before 1.9.7.",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-event-aggregator/vulnerability/wordpress-wp-event-aggregator-plugin-1-9-7-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-11T10:18:32.927"
-    },
-    {
-      "id": "CVE-2026-127338",
-      "description": "The Tutor LMS Pro plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 4.2.0 via deserialization of untrusted input . This makes it possible for authenticated attackers, with subscriber-level access and above, to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additi",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://wordpress.org/plugins/tutor/#developers",
-        "https://www.wordfence.com/threat-intel/vulnerabilities/id/870e0785-5ccc-437a-a18a-2c34ff3cbe93?source=cve"
-      ],
-      "published": "2026-12-11T12:19:56.650"
-    },
-    {
-      "id": "CVE-2026-149960",
-      "description": "Authorizer 2.4.0-rc.5 before 2.4.8 contains an incorrect authorization vulnerability in the SCIM PATCH /scim/v2/Users/{id} endpoint that allows changing the global email of multi-organization users. Attackers holding one organization's SCIM token can set a shared user's email to an address they control, then use ForgotPassword and ResetPassword to take over the account and its other organization memberships.",
-      "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:N",
-        "severity": "MEDIUM"
       },
       "tier": 2,
       "matchedProducts": [
         "ESET"
       ],
       "references": [
-        "https://github.com/authorizerdev/authorizer/blob/2.4.7/internal/http_handlers/scim/users.go#L364-L394",
-        "https://github.com/authorizerdev/authorizer/blob/2.4.7/internal/service/scim/scim.go#L285-L294",
-        "https://github.com/authorizerdev/authorizer/blob/2.4.7/internal/service/scim/scim.go#L861-L905",
-        "https://github.com/authorizerdev/authorizer/commit/e45fe32f7cacb13bafff2cf82efd2a3aea5cfaef",
-        "https://github.com/authorizerdev/authorizer/releases/tag/2.4.8"
+        "https://github.com/django-cms/django-cms/commit/190b435c02f52550590379f5dd3f256eceff6aae",
+        "https://github.com/django-cms/django-cms/commit/be0baa565572d82ca1290b22bb3ad5eb8129a347",
+        "https://github.com/django-cms/django-cms/pull/8758",
+        "https://github.com/django-cms/django-cms/releases/tag/5.0.10",
+        "https://github.com/django-cms/django-cms/releases/tag/5.1.1"
       ],
-      "published": "2026-12-11T00:17:16.037"
+      "published": "2026-12-11T22:18:18.767"
     },
     {
-      "id": "CVE-2026-120562",
-      "description": "The Easy Appointments plugin for WordPress is vulnerable to Insecure Direct Object Reference / Authorization Bypass Through User-Controlled Key in versions up to, and including, 4.0.3 The ajax_customer_detail() AJAX handler (action ea_get_customer_detail) authorizes non-admin reads of the wp_ea_customers table solely by checking that the caller's user ID appears in the row's user_id column, while the add_customer_data() hook attached to easy_ea_new_app appends get_current_user_id() to that same ",
+      "id": "CVE-2026-137118",
+      "description": "The Easy SwipeBox plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment (an <a href>) submitted via wp-comments-post.php' parameter in all versions up to, and including, 1.1.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. WordPress core's wp_kses preserves HTML-entity-encoded characters verbatim insid",
+      "cvss": {
+        "score": 7.2,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+        "severity": "HIGH"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://plugins.trac.wordpress.org/browser/easy-swipebox/tags/1.1.2/public/js/jquery.init.js#L7",
+        "https://plugins.trac.wordpress.org/browser/easy-swipebox/tags/1.1.2/public/js/jquery.swipebox.js#L127",
+        "https://plugins.trac.wordpress.org/browser/easy-swipebox/tags/1.1.2/public/js/jquery.swipebox.js#L725",
+        "https://plugins.trac.wordpress.org/browser/easy-swipebox/tags/1.1.2/public/js/jquery.swipebox.js#L768",
+        "https://plugins.trac.wordpress.org/browser/easy-swipebox/tags/1.1.2/public/js/jquery.swipebox.js#L858"
+      ],
+      "published": "2026-12-12T04:17:28.343"
+    },
+    {
+      "id": "CVE-2026-147720",
+      "description": "The Error Log Viewer by BestWebSoft plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'log line' parameter in all versions up to, and including, 1.1.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires a file-based PHP error log to be enabled, which is the plugin's intended configuration; an unaut",
+      "cvss": {
+        "score": 7.2,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+        "severity": "HIGH"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://plugins.trac.wordpress.org/browser/error-log-viewer/tags/1.1.8/bws_menu/js/general_script.js#L189",
+        "https://plugins.trac.wordpress.org/browser/error-log-viewer/tags/1.1.8/error-log-viewer.php#L511",
+        "https://plugins.trac.wordpress.org/browser/error-log-viewer/tags/1.1.8/error-log-viewer.php#L719",
+        "https://plugins.trac.wordpress.org/browser/error-log-viewer/tags/1.1.8/error-log-viewer.php#L781",
+        "https://plugins.trac.wordpress.org/browser/error-log-viewer/tags/1.1.8/error-log-viewer.php#L817"
+      ],
+      "published": "2026-12-12T04:17:29.480"
+    },
+    {
+      "id": "CVE-2026-144123",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Passionate Programmer Peter WP Data Access wp-data-access allows Stored XSS.This issue affects WP Data Access: from n/a before 5.5.96.",
+      "cvss": {
+        "score": 7.1,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+        "severity": "HIGH"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://patchstack.com/database/wordpress/plugin/wp-data-access/vulnerability/wordpress-wp-data-access-plugin-5-5-96-cross-site-scripting-xss-vulnerability?_s_id=cve"
+      ],
+      "published": "2026-12-12T10:19:02.523"
+    },
+    {
+      "id": "CVE-2026-150638",
+      "description": "changedetection.io before 0.60.3 contains a cross-site request forgery vulnerability because state-changing actions such as /delete, /settings/reset-api-key and /tags/delete_all are registered as GET routes without CSRF token or Origin checks. Attackers can lure a logged-in operator to a page navigating to these URLs to delete all watches, pause monitoring, mute notifications, regenerate API tokens, or remove backups.",
+      "cvss": {
+        "score": 7.1,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://github.com/dgtlmoon/changedetection.io/blob/0.55.7/changedetectionio/blueprint/settings/__init__.py#L263-L292",
+        "https://github.com/dgtlmoon/changedetection.io/blob/0.55.7/changedetectionio/blueprint/ui/__init__.py#L229-L244",
+        "https://github.com/dgtlmoon/changedetection.io/blob/0.55.7/changedetectionio/flask_app.py#L158-L159",
+        "https://github.com/dgtlmoon/changedetection.io/commit/89a41c0ddaecfaba440dd62b0cfc1e122af58bf2",
+        "https://github.com/dgtlmoon/changedetection.io/commit/e0fb224d41e3ffcbeb55572afce4c8ee0a7c9f9c"
+      ],
+      "published": "2026-12-12T17:19:21.467"
+    },
+    {
+      "id": "CVE-2026-115755",
+      "description": "e107 is a content management system (CMS). From 2.0.0 until 2.3.10, e_session::check() in e107_handlers/session_handler.php, invoked centrally by class2.php, rejects a present but incorrect e-token or e_token while accepting a request that omits the token entirely. Unguarded state-changing POST endpoints in the front end and administrator area are exposed, including e_admin_dispatcher::dispatchObserver() in e107_handlers/admin_ui.php, which runs etrigger_ create, update and delete actions withou",
       "cvss": {
         "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
         "severity": "MEDIUM"
       },
       "tier": 2,
       "matchedProducts": [
-        "WordPress"
+        "Google Chrome"
       ],
       "references": [
-        "https://plugins.trac.wordpress.org/browser/easy-appointments/tags/4.0.3/src/ajax.php#L3739",
-        "https://plugins.trac.wordpress.org/browser/easy-appointments/tags/4.0.3/src/ajax.php#L4081",
-        "https://plugins.trac.wordpress.org/browser/easy-appointments/tags/4.0.3/src/mail.php#L142",
-        "https://plugins.trac.wordpress.org/browser/easy-appointments/tags/4.0.3/src/mail.php#L503",
-        "https://plugins.trac.wordpress.org/changeset/3728175/easy-appointments/trunk/src/ajax.php"
+        "https://github.com/e107inc/e107/commit/0bbee2c886acc0dd659c3cf51cee637d5f50d57b",
+        "https://github.com/e107inc/e107/commit/f7bce4d4e15639bb4bfd3ce2c316040845413b86",
+        "https://github.com/e107inc/e107/pull/5855",
+        "https://github.com/e107inc/e107/pull/5856",
+        "https://github.com/e107inc/e107/releases/tag/v2.3.10"
       ],
-      "published": "2026-12-11T07:17:14.073"
+      "published": "2026-12-11T22:18:15.060"
     },
     {
-      "id": "CVE-2026-150257",
-      "description": "Laravel-S from 3.7.22 before 3.7.45 and from 3.8.0 before 3.8.10 contains an improper output escaping vulnerability in Exporter::render() that writes metric label values unescaped. Unauthenticated remote attackers can request unrouted paths containing double quotes or backslashes, which become the uri label, to forge metric labels or break Prometheus scrape parsing.",
-      "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Prometheus"
-      ],
-      "references": [
-        "https://github.com/hhxsv5/laravel-s/blob/v3.8.9/src/Components/Prometheus/Collectors/HttpRequestCollector.php#L105-L130",
-        "https://github.com/hhxsv5/laravel-s/blob/v3.8.9/src/Components/Prometheus/Exporter.php#L68-L76",
-        "https://github.com/hhxsv5/laravel-s/commit/16759b7a7f308aa5fe7f339185de78fcbff6cd57",
-        "https://github.com/hhxsv5/laravel-s/commit/3b25f65db3b5488cf6a2da981040779a84fe676b",
-        "https://github.com/hhxsv5/laravel-s/releases/tag/v3.7.45"
-      ],
-      "published": "2026-12-11T17:20:50.690"
-    },
-    {
-      "id": "CVE-2026-136492",
-      "description": "PostgreSQL Anonymizer contains a vulnerability that allows a masked role to read the authentic data when transparent dynamic masking is enabled. The query inside a CREATE TABLE AS, SELECT INTO or CREATE MATERIALIZED VIEW statement is not rewritten by the masking engine, so the new table contains the original values instead of the masked ones. This problem can be exploited by any masked user with the TEMPORARY privilege, which is granted to PUBLIC by default. The issue is fixed in PostgreSQL Anon",
-      "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "PostgreSQL"
-      ],
-      "references": [
-        "https://gitlab.com/dalibo/postgresql_anonymizer/-/issues/756"
-      ],
-      "published": "2026-12-11T18:23:11.467"
-    },
-    {
-      "id": "CVE-2026-120480",
-      "description": "The Admin Columns plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'closed \u2192 closedpostboxes_dashboard' parameter in all versions up to, and including, 7.1.8 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires an administrator to have confi",
+      "id": "CVE-2026-147718",
+      "description": "The WP Photo Album Plus plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wppa-user-desc' parameter in all versions up to, and including, 9.3.08.002 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
       "cvss": {
         "score": 6.4,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
@@ -1137,17 +760,17 @@
         "WordPress"
       ],
       "references": [
-        "https://github.com/codepress/admin-columns/commit/3d1442549edfc67ac6aa3a43845577801cfa47a5",
-        "https://plugins.trac.wordpress.org/browser/codepress-admin-columns/tags/7.1.8/assets/js/table.js",
-        "https://plugins.trac.wordpress.org/browser/codepress-admin-columns/tags/7.1.8/classes/Formatter/ColumnFilter.php#L37",
-        "https://plugins.trac.wordpress.org/browser/codepress-admin-columns/tags/7.1.8/classes/Formatter/ImplodeRecursive.php#L48",
-        "https://plugins.trac.wordpress.org/browser/codepress-admin-columns/tags/7.1.8/classes/Formatter/User/Meta.php#L21"
+        "https://downloads.wordpress.org/plugin/wp-photo-album-plus.9.3.09.001.zip",
+        "https://plugins.trac.wordpress.org/browser/wp-photo-album-plus/tags/9.3.08.002/js/wppa-main.js#L740",
+        "https://plugins.trac.wordpress.org/browser/wp-photo-album-plus/tags/9.3.08.002/js/wppa-slideshow.js#L52",
+        "https://plugins.trac.wordpress.org/browser/wp-photo-album-plus/tags/9.3.08.002/js/wppa-slideshow.js#L911",
+        "https://plugins.trac.wordpress.org/browser/wp-photo-album-plus/tags/9.3.08.002/wppa-functions.php#L2473"
       ],
-      "published": "2026-12-11T07:17:13.763"
+      "published": "2026-12-12T06:18:55.440"
     },
     {
-      "id": "CVE-2026-141428",
-      "description": "The Essential Real Estate plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'property_map_address' parameter in all versions up to, and including, 5.3.9 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The plugin's public no-privilege AJAX registration endpoint",
+      "id": "CVE-2026-123275",
+      "description": "The Temporary Login Without Password plugin for WordPress is vulnerable to Stored Cross-Site Scripting in all versions up to, and including, 1.9.11 A user holding an active temporary login as a non-administrator role can set their own e-mail address via the WordPress core REST endpoint POST /wp-json/wp/v2/users/me. sanitize_email() preserves single quotes, so the value is stored verbatim with no administrator involvement. On the Users -> Temporary Logins admin screen, generate_mailto_link() inte",
       "cvss": {
         "score": 6.4,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
@@ -1158,17 +781,17 @@
         "WordPress"
       ],
       "references": [
-        "https://plugins.trac.wordpress.org/browser/essential-real-estate/tags/5.3.9/public/assets/js/ere-main.js#L664",
-        "https://plugins.trac.wordpress.org/browser/essential-real-estate/tags/5.3.9/public/assets/packages/bootstrap-tabcollapse/bootstrap-tabcollapse.js#L192",
-        "https://plugins.trac.wordpress.org/browser/essential-real-estate/tags/5.3.9/public/partials/property/class-ere-property.php#L666",
-        "https://plugins.trac.wordpress.org/browser/essential-real-estate/tags/5.3.9/public/partials/property/class-ere-property.php#L667",
-        "https://plugins.trac.wordpress.org/browser/essential-real-estate/tags/5.3.9/public/templates/single-property/address.php#L30"
+        "https://plugins.trac.wordpress.org/browser/temporary-login-without-password/tags/1.9.10/includes/class-wp-temporary-login-without-password-common.php#L1070",
+        "https://plugins.trac.wordpress.org/browser/temporary-login-without-password/tags/1.9.10/includes/class-wp-temporary-login-without-password-layout.php#L164",
+        "https://plugins.trac.wordpress.org/browser/temporary-login-without-password/tags/1.9.10/includes/class-wp-temporary-login-without-password-layout.php#L193",
+        "https://plugins.trac.wordpress.org/changeset/3842081/",
+        "https://plugins.trac.wordpress.org/changeset/3842081/temporary-login-without-password/trunk/includes/class-wp-temporary-login-without-password-layout.php"
       ],
-      "published": "2026-12-11T07:17:17.583"
+      "published": "2026-12-12T10:19:01.847"
     },
     {
-      "id": "CVE-2026-137116",
-      "description": "The bbp style pack plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'display_name (via /wp-admin/profile.php) and bbp_topic_content (via bbPress new-topic submission)' parameter in all versions up to, and including, 6.5.3 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "id": "CVE-2026-76575",
+      "description": "The Jetpack \u2013 WP Security, Backup, Speed, & Growth plugin for WordPress is vulnerable to Stored Cross-Site Scripting via 'fieldwrapperclasses' Shortcode Attribute in all versions up to, and including, 16.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The wp_kses_post() sanitization applied",
       "cvss": {
         "score": 6.4,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
@@ -1179,122 +802,17 @@
         "WordPress"
       ],
       "references": [
-        "https://plugins.trac.wordpress.org/browser/bbp-style-pack/tags/6.5.3/includes/functions_quote.php#L234",
-        "https://plugins.trac.wordpress.org/browser/bbp-style-pack/tags/6.5.3/includes/functions_quote.php#L262",
-        "https://plugins.trac.wordpress.org/browser/bbp-style-pack/tags/6.5.3/includes/functions_quote.php#L278",
-        "https://plugins.trac.wordpress.org/browser/bbp-style-pack/tags/6.5.3/includes/functions_quote.php#L294",
-        "https://plugins.trac.wordpress.org/browser/bbp-style-pack/tags/6.5.3/includes/functions_quote.php#L83"
+        "https://plugins.trac.wordpress.org/browser/jetpack/tags/16.1.1/jetpack_vendor/automattic/jetpack-forms/src/contact-form/class-contact-form-field.php#L160",
+        "https://plugins.trac.wordpress.org/browser/jetpack/tags/16.1.1/jetpack_vendor/automattic/jetpack-forms/src/contact-form/class-contact-form-field.php#L2862",
+        "https://plugins.trac.wordpress.org/browser/jetpack/tags/16.1.1/jetpack_vendor/automattic/jetpack-forms/src/contact-form/class-contact-form-field.php#L2868",
+        "https://plugins.trac.wordpress.org/browser/jetpack/tags/16.1.1/jetpack_vendor/automattic/jetpack-forms/src/contact-form/class-contact-form-field.php#L2913",
+        "https://plugins.trac.wordpress.org/changeset/3731299/jetpack/trunk/jetpack_vendor/automattic/jetpack-forms/src/contact-form/class-contact-form-field.php"
       ],
-      "published": "2026-12-11T08:17:42.873"
+      "published": "2026-12-12T13:19:00.820"
     },
     {
-      "id": "CVE-2026-149128",
-      "description": "The GamiPress \u2013 Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'type' parameter in all versions up to, and including, 8.2.3 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The validation ",
-      "cvss": {
-        "score": 6.4,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/includes/shortcodes/gamipress_user_points.php#L220",
-        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/includes/shortcodes/gamipress_user_points.php#L313",
-        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/templates/inline-points.php#L30",
-        "https://plugins.trac.wordpress.org/changeset/3859172/gamipress/trunk/templates/inline-points.php",
-        "https://www.wordfence.com/threat-intel/vulnerabilities/id/1d41c6be-cd59-41df-a9a3-c30e22e67afb?source=cve"
-      ],
-      "published": "2026-12-11T08:17:46.480"
-    },
-    {
-      "id": "CVE-2026-149545",
-      "description": "The WP-EMail plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wp-email-title' parameter in all versions up to, and including, 3.0.1 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Because WordPress does not apply KSES filtering to arbitrary post meta (only to core po",
-      "cvss": {
-        "score": 6.4,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://github.com/lesterchan/wp-email/commit/e740b0efdaa218369c5fb0860eb8fa5488c19f9d",
-        "https://plugins.trac.wordpress.org/browser/wp-email/tags/3.0.1/includes/class-wp-email-form.php#L473",
-        "https://plugins.trac.wordpress.org/browser/wp-email/tags/3.0.1/includes/class-wp-email-form.php#L626",
-        "https://plugins.trac.wordpress.org/browser/wp-email/tags/3.0.1/includes/class-wp-email-template.php#L91",
-        "https://plugins.trac.wordpress.org/browser/wp-email/tags/3.0.1/includes/class-wp-email.php#L266"
-      ],
-      "published": "2026-12-11T09:17:44.547"
-    },
-    {
-      "id": "CVE-2026-149548",
-      "description": "The Recipe Card Blocks by WPZOOM plugin for WordPress is vulnerable to Stored Cross-Site Scripting in versions up to, and including, 4.0.4 via the 'details' block attribute. This is due to insufficient output escaping of the ARRAY KEY of the details attribute in the get_detail_items() function, which interpolates the key into a class attribute via sprintf() without esc_attr(), combined with the plugin's public print endpoint (WPZOOM_Print::print_page) that reads raw block attributes directly fro",
-      "cvss": {
-        "score": 6.4,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/recipe-card-blocks-by-wpzoom/tags/4.0.4/src/classes/class-wpzoom-print-template-manager.php#L229",
-        "https://plugins.trac.wordpress.org/browser/recipe-card-blocks-by-wpzoom/tags/4.0.4/src/classes/class-wpzoom-print-template-manager.php#L78",
-        "https://plugins.trac.wordpress.org/browser/recipe-card-blocks-by-wpzoom/tags/4.0.4/src/classes/class-wpzoom-print.php#L143",
-        "https://plugins.trac.wordpress.org/browser/recipe-card-blocks-by-wpzoom/tags/4.0.4/src/structured-data-blocks/class-wpzoom-recipe-card-block.php#L2052",
-        "https://plugins.trac.wordpress.org/browser/recipe-card-blocks-by-wpzoom/tags/4.0.4/src/structured-data-blocks/class-wpzoom-recipe-card-block.php#L2055"
-      ],
-      "published": "2026-12-11T09:17:44.733"
-    },
-    {
-      "id": "CVE-2026-149688",
-      "description": "The Recipe Card Blocks plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'content' parameter in all versions up to, and including, 4.0.5 due to insufficient input sanitization and output escaping. The plugin's WPZOOM_Helpers::fix_content_tasty_links_conflict() helper rewrites the literal text sequences 'u003c' and 'u003e' into '<' and '>' at render time \u2014 after wp_filter_post_kses() has already run at save time and after do_blocks has rendered \u2014 producing live HTML markup",
-      "cvss": {
-        "score": 6.4,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/recipe-card-blocks-by-wpzoom/tags/4.0.0/src/structured-data-blocks/class-wpzoom-recipe-card-block.php#L319",
-        "https://plugins.trac.wordpress.org/browser/recipe-card-blocks-by-wpzoom/tags/4.0.4/src/classes/class-wpzoom-helpers.php#L57",
-        "https://plugins.trac.wordpress.org/browser/recipe-card-blocks-by-wpzoom/tags/4.0.4/src/classes/class-wpzoom-helpers.php#L58",
-        "https://plugins.trac.wordpress.org/browser/recipe-card-blocks-by-wpzoom/tags/4.0.4/src/structured-data-blocks/class-wpzoom-recipe-card-block.php#L308",
-        "https://plugins.trac.wordpress.org/browser/recipe-card-blocks-by-wpzoom/tags/4.0.4/src/structured-data-blocks/class-wpzoom-recipe-card-block.php#L314"
-      ],
-      "published": "2026-12-11T09:17:44.917"
-    },
-    {
-      "id": "CVE-2026-149761",
-      "description": "The MaxGalleria plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'maxgallery_lightbox_close_text_image_tiles' parameter in all versions up to, and including, 6.5.6 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected payload survives esc_html() at re",
-      "cvss": {
-        "score": 6.4,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/maxgalleria/tags/6.5.5/addons/templates/image-tiles/image-tiles.js#L9",
-        "https://plugins.trac.wordpress.org/browser/maxgalleria/tags/6.5.5/addons/templates/image-tiles/image-tiles.php#L27",
-        "https://plugins.trac.wordpress.org/browser/maxgalleria/tags/6.5.5/addons/templates/image-tiles/image-tiles.php#L415",
-        "https://plugins.trac.wordpress.org/browser/maxgalleria/tags/6.5.5/libs/topbox/js/topbox.js#L981",
-        "https://plugins.trac.wordpress.org/browser/maxgalleria/tags/6.5.5/maxgallery-options.php#L28"
-      ],
-      "published": "2026-12-11T12:19:59.427"
-    },
-    {
-      "id": "CVE-2026-136487",
-      "description": "The Responsive Lightbox & Gallery plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.7.11.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires the plugin's Comments lightbox option to be enabled (disabled by default), th",
+      "id": "CVE-2026-140024",
+      "description": "The IdeaPush plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'description' parameter in all versions up to, and including, 8.77 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Script execution is triggered by any site visitor performing a board search matching the stored idea \u2014 this is normal pub",
       "cvss": {
         "score": 6.1,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
@@ -1305,20 +823,38 @@
         "WordPress"
       ],
       "references": [
-        "https://plugins.trac.wordpress.org/browser/responsive-lightbox/tags/2.7.11.1/assets/featherlight/featherlight.js#L467",
-        "https://plugins.trac.wordpress.org/browser/responsive-lightbox/tags/2.7.11.1/includes/class-frontend.php#L2154",
-        "https://plugins.trac.wordpress.org/browser/responsive-lightbox/tags/2.7.11.1/includes/class-frontend.php#L452",
-        "https://plugins.trac.wordpress.org/browser/responsive-lightbox/tags/2.7.11.1/includes/class-frontend.php#L460",
-        "https://plugins.trac.wordpress.org/browser/responsive-lightbox/tags/2.7.11.1/includes/class-galleries.php#L234"
+        "https://plugins.trac.wordpress.org/browser/ideapush/tags/8.77/inc/functions/create-idea.php#L254",
+        "https://plugins.trac.wordpress.org/browser/ideapush/tags/8.77/inc/functions/create-idea.php#L30",
+        "https://plugins.trac.wordpress.org/browser/ideapush/tags/8.77/inc/js/frontendscript.js#L263",
+        "https://plugins.trac.wordpress.org/browser/ideapush/tags/8.77/inc/js/frontendscript.js#L311",
+        "https://plugins.trac.wordpress.org/browser/ideapush/tags/8.77/inc/shortcode/idea-list-items.php#L463"
       ],
-      "published": "2026-12-11T07:17:15.447"
+      "published": "2026-12-12T04:17:28.533"
     },
     {
-      "id": "CVE-2026-85722",
-      "description": "tinyhttp is a minimal, fast web framework for Node.js intended as an Express alternative. Prior to 2.2.6, the @tinyhttp/send res.sendFile() and res.download() functions validate upward traversal only when the root option is supplied. An application that constructs an absolute path from attacker-controlled input without root can therefore pass .. segments that escape the intended directory and disclose any file readable by the Node.js process. This issue is fixed in 2.2.6.",
+      "id": "CVE-2026-93391",
+      "description": "The WP Media folder plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'plugins_url' parameter in all versions up to, and including, 6.2.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
       "cvss": {
-        "score": 5.9,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "score": 6.1,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://www.joomunited.com/changelog/wp-media-folder-changelog",
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/85a5c780-edab-4e9e-bde7-2fac88b1d517?source=cve"
+      ],
+      "published": "2026-12-12T04:17:30.280"
+    },
+    {
+      "id": "CVE-2026-150605",
+      "description": "Node Version Manager (nvm) is a POSIX-compliant shell function for managing multiple node.js versions. In versions 0.40.0 through 0.41.0, `nvm use --save` and `nvm install --save` (or `-w`) check that `.nvmrc` in the current directory is not a symbolic link and then write it with `tee`, which follows symlinks. Another local user who can write the victim's current directory, such as a group-writable shared project directory, can replace `.nvmrc` with a symlink between the two steps, so that nvm r",
+      "cvss": {
+        "score": 6.0,
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:H",
         "severity": "MEDIUM"
       },
       "tier": 2,
@@ -1326,16 +862,14 @@
         "Node.js"
       ],
       "references": [
-        "https://github.com/tinyhttp/tinyhttp/commit/65fa2f76313835ab5a5562c1a900f0760a7b60c2",
-        "https://github.com/tinyhttp/tinyhttp/pull/510",
-        "https://github.com/tinyhttp/tinyhttp/releases/tag/@tinyhttp/send@2.2.6",
-        "https://github.com/tinyhttp/tinyhttp/security/advisories/GHSA-6j45-w2wp-gg6g"
+        "https://github.com/nvm-sh/nvm/commit/f39a6cbc2d4c4cdee23336dc3bd91694dff1614b",
+        "https://github.com/nvm-sh/nvm/security/advisories/GHSA-83hj-r592-2m54"
       ],
-      "published": "2026-12-10T20:21:34.333"
+      "published": "2026-12-12T10:19:07.197"
     },
     {
-      "id": "CVE-2026-147697",
-      "description": "fastify is a fast and low overhead web framework for Node.js. In versions 5.8.0 through 5.12.8, when fastify is configured with a nonzero handlerTimeout, a request whose lifecycle is still running when the timeout fires can crash the server: if an onError hook is still running, if a callback-style onSend or preSerialization hook completes after the timeout response was sent, or if the route handler completes while the timeout's own onError hooks run, fastify raises an uncaught exception that ter",
+      "id": "CVE-2026-150301",
+      "description": "Hono 3.11.7 before 4.1.2, 4.8.0 before 4.13.23, and 5.0.0-rc.0 through 5.0.0-rc.1 contain a prototype pollution vulnerability in TrieRouter, which looks up route handlers by HTTP method name on a plain object, allowing a __proto__ method to add an enumerable property to Object.prototype. Unauthenticated attackers can send a single request with __proto__ as the method over HTTP/2 on Node.js or through the Method Override Middleware to make later responses, including JSON responses, fail until the",
       "cvss": {
         "score": 5.9,
         "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -1346,56 +880,39 @@
         "Node.js"
       ],
       "references": [
-        "https://cna.openjsf.org/security-advisories.html",
-        "https://github.com/fastify/fastify/security/advisories/GHSA-fqjj-x8w6-f5vq"
+        "https://github.com/honojs/hono/security/advisories/GHSA-656w-x92q-369m",
+        "https://www.vulncheck.com/advisories/hono-4.8.0-before-4.13.23-trierouter-prototype-pollution-via-proto-method"
       ],
-      "published": "2026-12-11T13:17:57.333"
+      "published": "2026-12-11T20:18:14.837"
     },
     {
-      "id": "CVE-2026-136496",
-      "description": "PostgreSQL Anonymizer contains a vulnerability that exposes the statistics of masked columns and the secret salt to masked roles that use a non-default masking policy. The rules that mask the system catalogs are declared only for the default anon policy. When a deployment configures an additional masking policy through the anon.masking_policies setting and masks a role under it, that role is not covered by the catalog rules. It can read the raw statistics of the masked columns in pg_stats and pg",
+      "id": "CVE-2026-150442",
+      "description": "tedious from 0.0.5 before 20.4.1 contains an infinite loop vulnerability that allows malicious servers to hang clients by sending an unvalidated ENVCHANGE PACKET_SIZE token. Attackers impersonating a SQL Server can send a packet size of 8 or less during login, so the loop in OutgoingMessageStream._write() never ends. This blocks the Node.js event loop or exhausts the heap, denying service to the client process.",
       "cvss": {
-        "score": 5.7,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:N/A:N",
+        "score": 5.9,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
         "severity": "MEDIUM"
       },
       "tier": 2,
       "matchedProducts": [
-        "PostgreSQL"
+        "MSSQL",
+        "Node.js"
       ],
       "references": [
-        "https://gitlab.com/dalibo/postgresql_anonymizer/-/blob/latest/NEWS.md",
-        "https://gitlab.com/dalibo/postgresql_anonymizer/-/issues/758"
+        "https://github.com/tediousjs/tedious/blob/v20.4.0/src/outgoing-message-stream.ts#L29-L43",
+        "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5",
+        "https://github.com/tediousjs/tedious/releases/tag/v20.4.1",
+        "https://github.com/tediousjs/tedious/security/advisories/GHSA-2mw9-3rwf-qwcg",
+        "https://www.vulncheck.com/advisories/tedious-from-0.0.5-before-20.4.1-infinite-loop-via-envchange-packet-size"
       ],
-      "published": "2026-12-11T18:23:12.127"
+      "published": "2026-12-11T21:20:42.040"
     },
     {
-      "id": "CVE-2026-127918",
-      "description": "The Ninja Tables \u2013 Responsive Table Builder for Data, Pricing & Product Tables plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'data[message] (Fluent Forms field name \u2014 any text field attached to the table)' parameter in all versions up to, and including, 5.5.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected pag",
+      "id": "CVE-2026-149777",
+      "description": "The InfusedWoo Pro plugin for WordPress is vulnerable to blind SQL Injection via the 'Email' parameter in all versions up to, and including, 5.1.24 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. Exploitation requires that the WordPress site",
       "cvss": {
-        "score": 5.4,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://plugins.trac.wordpress.org/browser/ninja-tables/tags/5.5.1/app/Modules/DataProviders/FluentFormProvider.php#L80",
-        "https://plugins.trac.wordpress.org/browser/ninja-tables/tags/5.5.1/app/Modules/DataTables/Handlers/AjaxHandler.php#L26",
-        "https://plugins.trac.wordpress.org/browser/ninja-tables/tags/5.5.1/app/Services/Import/TableImporter.php#L262",
-        "https://plugins.trac.wordpress.org/browser/ninja-tables/tags/5.5.1/app/Services/Render/DataTablesProviderRows.php#L89",
-        "https://plugins.trac.wordpress.org/browser/ninja-tables/tags/5.5.1/app/Services/Render/DataTablesRenderer.php#L196"
-      ],
-      "published": "2026-12-11T07:17:14.463"
-    },
-    {
-      "id": "CVE-2026-137054",
-      "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'event_image (JPEG IPTC 2:120 caption)' parameter in all versions up to, and including, 7.7.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the site administrator to have",
-      "cvss": {
-        "score": 5.4,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+        "score": 5.9,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
         "severity": "MEDIUM"
       },
       "tier": 2,
@@ -1403,20 +920,35 @@
         "WordPress"
       ],
       "references": [
-        "https://plugins.trac.wordpress.org/browser/events-manager/tags/7.6/classes/em-event.php#L1521",
-        "https://plugins.trac.wordpress.org/browser/events-manager/tags/7.6/classes/em-event.php#L972",
-        "https://plugins.trac.wordpress.org/browser/events-manager/tags/7.6/classes/uploads/em-uploads-uploader.php#L685",
-        "https://plugins.trac.wordpress.org/browser/events-manager/tags/7.6/em-actions.php#L153",
-        "https://plugins.trac.wordpress.org/browser/events-manager/tags/7.6/includes/js/src/parts/tippy.js#L18"
+        "https://infusedaddons.com/",
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/067525c3-cb53-42a7-8519-732bc81a8eff?source=cve"
       ],
-      "published": "2026-12-11T07:17:16.973"
+      "published": "2026-12-12T10:19:04.150"
     },
     {
-      "id": "CVE-2026-148999",
-      "description": "The Simple Colorbox plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.6.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires the attacker to have at least one previously approved comment under the same identit",
+      "id": "CVE-2026-150606",
+      "description": "Node Version Manager (nvm) is a POSIX-compliant shell function for managing multiple node.js versions. In versions 0.40.8 through 0.41.0, the fix for CVE-2026-94185 (GHSA-8grh-q73j-ffrc) rejects alias names and versions containing a `..` component, but recognizes only `/` as a separator. On Git Bash (MSYS2) and Cygwin, the runtime also treats `\\` as a path separator, so a repository's `.nvmrc` containing `..\\..\\.npmrc` makes `nvm use`, `nvm which`, and `nvm run` print the first non-comment line ",
+      "cvss": {
+        "score": 5.5,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://github.com/nvm-sh/nvm/commit/f4cbe21d04e9a11f88c2223cb8aed3b306d6ebe7",
+        "https://github.com/nvm-sh/nvm/security/advisories/GHSA-8xc3-5q7v-5q54"
+      ],
+      "published": "2026-12-12T10:19:07.400"
+    },
+    {
+      "id": "CVE-2026-145345",
+      "description": "The ACF OpenStreetMap Field plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'acf[field_<key>] (OpenStreetMap field value; markers[*].label inside the submitted JSON)' parameter in all versions up to, and including, 1.6.1 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
       "cvss": {
         "score": 5.4,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
         "severity": "MEDIUM"
       },
       "tier": 2,
@@ -1424,58 +956,159 @@
         "WordPress"
       ],
       "references": [
-        "https://plugins.trac.wordpress.org/browser/simple-colorbox/tags/1.6.3/index.php#L119",
-        "https://plugins.trac.wordpress.org/browser/simple-colorbox/tags/1.6.3/index.php#L135",
-        "https://plugins.trac.wordpress.org/browser/simple-colorbox/tags/1.6.3/index.php#L145",
-        "https://plugins.trac.wordpress.org/browser/simple-colorbox/tags/1.6.3/scripts/jquery.colorbox-min.js#L51",
-        "https://plugins.trac.wordpress.org/changeset/3857075/simple-colorbox/trunk/index.php"
+        "https://github.com/mcguffin/acf-openstreetmap-field/commit/a381ada4a0045a77246347e6d737d9b813ce3714",
+        "https://plugins.trac.wordpress.org/browser/acf-openstreetmap-field/tags/1.6.1/assets/js/acf-input-osm.js",
+        "https://plugins.trac.wordpress.org/browser/acf-openstreetmap-field/tags/1.6.1/include/ACFFieldOpenstreetmap/Field/OpenStreetMap.php#L279",
+        "https://plugins.trac.wordpress.org/browser/acf-openstreetmap-field/tags/1.6.1/include/ACFFieldOpenstreetmap/Field/OpenStreetMap.php#L553",
+        "https://plugins.trac.wordpress.org/browser/acf-openstreetmap-field/tags/1.6.1/include/ACFFieldOpenstreetmap/Field/OpenStreetMap.php#L626"
       ],
-      "published": "2026-12-11T09:17:44.183"
+      "published": "2026-12-12T04:17:29.277"
     },
     {
-      "id": "CVE-2026-110175",
-      "description": "When send_buf() fails in the Bluetooth host's bt_conn_tx_processor() (subsys/bluetooth/host/conn.c), the TX processor calls bt_conn_disconnect() inline. For a connected link this calls bt_hci_cmd_send_sync() for HCI Disconnect, which queues the command and waits for it to complete. With CONFIG_BT_TX_PROCESSOR_THREAD (the default on nearly all SoCs since v4.4.0), only the TX processor's own workqueue thread can transmit that command, and that thread is the one blocked waiting. The Bluetooth stack",
+      "id": "CVE-2026-146735",
+      "description": "The WP Photo Album Plus plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'data.comment (JSON field inside POST `data`)' parameter in all versions up to, and including, 9.3.08.002 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected script is triggered only when",
+      "cvss": {
+        "score": 5.4,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://downloads.wordpress.org/plugin/wp-photo-album-plus.9.3.09.001.zip",
+        "https://plugins.trac.wordpress.org/browser/wp-photo-album-plus/tags/9.3.08.002/wppa-ajax.php#L606",
+        "https://plugins.trac.wordpress.org/browser/wp-photo-album-plus/tags/9.3.08.002/wppa-boxes-html.php#L294",
+        "https://plugins.trac.wordpress.org/browser/wp-photo-album-plus/tags/9.3.08.002/wppa-filter.php#L768",
+        "https://plugins.trac.wordpress.org/browser/wp-photo-album-plus/tags/9.3.08.002/wppa-input.php#L367"
+      ],
+      "published": "2026-12-12T06:18:55.063"
+    },
+    {
+      "id": "CVE-2026-150689",
+      "description": "yet-another-react-lightbox from 3.4.0 before 3.33.2 contains a DOM-based cross-site scripting vulnerability in the Download plugin's saveAs() function, which assigns slide download URLs to anchor hrefs without scheme validation. Attackers who control a slide URL can set a javascript: URL that executes in the application's origin in Firefox when victims click Download, exposing DOM, non-HttpOnly cookies and storage.",
+      "cvss": {
+        "score": 5.4,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "Mozilla Firefox"
+      ],
+      "references": [
+        "https://github.com/igordanchenko/yet-another-react-lightbox/blob/e77d1ae570f8f3b5ddb660c1bacabbdef0dba781/src/plugins/download/FileSaver.ts#L69-L89",
+        "https://github.com/igordanchenko/yet-another-react-lightbox/commit/28253661eee0e0b6c152d97d223fb662449e2e01",
+        "https://github.com/igordanchenko/yet-another-react-lightbox/releases/tag/v3.33.2",
+        "https://github.com/igordanchenko/yet-another-react-lightbox/security/advisories/GHSA-7cwh-v62c-p2vm",
+        "https://www.vulncheck.com/advisories/yet-another-react-lightbox-from-3.4.0-before-3.33.2-dom-xss-via-download-plugin"
+      ],
+      "published": "2026-12-12T17:19:31.090"
+    },
+    {
+      "id": "CVE-2026-149596",
+      "description": "The GamiPress \u2013 Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'query_args[parent_post_type][]' parameter in all versions up to, and including, 8.2.4 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with author-level access and above, to append additional SQL queries into al",
       "cvss": {
         "score": 5.3,
-        "vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
         "severity": "MEDIUM"
       },
       "tier": 2,
       "matchedProducts": [
-        "ESET"
+        "WordPress"
       ],
       "references": [
-        "https://github.com/zephyrproject-rtos/zephyr/commit/12881504fd156f6ad47d4e2eb5464cb3d15e6bd8",
-        "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-w6xx-cwfj-9x6j"
+        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/includes/custom-tables/user-earnings.php#L165",
+        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/libraries/ct-ajax-list-table/includes/ajax-functions.php#L39",
+        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/libraries/ct-ajax-list-table/includes/ajax-functions.php#L47",
+        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/libraries/ct-ajax-list-table/includes/scripts.php#L43",
+        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.3/libraries/ct/includes/class-ct-query.php#L698"
       ],
-      "published": "2026-12-11T15:19:06.617"
+      "published": "2026-12-12T04:17:29.880"
     },
     {
-      "id": "CVE-2026-120378",
-      "description": "An **out-of-bounds read** flaw has been found in the wb_getgrsid_got_alias_members_names() function in wb_getgrsid.c of the winbind group lookup in the **Samba** package. The function uses the domain index from a name lookup reply as an array index. The index 0xFFFFFFFF means the name has no domain, and this function does not check that value before using it. A high-privileged network attacker or user who controls a domain controller that winbindd queries can answer a lookup of a domain local gr",
+      "id": "CVE-2026-11919",
+      "description": "The wpDiscuz plugin for WordPress is vulnerable to Insecure Direct Object Reference in versions up to, and including, 7.7.0 via the wpdEditComment and wpdSaveEditedComment AJAX handlers. This is due to the canUserEditComment() function performing guest comment ownership verification using only two client-influenced factors: the comment_author_email_COOKIEHASH browser cookie (fully attacker-controlled) and REMOTE_ADDR IP matching (automatically identical for all users sharing a NAT). This makes i",
       "cvss": {
-        "score": 4.9,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H",
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
         "severity": "MEDIUM"
       },
-      "tier": 3,
+      "tier": 2,
       "matchedProducts": [
-        "Samba"
+        "WordPress"
       ],
       "references": [
-        "https://access.redhat.com/security/cve/CVE-2026-120378",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2595353",
-        "https://bugzilla.samba.org/show_bug.cgi?id=16173",
-        "https://www.samba.org/samba/security/CVE-2026-120378.html"
+        "https://plugins.trac.wordpress.org/browser/wpdiscuz/tags/7.6.52/class.WpdiscuzCore.php#L566",
+        "https://plugins.trac.wordpress.org/browser/wpdiscuz/tags/7.6.52/utils/class.WpdiscuzHelper.php#L583",
+        "https://plugins.trac.wordpress.org/browser/wpdiscuz/tags/7.6.52/utils/class.WpdiscuzHelperAjax.php#L910",
+        "https://plugins.trac.wordpress.org/browser/wpdiscuz/tags/7.6.57/class.WpdiscuzCore.php#L566",
+        "https://plugins.trac.wordpress.org/browser/wpdiscuz/tags/7.6.57/utils/class.WpdiscuzHelper.php#L583"
       ],
-      "published": "2026-12-11T09:17:42.690"
+      "published": "2026-12-12T10:19:01.390"
     },
     {
-      "id": "CVE-2026-85989",
-      "description": "tinyhttp is a minimal, fast web framework for Node.js intended as an Express alternative. From 2.2.11 until 2.2.13, the @tinyhttp/res setLocationHeader function used by res.redirect() and res.location() in packages/res/src/headers.ts leaves a backslash delimiter in the authority portion of a URL unencoded. When attacker-controlled URLs reach either response method, clients that interpret a backslash as a slash-like delimiter can navigate to a different host than an allowlist or string check expe",
+      "id": "CVE-2026-150555",
+      "description": "Missing Authorization vulnerability in Podlove org Podlove Podcast Publisher podlove-podcasting-plugin-for-wordpress allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Podlove Podcast Publisher: from n/a before 4.5.10.",
       "cvss": {
-        "score": 4.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://patchstack.com/database/wordpress/plugin/podlove-podcasting-plugin-for-wordpress/vulnerability/wordpress-podlove-podcast-publisher-plugin-4-5-10-broken-access-control-vulnerability?_s_id=cve"
+      ],
+      "published": "2026-12-12T10:19:04.997"
+    },
+    {
+      "id": "CVE-2026-150556",
+      "description": "Insertion of Sensitive Information Into Sent Data vulnerability in Podlove org Podlove Podcast Publisher podlove-podcasting-plugin-for-wordpress allows Retrieve Embedded Sensitive Data.This issue affects Podlove Podcast Publisher: from n/a before 4.5.10.",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://patchstack.com/database/wordpress/plugin/podlove-podcasting-plugin-for-wordpress/vulnerability/wordpress-podlove-podcast-publisher-plugin-4-5-10-sensitive-data-exposure-vulnerability?_s_id=cve"
+      ],
+      "published": "2026-12-12T10:19:05.173"
+    },
+    {
+      "id": "CVE-2026-150418",
+      "description": "A vulnerability was detected in WPManageNinja FluentSnippets Plugin up to 10.58 on WordPress. The affected element is the function isDisabled of the file app/Hooks/Handlers/CodeHandler.php of the component Safe Mode Secret Check. Performing a manipulation of the argument snippet_secret results in improper check for unusual conditions. The attack may be initiated remotely. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any wa",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://github.com/qwer1230011107/vuldb-reports/blob/main/easy-code-manager/01-%E6%9C%AA%E8%AE%A4%E8%AF%81DoS.md",
+        "https://vuldb.com/cve/CVE-2026-150418",
+        "https://vuldb.com/submit/1089865",
+        "https://vuldb.com/vuln/456694",
+        "https://vuldb.com/vuln/456694/cti"
+      ],
+      "published": "2026-12-12T13:18:59.717"
+    },
+    {
+      "id": "CVE-2026-150601",
+      "description": "Node Version Manager (nvm) is a POSIX-compliant shell function for managing multiple node.js versions. In versions 0.3.0 through 0.40.4 and 0.40.8 through 0.41.0, when `NVM_NODEJS_ORG_MIRROR` or `NVM_IOJS_ORG_MIRROR` contains credentials (`https://user:password@host/...`), nvm passes the full URL, password included, to curl or wget as a command-line argument for every index, checksum, and archive download. Every local user can read a process's arguments (`ps`, `/proc/<pid>/cmdline`), so another ",
+      "cvss": {
+        "score": 4.4,
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:N/A:N",
         "severity": "MEDIUM"
       },
       "tier": 3,
@@ -1483,76 +1116,69 @@
         "Node.js"
       ],
       "references": [
-        "https://github.com/tinyhttp/tinyhttp/commit/4869a413e4c0b3adb9ff5cb68dedeb45f282cd1a",
-        "https://github.com/tinyhttp/tinyhttp/pull/514",
-        "https://github.com/tinyhttp/tinyhttp/releases/tag/@tinyhttp/res@2.2.13",
-        "https://github.com/tinyhttp/tinyhttp/security/advisories/GHSA-8q4p-mhxr-fq83",
-        "https://github.com/tinyhttp/tinyhttp/security/advisories/GHSA-8q4p-mhxr-fq83"
+        "https://github.com/nvm-sh/nvm/commit/2abfc380ad38e872e54b7b5a0ee0fb59f6b667dd",
+        "https://github.com/nvm-sh/nvm/security/advisories/GHSA-xqcr-pjjq-g5f8"
       ],
-      "published": "2026-12-10T20:21:34.800"
+      "published": "2026-12-12T10:19:06.383"
     },
     {
-      "id": "CVE-2026-93416",
-      "description": "HAProxy OpenManager is a web-based platform for centrally managing and monitoring HAProxy environments. Prior to 1.8.10, the GET /api/settings/acme/test-connection?directory_url= endpoint in backend/routers/settings.py allows an administrator to supply an arbitrary URL to test_acme_connection without scheme, host, resolved-address, or redirect restrictions. The backend can therefore request private, link-local, metadata, or other internal services from its network position and returns top-level ",
+      "id": "CVE-2026-150604",
+      "description": "Node Version Manager (nvm) is a POSIX-compliant shell function for managing multiple node.js versions. In version 0.41.0, `nvm_process_nvmrc` checks that `.nvmrc` is not a symbolic link and then opens the path again to read it. Another local user who can write the directory containing the victim's `.nvmrc` can replace it with a symlink between the two steps, so that the target file's content is handled as a regular `.nvmrc`: shown on the victim's terminal and passed as a version to `find` and `s",
       "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "Certbot"
-      ],
-      "references": [
-        "https://github.com/taylanbakircioglu/haproxy-openmanager/commit/520b69a1c60a1ff3ed580b18b1daf4d82d04e04e",
-        "https://github.com/taylanbakircioglu/haproxy-openmanager/commit/9e5185c458602948f53438923776f8a054475770",
-        "https://github.com/taylanbakircioglu/haproxy-openmanager/pull/43",
-        "https://github.com/taylanbakircioglu/haproxy-openmanager/pull/44",
-        "https://github.com/taylanbakircioglu/haproxy-openmanager/releases/tag/v1.8.10"
-      ],
-      "published": "2026-12-10T20:21:36.513"
-    },
-    {
-      "id": "CVE-2026-146831",
-      "description": "Reachable Assertion (CWE-617) in TCPlp TCP input handling (tcplp_input() in third_party/tcplp/bsdtcp/tcp_input.c) in The OpenThread Authors OpenThread from commit 024c630b03b08e4b2c66b42b6f6fba065c21defe before commit 194545757287206e45116900e1282712177a295b (including monthly releases v2026.06.0 through v2026.12.0 and reference tags thread-reference-20221027, thread-reference-20230119, thread-reference-20230706, and thread-reference-20250612) allows an unauthenticated attacker on an adjacent ne",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://github.com/openthread/openthread/commit/194545757287206e45116900e1282712177a295b",
-        "https://github.com/openthread/openthread/pull/14064",
-        "https://github.com/openthread/openthread/security/advisories/GHSA-cj89-m988-9wr8"
-      ],
-      "published": "2026-12-10T23:17:28.823"
-    },
-    {
-      "id": "CVE-2026-18407",
-      "description": "node-wkhtmltopdf versions 0.3.0 through 0.4.0 derive command-line option names from arbitrary options-object keys and, on macOS and Linux, join the resulting arguments into a command interpreted by a shell. An attacker who can cause a consuming application to pass an attacker-controlled options object can use shell metacharacters in an option name to execute commands with the Node.js process privileges.",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
+        "score": 4.4,
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:N/A:N",
+        "severity": "MEDIUM"
       },
       "tier": 3,
       "matchedProducts": [
         "Node.js"
       ],
       "references": [
-        "https://fluidattacks.com/advisories/au5",
-        "https://github.com/devongovett/node-wkhtmltopdf",
-        "https://github.com/devongovett/node-wkhtmltopdf/blob/master/index.js"
+        "https://github.com/nvm-sh/nvm/commit/391a1ccde917f0bf2a0419b787f71c10467f5b6a",
+        "https://github.com/nvm-sh/nvm/commit/52ca60cd210c52b075a8585173b1ae5a62a4ab24",
+        "https://github.com/nvm-sh/nvm/security/advisories/GHSA-7p3v-c8p3-8hrg"
       ],
-      "published": "2026-12-11T00:17:22.177"
+      "published": "2026-12-12T10:19:06.993"
     },
     {
-      "id": "CVE-2026-115254",
-      "description": "The RD Station WordPress plugin through 5.7.4 does not properly restrict access to one of its credential-returning AJAX actions, allowing any user with Contributor-level access or above to retrieve the site's stored RD Station OAuth access token, the server-side credential used to authenticate to the RD Station Marketing API.",
+      "id": "CVE-2026-150607",
+      "description": "Node Version Manager (nvm) is a POSIX-compliant shell function for managing multiple node.js versions. In versions 0.22.2 through 0.41.0, nvm accepts a version containing `/`, such as `v20.0.0/lib/node_modules/foo` in `.nvmrc`, as naming a directory inside an installed node.js version. When that directory contains `bin/node`, as a repository that was `npm link`ed globally can, `nvm use` puts its `bin` first on `PATH`, so the `node` and `npm` the user then runs are the repository's own files; fro",
+      "cvss": {
+        "score": 3.6,
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "severity": "LOW"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://github.com/nvm-sh/nvm/commit/b32a751ac1fd98587ebc8f234a507bef4f32c421",
+        "https://github.com/nvm-sh/nvm/security/advisories/GHSA-mfq9-j5pg-74fg"
+      ],
+      "published": "2026-12-12T10:19:07.597"
+    },
+    {
+      "id": "CVE-2025-11982",
+      "description": "The Export All URLs plugin for WordPress is vulnerable to CSV Injection in all versions up to, and including, 5.1 via post content. This makes it possible for authenticated attackers, with Contributor-level access and above, to embed untrusted input into post content that will appear in exported CSV files, which can result in code execution when these files are downloaded and opened on a local system with a vulnerable configuration.",
+      "cvss": {
+        "score": 2.6,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:N/I:L/A:N",
+        "severity": "LOW"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://plugins.trac.wordpress.org/changeset?reponame=&new=3745334%40export-all-urls%2Ftags%2F6.0&old=3569566%40export-all-urls%2Ftags%2F5.1",
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/2a7693a2-4559-4c47-b2a9-41d4695673a6?source=cve"
+      ],
+      "published": "2026-12-12T13:18:56.183"
+    },
+    {
+      "id": "CVE-2026-121384",
+      "description": "The ExpressTechSoftwares Discord Add-on for Paid Memberships Pro WordPress plugin through 2.0.1 does not verify that the targeted user belongs to the requester, nor check any capability, before disconnecting a member's Discord account and changing their Discord roles, allowing any authenticated user, such as a subscriber, to delete another member's stored Discord tokens and strip their roles in, or remove them from, the linked Discord server.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -1563,13 +1189,13 @@
         "WordPress"
       ],
       "references": [
-        "https://wpscan.com/vulnerability/eb740da2-0135-472a-b21b-f6fe47ba56cc/"
+        "https://wpscan.com/vulnerability/ab8a8c4c-8bd9-407b-956e-c40aefe4954c/"
       ],
-      "published": "2026-12-11T06:18:11.710"
+      "published": "2026-12-12T06:18:53.513"
     },
     {
-      "id": "CVE-2026-121845",
-      "description": "The WPForms Pro WordPress plugin before 2.0.5.1, WPForms  WordPress plugin before 2.0.5.1 do not check that a post submitted to a dynamic choices field is visible to the visitor, only that it exists and has the expected post type, allowing unauthenticated users to obtain the titles of private, draft, pending, scheduled and trashed posts.",
+      "id": "CVE-2026-125872",
+      "description": "The Quick Quiz WordPress plugin through 1.1 does not have proper authorisation checks on several of its quiz management actions, and the nonce protecting them is exposed to visitors on any page displaying a quiz, allowing unauthenticated users to modify, add to and take over existing quizzes, questions and answers, including which answers are marked correct.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -1580,45 +1206,9 @@
         "WordPress"
       ],
       "references": [
-        "https://wpscan.com/vulnerability/37c87271-dabc-42d2-bbc1-6293084fa709/"
+        "https://wpscan.com/vulnerability/674556f1-9321-4121-b46d-01526020f0f2/"
       ],
-      "published": "2026-12-11T06:18:11.817"
-    },
-    {
-      "id": "CVE-2026-121846",
-      "description": "The WPForms Pro WordPress plugin before 2.0.5.1, WPForms  WordPress plugin before 2.0.5.1 do not escape the location URLs they record for forms before outputting them in the admin forms list, allowing users with the Author role and above to inject arbitrary HTML into a page viewed by administrators.",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://wpscan.com/vulnerability/f90b69a0-b580-47f0-95b2-e0adb22c7059/"
-      ],
-      "published": "2026-12-11T06:18:11.913"
-    },
-    {
-      "id": "CVE-2026-149052",
-      "description": "The Google provider's BigQueryToMySqlOperator rendered its dataset_id and table_id template fields twice. When a Dag passes a value a user controls (a Dag param, the Dag run conf, or an upstream task's output) into one of these fields, a user who can trigger that Dag can run code on the worker and read the credentials of any connection. Users are advised to upgrade apache-airflow-providers-google to 23.1.0 or later.",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "MySQL"
-      ],
-      "references": [
-        "https://github.com/apache/airflow/pull/77972",
-        "https://lists.apache.org/thread/834brbb1fly99ynhfj6npp1px3ll9xkv",
-        "http://www.openwall.com/lists/oss-security/2026/12/09/32"
-      ],
-      "published": "2026-12-11T17:20:42.317"
+      "published": "2026-12-12T06:18:54.287"
     }
   ]
 }
