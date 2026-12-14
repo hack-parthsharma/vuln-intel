@@ -1,20 +1,60 @@
 {
-  "scanTime": "2026-12-13 18:09:33 UTC",
-  "totalMatched": 8,
+  "scanTime": "2026-12-14 19:49:20 UTC",
+  "totalMatched": 28,
   "productsMonitored": 147,
   "tierCounts": {
-    "0": 1,
-    "1": 3,
-    "2": 2,
-    "3": 2
+    "0": 3,
+    "1": 10,
+    "2": 12,
+    "3": 3
   },
   "vulnerabilities": [
     {
-      "id": "CVE-2026-151064",
-      "description": "Question2Answer through 1.8.8 contains a weak password recovery vulnerability that allows unauthenticated attackers to take over accounts by reusing the emailcode embedded in mailing unsubscribe links. Attackers holding a forwarded or intercepted unsubscribe link can submit the uncleared emailcode with the victim's handle to reset.php, setting a new password and logging in as the victim.",
+      "id": "CVE-2026-151116",
+      "description": "A flaw has been found in TRENDnet TEW-635BRM up to 20261115. Affected by this vulnerability is an unknown functionality of the component mini_httpd. Executing a manipulation can lead to out-of-bounds write. It is possible to launch the attack remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
       "cvss": {
-        "score": 7.4,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "score": 10.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "severity": "CRITICAL"
+      },
+      "tier": 0,
+      "matchedProducts": [
+        "Apache HTTP Server"
+      ],
+      "references": [
+        "https://github.com/ruanyi101/router-firmware-security-advisories/blob/main/tew-635brm/1.00.1c/TEW635BRM-F1/README.md",
+        "https://vuldb.com/cve/CVE-2026-151116",
+        "https://vuldb.com/submit/1097078",
+        "https://vuldb.com/vuln/457271",
+        "https://vuldb.com/vuln/457271/cti"
+      ],
+      "published": "2026-12-14T13:17:54.030"
+    },
+    {
+      "id": "CVE-2026-135912",
+      "description": "Apache CXF\u2019s JMS transport refuses inbound ObjectMessages unless allowObjectMessages is enabled, but it always read inbound StreamMessages with StreamMessage.readObject(). With JMS providers whose StreamMessage implementation can decode serialized Java objects, such as the RabbitMQ JMS client in its default configuration, an attacker who can publish messages to a destination consumed by a CXF JMS endpoint or client can trigger Java deserialization, even when allowObjectMessages is disabled. This",
+      "cvss": {
+        "score": 9.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "CRITICAL"
+      },
+      "tier": 0,
+      "matchedProducts": [
+        "RabbitMQ"
+      ],
+      "references": [
+        "https://github.com/apache/cxf/commit/bfb81ca9f977f5ba8d63fdb94d3812730d257c4b",
+        "https://lists.apache.org/thread.html/5hv4h87ym0f9c3mx4gksk2obkpfob6m6",
+        "http://www.openwall.com/lists/oss-security/2026/12/11/21"
+      ],
+      "published": "2026-12-14T12:17:43.910"
+    },
+    {
+      "id": "CVE-2026-150223",
+      "description": "Invoice Ninja 5.12.52 through 5.14.1 contains a password reset poisoning vulnerability that allows unauthenticated attackers to take over user and client portal accounts by manipulating the Host header of a password reset request. The ResetPasswordObject and ClientContactResetPasswordObject mailables build the reset link with Laravel's route() helper, which takes the scheme and host from the incoming request, so a request to the password reset endpoints with an attacker-controlled Host header ca",
+      "cvss": {
+        "score": 8.1,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
         "severity": "HIGH"
       },
       "tier": 0,
@@ -22,75 +62,216 @@
         "ESET"
       ],
       "references": [
-        "https://github.com/q2a/question2answer/blob/5a43593b39778adc4331fdb3f23f7d81fe73e72f/qa-include/app/mailing.php#L129-L139",
-        "https://github.com/q2a/question2answer/blob/5a43593b39778adc4331fdb3f23f7d81fe73e72f/qa-include/pages/reset.php#L85-L96",
-        "https://github.com/q2a/question2answer/blob/5a43593b39778adc4331fdb3f23f7d81fe73e72f/qa-include/pages/unsubscribe.php#L55-L64",
-        "https://github.com/q2a/question2answer/blob/5a43593b39778adc4331fdb3f23f7d81fe73e72f/qa-include/util/string.php#L719-L727",
-        "https://github.com/q2a/question2answer/issues/1019"
+        "https://github.com/invoiceninja/invoiceninja/blob/v5.14.1/app/Mail/Admin/ResetPasswordObject.php",
+        "https://github.com/invoiceninja/invoiceninja/commit/6717a4cb3b9df3cc234dfe21a38a6557b9b6f92a",
+        "https://github.com/invoiceninja/invoiceninja/pull/11628",
+        "https://www.vulncheck.com/advisories/invoice-ninja-5.12.52-5.14.1-account-takeover-via-password-reset-host-header-poisoning"
       ],
-      "published": "2026-12-13T16:17:48.297"
+      "published": "2026-12-14T18:20:02.987"
     },
     {
-      "id": "CVE-2026-150724",
-      "description": "A vulnerability was determined in D-Link E15 1.20. This vulnerability affects the function nf_handle_time of the file /bin/httpd of the component DHMAPI. This manipulation of the argument NTPServer causes os command injection. Remote exploitation of the attack is possible. The exploit has been publicly disclosed and may be utilized.",
+      "id": "CVE-2026-151423",
+      "description": "Wiredoor before 1.8.3 contains an nginx configuration injection vulnerability that allows non-admin node token holders to inject location directives via the skipAuthRoutes field. Attackers can send crafted lines with curly braces to POST /api/cli/expose/http, adding an unauthenticated regex catch-all location that bypasses requireAuth and hijacks other nodes' traffic.",
       "cvss": {
-        "score": 9.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
-        "severity": "CRITICAL"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "Apache HTTP Server"
-      ],
-      "references": [
-        "https://github.com/vuln-1/vuln/blob/main/D-Link/E15_V1.20.01/report-1.md",
-        "https://vuldb.com/cve/CVE-2026-150724",
-        "https://vuldb.com/submit/1113682",
-        "https://vuldb.com/vuln/457076",
-        "https://vuldb.com/vuln/457076/cti"
-      ],
-      "published": "2026-12-13T16:17:47.020"
-    },
-    {
-      "id": "CVE-2026-151066",
-      "description": "D-Link DIR-820L rev B1 firmware 2.02B04 through 2.03B01 contains a path traversal vulnerability in the jjhttpd multipart upload handler serving cfg_op.ccp, fwupgrade.ccp and lang_upgrade.ccp. Unauthenticated attackers can send multipart filenames containing ../ sequences to create, overwrite or delete root-writable files such as /var/tmp/passwd before session checks occur.",
-      "cvss": {
-        "score": 9.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
-        "severity": "CRITICAL"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "Apache HTTP Server"
-      ],
-      "references": [
-        "https://github.com/V0idTr4ce/iot-security-advisories/blob/c526488b6bfe654d41d267f31fe199759c9989f6/github_public_refs/d-link/dir-820l/2026.12.13-d-link-dir-820l-ccp-multipart-filename-traversal.md",
-        "https://legacyfiles.us.dlink.com/DIR-820L/DIR-820L_END_OF_SUPPORT_NOTICE.pdf",
-        "https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10264",
-        "https://www.vulncheck.com/advisories/d-link-dir-820l-2-02b04-through-2-03b01-path-traversal-via-jjhttpd-cfg-op-ccp"
-      ],
-      "published": "2026-12-13T16:17:48.680"
-    },
-    {
-      "id": "CVE-2026-148761",
-      "description": "Cross-Site Request Forgery (CSRF) vulnerability in teastudio.pl WP Posts Carousel wp-posts-carousel allows Cross Site Request Forgery.This issue affects WP Posts Carousel: from n/a before 2.3.1.",
-      "cvss": {
-        "score": 8.8,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "score": 8.1,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
         "severity": "HIGH"
       },
       "tier": 1,
       "matchedProducts": [
-        "WordPress"
+        "Nginx"
       ],
       "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-posts-carousel/vulnerability/wordpress-wp-posts-carousel-plugin-2-3-1-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
+        "https://github.com/wiredoor/wiredoor/blob/v1.8.2/src/controllers/cli-controller.ts#L330-L350",
+        "https://github.com/wiredoor/wiredoor/blob/v1.8.2/src/services/proxy-server/nginx-http-service.ts#L107-L124",
+        "https://github.com/wiredoor/wiredoor/blob/v1.8.2/src/validators/http-service-validator.ts#L41-L82",
+        "https://github.com/wiredoor/wiredoor/commit/fd51389bacd7267d0bb7fc75b728ea9a9f983bfa",
+        "https://github.com/wiredoor/wiredoor/releases/tag/v1.8.3"
       ],
-      "published": "2026-12-13T10:19:00.520"
+      "published": "2026-12-14T13:17:55.087"
     },
     {
-      "id": "CVE-2026-150725",
-      "description": "A vulnerability was identified in D-Link E15 1.20.01. This issue affects some unknown processing of the file /bin/httpd of the component DHMAPI Login Action. Such manipulation leads to null pointer dereference. The attack can be executed remotely. The exploit is publicly available and might be used.",
+      "id": "CVE-2026-135195",
+      "description": "An Out-Of-Bounds Write vulnerability affecting the EPRT file reading procedure in SOLIDWORKS eDrawings from Release SOLIDWORKS Desktop 2026 through Release SOLIDWORKS Desktop 2027 could allow an attacker to execute arbitrary code while opening a specially crafted EPRT file.",
+      "cvss": {
+        "score": 7.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "eDrawings"
+      ],
+      "references": [
+        "https://www.3ds.com/trust-center/security/security-advisories/cve-2026-135195"
+      ],
+      "published": "2026-12-14T11:19:04.493"
+    },
+    {
+      "id": "CVE-2026-135196",
+      "description": "An Improper Validation of Array Index vulnerability affecting the EPRT file reading procedure in SOLIDWORKS eDrawings from Release SOLIDWORKS Desktop 2026 through Release SOLIDWORKS Desktop 2027 could allow an attacker to execute arbitrary code while opening a specially crafted EPRT file.",
+      "cvss": {
+        "score": 7.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "eDrawings"
+      ],
+      "references": [
+        "https://www.3ds.com/trust-center/security/security-advisories/cve-2026-135196"
+      ],
+      "published": "2026-12-14T11:19:04.690"
+    },
+    {
+      "id": "CVE-2026-135197",
+      "description": "An Out-Of-Bounds Write vulnerability affecting the EASM file reading procedure in SOLIDWORKS eDrawings from Release SOLIDWORKS Desktop 2026 through Release SOLIDWORKS Desktop 2027 could allow an attacker to execute arbitrary code while opening a specially crafted EASM file.",
+      "cvss": {
+        "score": 7.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "eDrawings"
+      ],
+      "references": [
+        "https://www.3ds.com/trust-center/security/security-advisories/cve-2026-135197"
+      ],
+      "published": "2026-12-14T11:19:04.860"
+    },
+    {
+      "id": "CVE-2026-135198",
+      "description": "An Out-Of-Bounds Write vulnerability affecting the EPRT file reading procedure in SOLIDWORKS eDrawings from Release SOLIDWORKS Desktop 2026 through Release SOLIDWORKS Desktop 2027 could allow an attacker to execute arbitrary code while opening a specially crafted EPRT file.",
+      "cvss": {
+        "score": 7.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "eDrawings"
+      ],
+      "references": [
+        "https://www.3ds.com/trust-center/security/security-advisories/cve-2026-135198"
+      ],
+      "published": "2026-12-14T11:19:05.013"
+    },
+    {
+      "id": "CVE-2026-151516",
+      "description": "Axios 0.27.0 before 0.35.0 and 1.0.0 before 1.21.0 contains an uncontrolled resource consumption vulnerability in the default toFormData visitor and utils.toArray, which trust an unbounded numeric length for values of top-level keys ending in []. Attackers who influence objects an application passes to multipart, URL-encoded, or query serialization can supply a small object such as {length: 50000000} to exhaust heap memory, crashing Node.js processes or freezing browsers.",
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-hxh7-q3v4-r388",
+        "https://www.vulncheck.com/advisories/axios-before-0.35.0-and-1.21.0-memory-exhaustion-dos-via-toformdata-serializer"
+      ],
+      "published": "2026-12-14T15:18:10.073"
+    },
+    {
+      "id": "CVE-2026-145352",
+      "description": "A symbolic link following vulnerability was found in the post-installation scriptlet of the Red Hat Grafana package. The scriptlet runs with root privileges on every installation, upgrade, or reinstallation of the package, and sets the ownership and permissions of /var/lib/grafana/grafana.db using path-based operations that follow symbolic links. A local attacker who already controls the grafana service account can replace that database file with a symbolic link, causing the next package transac",
+      "cvss": {
+        "score": 6.1,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:H",
+        "severity": "MEDIUM"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Grafana"
+      ],
+      "references": [
+        "https://access.redhat.com/security/cve/CVE-2026-145352",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2588718"
+      ],
+      "published": "2026-12-14T18:19:52.667"
+    },
+    {
+      "id": "CVE-2026-151510",
+      "description": "Axios 0.20.0 before 0.35.0 and 1.0.0 before 1.21.0 undercount request body size on the default redirect-capable Node.js HTTP/1 transport, because follow-redirects enforces maxBodyLength using UTF-16 code units while Node.js writes UTF-8 bytes. Attackers whose multibyte text an application relays through a string-emitting stream can push roughly three times the configured byte limit to the destination before rejection, consuming excess bandwidth or upload quota.",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "severity": "MEDIUM"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-h3x3-jpp4-wjp8",
+        "https://www.vulncheck.com/advisories/axios-before-0.35.0-and-1.21.0-maxbodylength-bypass-via-string-streams"
+      ],
+      "published": "2026-12-14T15:18:08.797"
+    },
+    {
+      "id": "CVE-2026-151512",
+      "description": "Axios 0.30.2 before 0.35.0 and 1.12.0 before 1.21.0 contains a resource allocation vulnerability in the Node.js HTTP adapter because the data: URL size estimator matches ;base64 case-insensitively anywhere in the metadata, while fromDataURI() decodes base64 only for an exact trailing ;base64 token. Attackers who can supply crafted data: URLs containing parameters such as ;BASE64=x can bypass maxContentLength, causing Axios to allocate and return decoded bodies larger than the configured limit.",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "severity": "MEDIUM"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-v49q-r8gq-mv24",
+        "https://www.vulncheck.com/advisories/axios-0.30.2-before-0.35.0-maxcontentlength-bypass-via-data-url-base64-flag"
+      ],
+      "published": "2026-12-14T15:18:09.220"
+    },
+    {
+      "id": "CVE-2026-149260",
+      "description": "ClearPress::authenticator::db versions before 2026.12.13 for Perl store passwords as unsalted single-iteration digests, SHA-1 by default.\n\nClearPress is a web application framework.\n\nEvery password scheme supported by ClearPress::authenticator::db is one call to a fast digest (MD5, SHA-1, SHA-2 or the MySQL PASSWORD functions) over the password alone. None takes a salt or an iteration count, and no adaptive scheme is available to select instead.\n\nAn attacker who obtains the password table can re",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "MySQL"
+      ],
+      "references": [
+        "https://github.com/rmp/libclearpress-perl/commit/b59171d5b61b40b22ae5c130fc6ab057f328eefa.patch",
+        "https://metacpan.org/release/RPETTETT/ClearPress-v2026.12.13/changes"
+      ],
+      "published": "2026-12-14T00:17:47.717"
+    },
+    {
+      "id": "CVE-2026-151185",
+      "description": "Vim 9.2.0839 before 9.2.1346 contains an OS command injection vulnerability in runtime/ftplugin/ps1.vim that allows attackers to run PowerShell code because the :GetHelp keywordprg only escapes ASCII single quotes. Attackers can embed typographic quotes such as U+2019 in a crafted PowerShell script so that selecting the text and pressing K executes commands as the Vim user.",
+      "cvss": {
+        "score": 7.8,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "PowerShell"
+      ],
+      "references": [
+        "https://github.com/vim/vim/blob/v9.2.1345/runtime/ftplugin/ps1.vim#L55-L61",
+        "https://github.com/vim/vim/commit/188a790b05a282926b311503245f5119a5f6f3ed",
+        "https://github.com/vim/vim/releases/tag/v9.2.1346",
+        "https://github.com/vim/vim/security/advisories/GHSA-cgcr-vx5v-wf6q",
+        "https://www.vulncheck.com/advisories/vim-9.2.0839-before-9.2.1346-os-command-injection-via-powershell-ftplugin-gethelp"
+      ],
+      "published": "2026-12-14T03:17:45.337"
+    },
+    {
+      "id": "CVE-2026-151499",
+      "description": "Parse Server before 9.12.0-alpha.7 contains a denial of service vulnerability that allows unauthenticated attackers to block the Node.js event loop by sending object writes with many keys. Attackers can submit requests with many dot notation keys during user sign-up or to classes with triggers or LiveQuery, stalling the server for seconds to minutes.",
       "cvss": {
         "score": 7.5,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -98,60 +279,211 @@
       },
       "tier": 2,
       "matchedProducts": [
-        "Apache HTTP Server"
+        "Node.js"
       ],
       "references": [
-        "https://github.com/vuln-1/vuln/blob/main/D-Link/E15_V1.20.01/report-2.md",
-        "https://vuldb.com/cve/CVE-2026-150725",
-        "https://vuldb.com/submit/1113684",
-        "https://vuldb.com/vuln/457077",
-        "https://vuldb.com/vuln/457077/cti"
+        "https://github.com/parse-community/parse-server/security/advisories/GHSA-624f-w3fx-xh48",
+        "https://www.vulncheck.com/advisories/parse-server-before-9.12.0-alpha.7-denial-of-service-via-many-key-object-writes"
       ],
-      "published": "2026-12-13T17:18:12.480"
+      "published": "2026-12-14T15:18:06.723"
     },
     {
-      "id": "CVE-2026-102958",
-      "description": "i3c_do_ccc() is a system call. Its verification handler, z_vrfy_i3c_do_ccc() in drivers/i3c/i3c_handlers.c, range-checks the Common Command Code data buffer payload->ccc.data and the target array payload->targets.payloads only when they are non-NULL, and does not require the corresponding length to be zero when they are NULL. A user-mode thread that has been granted access to an I3C controller device can therefore submit a payload with a NULL ccc.data and a non-zero ccc.data_len, or a NULL targe",
+      "id": "CVE-2026-151517",
+      "description": "Axios from 1.0.0 before 1.21.0 contains an event-loop starvation vulnerability in the Node.js HTTP adapter that allows malicious servers to cause denial of service when maxRate is below 2 bytes per second. Attackers can return a response chunk of at least 101 bytes that AxiosTransformStream repeatedly reschedules via process.nextTick, halting timers, signals, and unrelated requests.",
       "cvss": {
-        "score": 5.5,
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "MEDIUM"
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-r7r7-378m-mqq3",
+        "https://www.vulncheck.com/advisories/axios-from-1.0.0-before-1.21.0-denial-of-service-via-axiostransformstream-rate-limiting",
+        "https://github.com/axios/axios/security/advisories/GHSA-r7r7-378m-mqq3"
+      ],
+      "published": "2026-12-14T15:18:10.277"
+    },
+    {
+      "id": "CVE-2026-150226",
+      "description": "image-size prior to 2.1.0 contains a denial of service vulnerability in the PNM parser, where the header handlers decode the entire input as a string, split it into lines, and consume them with repeated Array.prototype.shift() calls. Because each shift() is linear in the remaining number of lines, a crafted PNM file containing many short comment lines is processed in quadratic time. Attackers who can supply image data to an application that passes it to imageSize() can block the Node.js event lo",
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://codeberg.org/image-size/image-size/commit/a17d384f55f899f78c07ea751fbfbd835eed0bd2",
+        "https://codeberg.org/image-size/image-size/releases/tag/v2.1.0",
+        "https://www.npmjs.com/package/image-size",
+        "https://www.vulncheck.com/advisories/image-size-before-2.1.0-denial-of-service-via-quadratic-complexity-pnm-parsing"
+      ],
+      "published": "2026-12-14T19:18:10.890"
+    },
+    {
+      "id": "CVE-2026-151168",
+      "description": "A vulnerability has been found in 37954679 cak-filemanagement-system up to 5e6433246475e66462e1fea980688de96a049297. The affected element is the function mysqli_query of the file admin/file_delete.php. Such manipulation of the argument file_id leads to sql injection. The attack may be performed from remote. The exploit has been disclosed to the public and may be used. This product utilizes a rolling release system for continuous delivery, and as such, version information for affected or updated ",
+      "cvss": {
+        "score": 7.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+        "severity": "HIGH"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "MySQL"
+      ],
+      "references": [
+        "https://github.com/37954679/cak-filemanagement-system/",
+        "https://github.com/37954679/cak-filemanagement-system/issues/7",
+        "https://vuldb.com/cve/CVE-2026-151168",
+        "https://vuldb.com/submit/1122449",
+        "https://vuldb.com/vuln/457299"
+      ],
+      "published": "2026-12-14T18:20:08.897"
+    },
+    {
+      "id": "CVE-2026-125947",
+      "description": "In Valkey 9.0.x before 9.0.9, 9.1.x before 9.1.5 and 9.2.x before 9.2.2, CLUSTER REPLICATE lacks the NOSCRIPT flag, so a script or function can call it. On a cluster replica, CLUSTER REPLICATE NO ONE resets the function engine and closes the Lua state that the calling function is still running in. A user with @admin privileges who can run FCALL can use this to keep executing on freed memory and run arbitrary commands as the user the server runs as, which crosses the boundary that enable-module-c",
+      "cvss": {
+        "score": 7.2,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "HIGH"
       },
       "tier": 2,
       "matchedProducts": [
         "ESET"
       ],
       "references": [
-        "https://github.com/zephyrproject-rtos/zephyr/commit/6c88f59aeeca1021c3200bf1c2fdb3b4fd02daee",
-        "https://github.com/zephyrproject-rtos/zephyr/commit/e695de10c592f0dea38ac5dabb8b510ddd17a7ff",
-        "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-2pgq-2x5p-5vhr"
+        "https://github.com/valkey-io/valkey/pull/5824",
+        "https://github.com/valkey-io/valkey/security/advisories/GHSA-3cf8-frp8-89wv"
       ],
-      "published": "2026-12-13T05:19:00.370"
+      "published": "2026-12-14T15:18:00.600"
     },
     {
-      "id": "CVE-2026-150427",
-      "description": "A flaw has been found in everestthemes Everest Backup Plugin up to 2.3.16 on WordPress. Impacted is the function create_item_permissions_check of the file inc/core/controllers/v1/class-schedule-backup-controller.php of the component REST API Schedule Backup Endpoint. This manipulation causes missing authorization. The attack may be initiated remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "id": "CVE-2026-151147",
+      "description": "Pangolin 1.25.0-rc.0 before 1.28.0 contains an inefficient regular expression complexity vulnerability in matchesPath() that compiles redirect regex matchPath values without backtracking guards. Attackers with createRedirect or updateRedirect privileges can store nested-quantifier patterns and send unauthenticated crafted paths to block the Node.js event loop, stalling request verification for all organizations.",
       "cvss": {
-        "score": 4.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+        "score": 6.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
         "severity": "MEDIUM"
       },
-      "tier": 3,
+      "tier": 2,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://github.com/fosrl/pangolin/blob/1.27.2/server/lib/traefik/rule.ts#L120-L131",
+        "https://github.com/fosrl/pangolin/blob/1.27.2/server/routers/badger/verifySession.ts#L1117-L1135",
+        "https://github.com/fosrl/pangolin/blob/1.27.2/server/routers/badger/verifySession.ts#L218-L222",
+        "https://github.com/fosrl/pangolin/commit/665935a072f06c0c65c268c4572abea83c37fffc",
+        "https://github.com/fosrl/pangolin/releases/tag/1.28.0"
+      ],
+      "published": "2026-12-14T02:17:44.077"
+    },
+    {
+      "id": "CVE-2026-151519",
+      "description": "Axios from 1.16.1 before 1.21.0 contains a proxy-policy bypass in the Node.js HTTP adapter that reuses a stale CONNECT-tunneling agent in options.agents.https after HTTPS redirects. Remote origins can return a redirect to a NO_PROXY-excluded HTTPS host, causing the proxy to observe its hostname and port and block or delay the request.",
+      "cvss": {
+        "score": 6.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-hff3-76v2-562j",
+        "https://www.vulncheck.com/advisories/axios-1.16.1-before-1.21.0-no-proxy-bypass-via-https-redirect-agent-reuse"
+      ],
+      "published": "2026-12-14T15:18:10.667"
+    },
+    {
+      "id": "CVE-2026-150803",
+      "description": "A vulnerability was identified in OrchestratorInc agent-orchestrator up to 0.14.5. This affects the function isLoopbackOrigin of the file backend/internal/httpd/cors.go of the component Backend HTTP Daemon. The manipulation leads to missing authorization. The attack is possible to be carried out remotely. The exploit is publicly available and might be used. Upgrading to version 0.14.6 mitigates this issue. The identifier of the patch is c2722b7e7725c510aabb414c800288d4534b324c. It is advisable t",
+      "cvss": {
+        "score": 6.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "Apache HTTP Server"
+      ],
+      "references": [
+        "https://github.com/OrchestratorInc/agent-orchestrator/",
+        "https://github.com/OrchestratorInc/agent-orchestrator/commit/c2722b7e7725c510aabb414c800288d4534b324c",
+        "https://github.com/OrchestratorInc/agent-orchestrator/issues/6687",
+        "https://github.com/OrchestratorInc/agent-orchestrator/pull/7077",
+        "https://github.com/OrchestratorInc/agent-orchestrator/releases/tag/v0.14.6"
+      ],
+      "published": "2026-12-14T07:19:00.003"
+    },
+    {
+      "id": "CVE-2026-151513",
+      "description": "Axios 0.25.0 before 0.35.0 and 1.0.0 before 1.21.0 forwards caller-supplied Authorization and Cookie headers when its Node.js HTTP adapter follows a redirect to a strict subdomain, because the follow-redirects dependency treats subdomains as credential-safe. Attackers who control or observe a subdomain and induce a trusted host to redirect there can capture bearer tokens, API credentials, or cookie values.",
+      "cvss": {
+        "score": 5.9,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://github.com/axios/axios/security/advisories/GHSA-96x6-9jq2-jqcp",
+        "https://www.vulncheck.com/advisories/axios-from-0.25.0-before-0.35.0-credential-leak-via-subdomain-redirects",
+        "https://github.com/axios/axios/security/advisories/GHSA-96x6-9jq2-jqcp"
+      ],
+      "published": "2026-12-14T15:18:09.427"
+    },
+    {
+      "id": "CVE-2026-150225",
+      "description": "image-size prior to 2.1.0 contains a denial of service vulnerability in the JPG parser, where JPG.calculate() advances through the input by calling slice() on the remaining buffer for each skipped byte and block. When the input is a Uint8Array, each slice() copies the rest of the buffer, so parsing a crafted JPG with a long run of non-marker bytes takes time quadratic in the input size. Attackers who can supply image data to an application that passes it to imageSize() can block the Node.js even",
+      "cvss": {
+        "score": 5.9,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://codeberg.org/image-size/image-size/commit/7869070ae3cb40a687d81fb2f4fdc9b17fc1ddc9",
+        "https://codeberg.org/image-size/image-size/releases/tag/v2.1.0",
+        "https://www.npmjs.com/package/image-size",
+        "https://www.vulncheck.com/advisories/image-size-before-2.1.0-denial-of-service-via-quadratic-complexity-jpg-parsing"
+      ],
+      "published": "2026-12-14T19:18:10.683"
+    },
+    {
+      "id": "CVE-2026-150832",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in mra13 / Team Tips and Tricks HQ Simple Shopping Cart wordpress-simple-paypal-shopping-cart allows Code Injection.This issue affects Simple Shopping Cart: from n/a before 5.3.7.",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
       "matchedProducts": [
         "WordPress"
       ],
       "references": [
-        "https://my.feishu.cn/wiki/E7WWw3VsVilOLkk128HcRg1snqF?from=from_copylink",
-        "https://vuldb.com/cve/CVE-2026-150427",
-        "https://vuldb.com/submit/1092346",
-        "https://vuldb.com/vuln/456704",
-        "https://vuldb.com/vuln/456704/cti"
+        "https://patchstack.com/database/wordpress/plugin/wordpress-simple-paypal-shopping-cart/vulnerability/wordpress-simple-shopping-cart-plugin-5-3-7-content-injection-vulnerability?_s_id=cve"
       ],
-      "published": "2026-12-12T19:19:46.383"
+      "published": "2026-12-14T11:19:35.760"
     },
     {
-      "id": "CVE-2026-144881",
-      "description": "Inefficient algorithmic complexity vulnerability in elixir-mint mint allows a malicious HTTP/1 server to consume CPU on the client host and cause a denial of service.\n\nMint.HTTP1 appends the tokens of every connection header line, and the value of every transfer-encoding line, to the list built from the earlier lines with ++, which copies the whole list each time. A response with many such lines costs time quadratic in their number. The 256 KiB max_header_list_size bounds one header section, but",
+      "id": "CVE-2026-90956",
+      "description": "Incorrect authorization in the \"Disabled services\" ruleset in Checkmk <2.5.0p16, <2.4.0p39 and <2.3.0p52 allows an authenticated user whose role holds \"Manage services\" but neither \"Rulesets\" nor \"Service discovery: Disabled services\" to create, edit and delete \"Disabled services\" rules through the Setup search or a direct link to the ruleset, and thereby disable services just like the service discovery does.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -162,13 +494,45 @@
         "ESET"
       ],
       "references": [
-        "https://cna.erlef.org/cves/CVE-2026-144881.html",
-        "https://github.com/elixir-mint/mint/commit/65e0e86d799a6d3b08e4372fccdd9747535e0dd6",
-        "https://github.com/elixir-mint/mint/commit/ae5a85f5ace2873d596ce217dc43232cb04d0a72",
-        "https://github.com/elixir-mint/mint/security/advisories/GHSA-qvvf-x7rf-h74h",
-        "https://osv.dev/vulnerability/EEF-CVE-2026-144881"
+        "https://checkmk.com/werk/19887"
       ],
-      "published": "2026-12-12T19:19:45.973"
+      "published": "2026-12-14T12:17:47.303"
+    },
+    {
+      "id": "CVE-2026-53443",
+      "description": "Non-admin users can trigger system reset\u00a0via the API.\n\n\n\nThis issue affects Apache StreamPipes: from 0.69.0 through 0.98.0.\n\n\n\nUsers are recommended to upgrade to version 0.99.0, which fixes the issue.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://lists.apache.org/thread.html/3pnfnqnkvzdhc7g0ody0hlj7s7xpk365",
+        "http://www.openwall.com/lists/oss-security/2026/12/11/27"
+      ],
+      "published": "2026-12-14T13:17:55.823"
+    },
+    {
+      "id": "CVE-2026-149520",
+      "description": "Cleartext storage of sensitive information in memory in the credential handling component of Sharegate Migrate 26.7.1 allows a local attacker with same-user privileges to extract SharePoint and Microsoft 365 credentials, OAuth2 access tokens, and refresh tokens from process memory, without them ever being scrubbed from memory.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Microsoft Office"
+      ],
+      "references": [
+        "https://github.com/NCSC-Assess/Advisories/blob/main/advisories/2026/CVE-2026-149520/advisory.md",
+        "https://help.sharegate.com/en/articles/13775949-sharegate-migrate-release-notes#h_26_11_4"
+      ],
+      "published": "2026-12-14T18:20:00.160"
     }
   ]
 }
