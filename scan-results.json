@@ -1,331 +1,210 @@
 {
-  "scanTime": "2026-12-24 10:46:16 UTC",
-  "totalMatched": 41,
+  "scanTime": "2026-12-25 10:55:10 UTC",
+  "totalMatched": 48,
   "productsMonitored": 147,
   "tierCounts": {
     "0": 4,
-    "1": 8,
-    "2": 22,
-    "3": 7
+    "1": 6,
+    "2": 18,
+    "3": 20
   },
   "vulnerabilities": [
     {
-      "id": "CVE-2026-158537",
-      "description": "A vulnerability was detected in Tenda FH1201 1.2.0.19(946). The impacted element is the function getwebuserpwd of the file /bin/httpd of the component Web Server. The manipulation of the argument mitPASSWORD results in improper authentication. The attack can be launched remotely. The exploit is now public and may be used.",
+      "id": "CVE-2020-37295",
+      "description": "node-git-lib through 1.6.0 contains an OS command injection vulnerability in the add() function in git.js that concatenates the files argument into a git add command. Attackers who control the value passed to add() can inject shell metacharacters such as semicolons to execute operating system commands with Node.js process privileges.",
       "cvss": {
-        "score": 10.0,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "score": 9.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "severity": "CRITICAL"
       },
       "tier": 0,
       "matchedProducts": [
-        "Apache HTTP Server"
+        "Node.js"
       ],
       "references": [
-        "https://github.com/dujiaode/Tenda/tree/main/fh1201/v1.2.0.19_946/FH1201-F18",
-        "https://vuldb.com/cve/CVE-2026-158537",
-        "https://vuldb.com/submit/1143948",
-        "https://vuldb.com/vuln/464263",
-        "https://vuldb.com/vuln/464263/cti"
+        "https://github.com/joeyism/node-git-lib/blob/v1.6.0/git.js#L11-L22",
+        "https://github.com/joeyism/node-git-lib/issues/2",
+        "https://github.com/joeyism/node-git-lib/pull/5",
+        "https://www.vulncheck.com/advisories/node-git-lib-through-1.6.0-os-command-injection-via-add-files-argument"
       ],
-      "published": "2026-12-23T16:19:49.053"
+      "published": "2026-12-24T14:19:32.363"
     },
     {
-      "id": "CVE-2026-158912",
-      "description": "A command injection vulnerability, MTLVULN-1631, has been identified in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.",
+      "id": "CVE-2026-159420",
+      "description": "Convex Auth before 0.0.100 contains an improper restriction of excessive authentication attempts in verifyCodeAndSignInImpl() that keys failed-attempt limits on the client-supplied email param. Unauthenticated attackers can submit trimmed or case-varied email variants, each with separate counters, to brute-force emailed verify or reset codes and sign in as the user.",
       "cvss": {
-        "score": 10.0,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-        "severity": "CRITICAL"
+        "score": 7.4,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "severity": "HIGH"
       },
       "tier": 0,
       "matchedProducts": [
-        "Ubiquiti/UniFi"
+        "ESET"
       ],
       "references": [
-        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005"
+        "https://github.com/convex/convex-auth/blob/v0.0.99/src/server/implementation/mutations/verifyCodeAndSignIn.ts#L41-L56",
+        "https://github.com/convex/convex-auth/commit/7a5faf91323a411acb3cfea4faa96c74cc480769",
+        "https://github.com/convex/convex-auth/security/advisories/GHSA-2rvq-qw9x-f762",
+        "https://www.vulncheck.com/advisories/convex-auth-before-0.0.100-sign-in-rate-limit-bypass-via-password-email-codes"
       ],
-      "published": "2026-12-23T16:19:50.097"
+      "published": "2026-12-24T14:19:36.670"
     },
     {
-      "id": "CVE-2026-158892",
-      "description": "Presenton 0.4.7-beta before 0.8.7-beta contains a path traversal vulnerability that allows unauthenticated attackers to read files by exploiting a misconfigured nginx /static alias lacking a trailing slash. Attackers can request paths like /static../server.py to escape into /app/servers/fastapi/ and read FastAPI backend source, including authentication and environment helper modules.",
+      "id": "CVE-2026-159421",
+      "description": "Convex Auth 0.0.25 before 0.0.98 contains an improper restriction of excessive authentication attempts in verifyCodeAndSignInImpl() and verifyCodeOnly() that allows unauthenticated attackers to bypass sign-in rate limits. Attackers can submit sign-in requests carrying only a code param to brute-force short OTP, email verification, or password reset codes and sign in as the matched user.",
       "cvss": {
-        "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-        "severity": "MEDIUM"
+        "score": 7.4,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "severity": "HIGH"
       },
       "tier": 0,
       "matchedProducts": [
-        "Nginx"
+        "ESET"
       ],
       "references": [
-        "https://github.com/presenton/presenton/blob/v0.8.6-beta/nginx.conf#L104-L108",
-        "https://github.com/presenton/presenton/commit/ad46adf31a030fbfca835b32d43a9080c269e62c",
-        "https://github.com/presenton/presenton/pull/630",
-        "https://github.com/presenton/presenton/releases/tag/v0.8.7-beta",
-        "https://www.vulncheck.com/advisories/presenton-0.4.7-beta-before-0.8.7-beta-path-traversal-via-nginx-static-alias"
+        "https://github.com/convex/convex-auth/blob/v0.0.96/src/server/implementation/mutations/verifyCodeAndSignIn.ts#L119-L144",
+        "https://github.com/convex/convex-auth/blob/v0.0.96/src/server/implementation/mutations/verifyCodeAndSignIn.ts#L41-L53",
+        "https://github.com/convex/convex-auth/commit/5a14a6df2ef68bf6eead2a00d1df76c957af13ad",
+        "https://github.com/convex/convex-auth/security/advisories/GHSA-hmvv-g278-4x95",
+        "https://www.vulncheck.com/advisories/convex-auth-0.0.25-before-0.0.98-account-takeover-via-verification-code-brute-force"
       ],
-      "published": "2026-12-23T15:18:57.223"
+      "published": "2026-12-24T14:19:36.853"
     },
     {
-      "id": "CVE-2026-159161",
-      "description": "Luzifer OTS 1.10.0 before 1.24.2 contains an uncontrolled resource consumption vulnerability that allows unauthenticated attackers to exhaust Redis CPU by triggering full keyspace scans. Attackers can repeatedly send requests to POST /api/create, each spawning an updateStoredSecretsCount() goroutine that issues thousands of SCAN commands, denying service to legitimate users.",
+      "id": "CVE-2026-115737",
+      "description": "The Bigship REST API WordPress plugin before 1.0.11 does not correctly restrict access to several of its REST API routes, as their shared permission check fails to deny unauthenticated requests, allowing any unauthenticated user to disclose a store administrator's WooCommerce API credentials, change the status of arbitrary orders, and delete WooCommerce API keys.",
       "cvss": {
-        "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-        "severity": "MEDIUM"
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
       },
       "tier": 0,
       "matchedProducts": [
-        "Redis"
+        "WordPress"
       ],
       "references": [
-        "https://github.com/Luzifer/ots/blob/v1.24.1/api.go#L140-L144",
-        "https://github.com/Luzifer/ots/blob/v1.24.1/pkg/storage/redis/redis.go#L50-L68",
-        "https://github.com/Luzifer/ots/commit/01918011aea5239205e230a4731ba9f3663166dd",
-        "https://github.com/Luzifer/ots/releases/tag/v1.24.2",
-        "https://github.com/Luzifer/ots/security/advisories/GHSA-25r2-xrf8-6j93"
+        "https://wpscan.com/vulnerability/cfa38564-8e33-472c-8155-8c8818ca83d4/"
       ],
-      "published": "2026-12-24T00:19:22.760"
+      "published": "2026-12-25T06:18:21.063"
     },
     {
-      "id": "CVE-2026-159120",
-      "description": "A flaw in password reset handling in the Ops Manager login service can expose a valid password reset credential to an unauthenticated party. This affects user accounts that have no local password stored, which can happen after an instance moves from external authentication (LDAP, SAML or OIDC) to local authentication. An unauthenticated party could then set a new password on such an account and gain access with all of that user's privileges.",
+      "id": "CVE-2026-159435",
+      "description": "rConfig Core 8.0.0 before 8.3.11 and rConfig Pro 8.0.0 before 8.5.1 contain an authentication bypass vulnerability in ResetPasswordController that signs users in without checking is_socialite_approved. Attackers who can sign in at the identity provider can let SSO create an unapproved account, reset its password, and gain an authenticated session without administrator approval.",
       "cvss": {
-        "score": 9.4,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
-        "severity": "CRITICAL"
+        "score": 8.1,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "severity": "HIGH"
       },
       "tier": 1,
       "matchedProducts": [
         "ESET"
       ],
       "references": [
-        "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/#ops-manager-server-900",
-        "https://www.mongodb.com/docs/ops-manager/v8.0/release-notes/application/#ops-manager-server-8027"
+        "https://github.com/rconfig/rconfig/blob/core-8.3.10/app/Http/Controllers/Auth/LoginController.php#L98-L110",
+        "https://github.com/rconfig/rconfig/blob/core-8.3.10/app/Http/Controllers/Auth/ResetPasswordController.php#L21-L40",
+        "https://github.com/rconfig/rconfig/security/advisories/GHSA-r6q8-pr9g-fqc7",
+        "https://www.rconfig.com/security-advisories",
+        "https://www.vulncheck.com/advisories/rconfig-core-before-8.3.11-and-pro-before-8.5.1-authentication-bypass-via-password-reset"
       ],
-      "published": "2026-12-23T22:19:20.443"
+      "published": "2026-12-24T14:19:39.580"
     },
     {
-      "id": "CVE-2026-152493",
-      "description": "Cross-Site Request Forgery (CSRF) vulnerability in axew3.com WP w3all phpBB wp-w3all-phpbb-integration allows Cross Site Request Forgery.This issue affects WP w3all phpBB: from n/a before 3.2.8.26.",
+      "id": "CVE-2026-159430",
+      "description": "phpRedisAdmin through 1.29.0 contains a command injection vulnerability in export_redis() in export.php that escapes exported keys and values only with addslashes(), leaving newline characters intact. Attackers who can store keys or values in Redis can embed newlines followed by Redis commands that execute when an administrator replays the export with redis-cli.",
       "cvss": {
-        "score": 8.8,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "score": 8.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
         "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Redis"
+      ],
+      "references": [
+        "https://github.com/erikdubbelboer/phpRedisAdmin/blob/v1.29.0/export.php#L12-L66",
+        "https://github.com/erikdubbelboer/phpRedisAdmin/commit/2945cc0ffe800569b39e2616f879a3e97393802e",
+        "https://github.com/erikdubbelboer/phpRedisAdmin/pull/239",
+        "https://www.vulncheck.com/advisories/phpredisadmin-through-1.29.0-redis-command-injection-via-export-php"
+      ],
+      "published": "2026-12-24T14:19:38.567"
+    },
+    {
+      "id": "CVE-2026-159296",
+      "description": "A vulnerability was detected in Linksys MR7350 1.1.7.216943. This affects an unknown part of the file /etc/init.d/service_httpd/lighttpd-rainier-conf.lua of the component Web Server. The manipulation results in resource consumption. The attack may be performed from remote. The exploit is now public and may be used.",
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Apache HTTP Server"
+      ],
+      "references": [
+        "https://github.com/Xuan-crane/IoT-CVE-Records/tree/main/Linksys/80-linksys-mr7350-dos-maxconn42",
+        "https://vuldb.com/cve/CVE-2026-159296",
+        "https://vuldb.com/submit/1159399",
+        "https://vuldb.com/vuln/464929",
+        "https://vuldb.com/vuln/464929/cti"
+      ],
+      "published": "2026-12-25T00:21:06.067"
+    },
+    {
+      "id": "CVE-2026-159033",
+      "description": "In the cases below the driver dropped or cut a connection setting without an error, or wrote a secret into its debug log. A connection that was meant to verify the server could be made without TLS, so that someone on the network who poses as the server can ask for the password in clear text. A connection could also go to a host that an end user chose.\n\nThe TLS mode of a libpq service. For a connection without SSLmode, the driver passed sslmode=disable to libpq. libpq uses that value in place of ",
+      "cvss": {
+        "score": 6.8,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "PostgreSQL"
+      ],
+      "references": [
+        "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-5xx6-75h6-rwr2",
+        "https://odbc.postgresql.org/changelog/"
+      ],
+      "published": "2026-12-24T15:18:07.017"
+    },
+    {
+      "id": "CVE-2026-159565",
+      "description": "Argo CD from 1.5.0 before 3.4.15, 3.5.x before 3.5.9, and 3.6.x before 3.6.3 passes spec.source.helm.releaseName to Helm as a template, disclosing repo-server environment variables such as REDIS_PASSWORD. Attackers who can update a Helm Application, or write a .argocd-source.yaml to its tracked Git repository, can embed Helm template functions to leak values through manifests, error messages, or DNS lookups.",
+      "cvss": {
+        "score": 6.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "Redis"
+      ],
+      "references": [
+        "https://github.com/argoproj/argo-cd/security/advisories/GHSA-v2hj-322q-6cg4",
+        "https://www.vulncheck.com/advisories/argo-cd-1.5.0-before-3.4.15-3.5.0-before-3.5.9-and-3.6.0-before-3.6.3-template-injection-via-helm-releasename"
+      ],
+      "published": "2026-12-24T21:18:06.177"
+    },
+    {
+      "id": "CVE-2026-105952",
+      "description": "The Pods  WordPress plugin before 3.3.9.3 does not correctly enforce its per-field capability checks on one of its front-end form save paths, allowing users with the Subscriber role and above to set fields they lack the capability for, such as the publication status and author of the content they submit.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
       },
       "tier": 1,
       "matchedProducts": [
         "WordPress"
       ],
       "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-w3all-phpbb-integration/vulnerability/wordpress-wp-w3all-phpbb-plugin-3-2-8-26-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
+        "https://wpscan.com/vulnerability/64e059a1-3d06-4466-b826-78b6a96871c3/"
       ],
-      "published": "2026-12-23T13:18:16.713"
+      "published": "2026-12-25T06:18:19.317"
     },
     {
-      "id": "CVE-2026-159141",
-      "description": "FileGator 8.0.0-rc1 before 8.1.3 contains an authentication bypass vulnerability in Provider.fetch() that caches SQL user lookups under lowercased usernames without verifying the requested name. On case-sensitive databases like PostgreSQL, attackers can poison the cache with case-variant usernames to lock out accounts or hijack sessions through linked SSO sign-ins.",
-      "cvss": {
-        "score": 8.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "PostgreSQL"
-      ],
-      "references": [
-        "https://github.com/filegator/filegator/blob/v8.1.2/internal/auth/sql/sql.go#L383-L426",
-        "https://github.com/filegator/filegator/commit/8ed41a803255fcf3edb7385850de1696d4649ddf",
-        "https://github.com/filegator/filegator/releases/tag/v8.1.3",
-        "https://github.com/filegator/filegator/security/advisories/GHSA-xjx4-99g9-phcf",
-        "https://www.vulncheck.com/advisories/filegator-8.0.0-rc1-before-8.1.3-authentication-bypass-via-case-insensitive-user-cache"
-      ],
-      "published": "2026-12-24T00:19:18.157"
-    },
-    {
-      "id": "CVE-2026-158985",
-      "description": "AnQiCMS 3.5.2 before 3.8.1 contains a weak password recovery vulnerability in ApiResetUserPassword that allows unauthenticated attackers to reset passwords by forging reset tokens. Attackers who know the email of a Google sign-in account can compute the token as Md5 of the email, set a new password via POST /api/password/reset, and log in as the victim.",
-      "cvss": {
-        "score": 8.2,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://github.com/fesiong/anqicms/blob/v3.6.6/controller/apiUser.go#L651-L673",
-        "https://github.com/fesiong/anqicms/blob/v3.6.6/provider/user.go#L737-L746",
-        "https://github.com/fesiong/anqicms/commit/817a2059b6660f3662c5c1a5f824def51e56df94",
-        "https://github.com/fesiong/anqicms/releases/tag/v3.8.1",
-        "https://www.vulncheck.com/advisories/anqicms-3.5.2-before-3.8.1-account-takeover-via-apiresetuserpassword"
-      ],
-      "published": "2026-12-23T18:19:26.363"
-    },
-    {
-      "id": "CVE-2026-158947",
-      "description": "CocoIndex 1.0.0-alpha.7 before 1.0.4 contains an sql injection vulnerability in its Postgres and SQLite target connectors, which quote table, schema and column identifiers without escaping embedded double quotes. Attackers controlling table_name, pg_schema_name or column names passed to table_target(), declare_table_target() or mount_table_target() can close the identifier and run SQL with the connector's privileges.",
-      "cvss": {
-        "score": 8.1,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "PostgreSQL"
-      ],
-      "references": [
-        "https://github.com/cocoindex-io/cocoindex/blob/v1.0.3/python/cocoindex/connectors/postgres/_target.py#L69-L74",
-        "https://github.com/cocoindex-io/cocoindex/blob/v1.0.3/python/cocoindex/connectors/sqlite/_target.py#L148-L151",
-        "https://github.com/cocoindex-io/cocoindex/commit/f83e22e3d7b13cbb586c30ff391f6dfef0fbe935",
-        "https://github.com/cocoindex-io/cocoindex/pull/1947",
-        "https://github.com/cocoindex-io/cocoindex/releases/tag/v1.0.4"
-      ],
-      "published": "2026-12-23T17:18:23.407"
-    },
-    {
-      "id": "CVE-2026-159157",
-      "description": "SonicJS through 3.0.1 contains a password reset poisoning vulnerability in the POST /auth/request-password-reset handler that builds reset links from the unvalidated Origin header. Unauthenticated attackers can request a reset for a victim's email with a malicious Origin, capture the emailed token, and use POST /auth/reset-password to take over the account.",
-      "cvss": {
-        "score": 8.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://github.com/SonicJs-Org/sonicjs/blob/v3.0.1/packages/core/src/routes/auth.ts#L1183-L1260",
-        "https://github.com/SonicJs-Org/sonicjs/commit/48e7178f5bf83c4ffc65da1c00fdb4e22409bf96",
-        "https://github.com/SonicJs-Org/sonicjs/pull/1295",
-        "https://www.vulncheck.com/advisories/sonicjs-through-3.0.1-password-reset-poisoning-via-origin-header"
-      ],
-      "published": "2026-12-24T00:19:21.957"
-    },
-    {
-      "id": "CVE-2026-159219",
-      "description": "dtSearch Engine before 2026.02 mishandles document parsing, aka a \"potentially critical issue.\" This is used in the dtSearch Engine developer SDK, dtSearch Desktop, dtSearch Network, dtSearch Web, and dtSearch Publish before 2026.02 (build 8873). It allows an attacker who can supply a document for indexing or conversion to cause a denial of service (process crash) or possibly execute arbitrary code.",
-      "cvss": {
-        "score": 8.1,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "dtSearch"
-      ],
-      "references": [
-        "https://www.dtsearch.com/ReleaseNotes.html"
-      ],
-      "published": "2026-12-24T04:18:04.110"
-    },
-    {
-      "id": "CVE-2026-158119",
-      "description": "A code injection weakness in the query parsing of MongoDB Compass allows specially crafted query text to bypass input validation. A party who induces a user to paste such text into the application, or who can write content to a database collection for which the user requests AI-assisted query generation, may cause arbitrary code to run on the user's workstation with that user's privileges, which may result in unintended disclosure or modification of data and loss of availability of local resourc",
-      "cvss": {
-        "score": 7.8,
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 1,
-      "matchedProducts": [
-        "MongoDB"
-      ],
-      "references": [
-        "https://jira.mongodb.org/browse/COMPASS-11512"
-      ],
-      "published": "2026-12-23T19:18:17.167"
-    },
-    {
-      "id": "CVE-2026-159184",
-      "description": "Filestash before commit efb6752 contains a server-side request forgery vulnerability in OnlyOfficeEventHandler() that allows attackers holding a document key to make the server fetch arbitrary URLs. Attackers can send a status 6 callback to the unauthenticated /onlyoffice/event route with a crafted url field to read loopback, private network, or cloud metadata responses through the overwritten document.",
-      "cvss": {
-        "score": 7.7,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "ONLYOFFICE"
-      ],
-      "references": [
-        "https://github.com/mickael-kerjean/filestash/blob/a6347229a578c7659257b90e2d5f3980d2afdc44/server/plugin/plg_editor_onlyoffice/index.go#L182-L195",
-        "https://github.com/mickael-kerjean/filestash/blob/a6347229a578c7659257b90e2d5f3980d2afdc44/server/plugin/plg_editor_onlyoffice/index.go#L554-L606",
-        "https://github.com/mickael-kerjean/filestash/commit/efb675213c74d250f2f444b7b57e548ca6ca7f24",
-        "https://www.vulncheck.com/advisories/filestash-before-commit-efb6752-ssrf-via-onlyoffice-onlyoffice-event-url"
-      ],
-      "published": "2026-12-24T00:19:27.097"
-    },
-    {
-      "id": "CVE-2026-14598",
-      "description": "A vulnerability in NLTK version 3.10.0-rc1 allows for a Regular Expression Denial of Service (ReDoS) attack in the `Text.findall` token search functionality. The issue arises from the transformation of token-regex queries into regular expressions with quantified groups, which are applied multi-position over a corpus. When processing a crafted input with a long run of quantified tokens and no following match, the engine performs quadratic rescans, leading to excessive CPU consumption. This vulner",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Concordance"
-      ],
-      "references": [
-        "https://github.com/nltk/nltk/commit/d8e47539317b571ab1422981f5b9653d5eae1249",
-        "https://huntr.com/bounties/3e552a84-f8a6-43c6-b2ce-00ee97374b72",
-        "https://huntr.com/bounties/3e552a84-f8a6-43c6-b2ce-00ee97374b72"
-      ],
-      "published": "2026-12-23T14:19:30.590"
-    },
-    {
-      "id": "CVE-2026-158807",
-      "description": "Outline before 1.14.0 contains an inefficient algorithmic complexity vulnerability in the Postgres search provider that removes URLs with repeated String.replace calls before truncating queries. Unauthenticated attackers holding a public share link can send documents.search queries containing many URLs to block the Node.js event loop and stall the server for all users.",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "PostgreSQL",
-        "Node.js"
-      ],
-      "references": [
-        "https://github.com/outline/outline/blob/v1.13.0/plugins/search-postgres/server/PostgresSearchProvider.ts#L478-L486",
-        "https://github.com/outline/outline/blob/v1.13.0/plugins/search-postgres/server/PostgresSearchProvider.ts#L846-L854",
-        "https://github.com/outline/outline/commit/c6a0a20736f645f43ca998a3a2925c4f8818ec95",
-        "https://github.com/outline/outline/releases/tag/v1.14.0",
-        "https://github.com/outline/outline/security/advisories/GHSA-c38r-4mp7-vj9v"
-      ],
-      "published": "2026-12-23T15:18:48.550"
-    },
-    {
-      "id": "CVE-2026-158543",
-      "description": "A vulnerability was found in TOTOLINK X6000R 9.4.0cu.1360_B20241207. The affected element is the function setLanguageCfg of the component shttpd. Performing a manipulation of the argument lang results in stack-based buffer overflow. The attack may be initiated remotely. The exploit has been made public and could be used.",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Apache HTTP Server"
-      ],
-      "references": [
-        "https://hackmd.io/Nx520VwUSuKpqw_pIyAC_A",
-        "https://vuldb.com/cve/CVE-2026-158543",
-        "https://vuldb.com/submit/1143340",
-        "https://vuldb.com/vuln/464284",
-        "https://vuldb.com/vuln/464284/cti"
-      ],
-      "published": "2026-12-23T17:18:16.520"
-    },
-    {
-      "id": "CVE-2026-159169",
-      "description": "Directus before 12.8.0 contains a denial of service vulnerability in convertWildcards() that allows attackers with collection read access to exhaust memory by supplying a wildcard alias key. Attackers can send a single request combining fields=* with alias[*] to repeatedly re-insert wildcards, exhausting the Node.js heap and crashing the API.",
+      "id": "CVE-2026-159427",
+      "description": "rpc-websockets before 10.0.5 contains an uncaught exception vulnerability in Server._runMethod() that allows unauthenticated WebSocket clients to crash the server via non-iterable params. Attackers can send rpc.on or rpc.off with a number or object as params, triggering an unhandled TypeError that terminates the Node.js process and disconnects all clients.",
       "cvss": {
         "score": 7.5,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -336,34 +215,38 @@
         "Node.js"
       ],
       "references": [
-        "https://github.com/directus/directus/blob/v12.7.0/api/src/database/get-ast-from-query/lib/convert-wildcards.ts#L60-L90",
-        "https://github.com/directus/directus/blob/v12.7.0/api/src/utils/sanitize-query.ts#L320-L334",
-        "https://github.com/directus/directus/commit/d9225e39354a4725eb30afdcf2cbe29ebd31b43f",
-        "https://github.com/directus/directus/pull/28617",
-        "https://github.com/directus/directus/releases/tag/v12.8.0"
+        "https://github.com/elpheria/rpc-websockets/blob/v10.0.4/src/lib/server.ts#L621-L634",
+        "https://github.com/elpheria/rpc-websockets/blob/v10.0.4/src/lib/server.ts#L676-L687",
+        "https://github.com/elpheria/rpc-websockets/commit/5729d75c373beee47d118eefcd0868d596c42bbb",
+        "https://github.com/elpheria/rpc-websockets/releases/tag/v10.0.5",
+        "https://github.com/elpheria/rpc-websockets/security/advisories/GHSA-m2gg-g8mw-c5vh"
       ],
-      "published": "2026-12-24T00:19:24.310"
+      "published": "2026-12-24T14:19:38.003"
     },
     {
-      "id": "CVE-2026-128882",
-      "description": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 could allow an authenticated attacker with a pre-existing session token to maintain unauthorized access after a password reset. Due to insufficient session invalidation, JWTs issued prior to account recovery remain authorized until their natural expiration. A remote attacker with access to a pre-reset session could exploit this vulnerability to perform actions and mint persistent credentials under the victim's account.",
+      "id": "CVE-2026-159428",
+      "description": "JsSIP before 3.14.2 contains an improperly controlled prototype attribute modification vulnerability in UA._findDialog() and UA._findSession() that allows remote unauthenticated attackers to crash hosting processes by resolving lookup keys to Object.prototype members. Attackers can send an in-dialog request or CANCEL whose Call-ID and From/To tags concatenate to a name like constructor, triggering an uncaught TypeError that terminates the Node.js process.",
       "cvss": {
-        "score": 7.4,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
         "severity": "HIGH"
       },
       "tier": 2,
       "matchedProducts": [
-        "ESET"
+        "Node.js"
       ],
       "references": [
-        "https://www.ibm.com/support/pages/node/7300251"
+        "https://github.com/versatica/JsSIP/blob/3.14.0/src/UA.js#L745-L756",
+        "https://github.com/versatica/JsSIP/blob/3.14.0/src/UA.js#L866-L915",
+        "https://github.com/versatica/JsSIP/commit/6871cccb0501aff49717a48c429fd485c49473bb",
+        "https://github.com/versatica/JsSIP/releases/tag/3.14.2",
+        "https://www.vulncheck.com/advisories/jssip-before-3.14.2-denial-of-service-via-prototype-key-lookup-in-ua-js"
       ],
-      "published": "2026-12-23T20:19:34.063"
+      "published": "2026-12-24T14:19:38.200"
     },
     {
-      "id": "CVE-2026-159121",
-      "description": "An exposure of sensitive information in the audit log of MongoDB Ops Manager allows a user who holds a global read-only or other limited global role to obtain password reset credentials for other local accounts, including global owners. This can result in privilege escalation to full administrative control of the Ops Manager installation.",
+      "id": "CVE-2026-159432",
+      "description": "Zr.Admin.NET through 4.0.0 contains an authorization bypass vulnerability that allows authenticated operators to modify users outside their department data scope by supplying arbitrary UserId values. Attackers with restricted user-management permissions can send resetPwd, edit, changeStatus or delete requests targeting other users, including resetting the super administrator password for account takeover.",
       "cvss": {
         "score": 7.2,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
@@ -371,36 +254,41 @@
       },
       "tier": 2,
       "matchedProducts": [
-        "MongoDB",
         "ESET"
       ],
       "references": [
-        "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/#ops-manager-server-900",
-        "https://www.mongodb.com/docs/ops-manager/v8.0/release-notes/application/#ops-manager-server-8027"
+        "https://github.com/izhaorui/Zr.Admin.NET/blob/v4.0.0/ZR.Admin.WebApi/Controllers/System/SysUserController.cs#L188-L211",
+        "https://github.com/izhaorui/Zr.Admin.NET/blob/v4.0.0/ZR.ServiceCore/Services/SysUserService.cs#L297-L307",
+        "https://github.com/izhaorui/Zr.Admin.NET/blob/v4.0.0/ZR.ServiceCore/Services/SysUserService.cs#L501-L503",
+        "https://github.com/izhaorui/Zr.Admin.NET/commit/6c2921cec53ad611a55b815ef2c7053f6aaf7b5d",
+        "https://github.com/izhaorui/Zr.Admin.NET/security/advisories/GHSA-r433-q5pp-vpf5"
       ],
-      "published": "2026-12-23T22:19:20.627"
+      "published": "2026-12-24T14:19:38.960"
     },
     {
-      "id": "CVE-2026-12498",
-      "description": "A vulnerability in huggingface/transformers versions prior to 5.10.1 allows for path traversal in the BarkProcessor component. The BarkProcessor.from_pretrained method loads an untrusted JSON file, speaker_embeddings_path.json, from the model repository into self.speaker_embeddings. The top-level keys and per-prompt path values of this dictionary are used verbatim to construct filesystem paths without validation, enabling a path traversal attack (CWE-22). An attacker can exploit this vulnerabili",
+      "id": "CVE-2026-159651",
+      "description": "anacron 2.3-46 through 2.3-53, including 2.3-50ubuntu1 in Ubuntu 26.10 (Stonking), has a local code-execution backdoor, exploitable by a user able to create /tmp content that matches a specific SHA-256 hash. This backdoored software executes by default, as root, in a current production non-LTS Linux desktop distribution. A mitigating factor is that exploitation generally requires local access, and the content that matches the specific hash may realistically only be known by the backdoor's author",
       "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+        "score": 7.0,
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
         "severity": "HIGH"
       },
       "tier": 2,
       "matchedProducts": [
-        "ESET"
+        "Ubuntu"
       ],
       "references": [
-        "https://github.com/huggingface/transformers/commit/1b8ec344fb6c277235fc76c37e7a5c156a1f0ddc",
-        "https://huntr.com/bounties/3777fc7b-033b-4b19-a704-4e03e2413605"
+        "https://archive.ubuntu.com/ubuntu/pool/main/a/anacron/anacron_2.3-50ubuntu1.debian.tar.xz",
+        "https://archive.ubuntu.com/ubuntu/pool/main/a/anacron/anacron_2.3-50ubuntu1_amd64.deb",
+        "https://salsa.debian.org/debian/anacron/-/commit/2a7124685dac58b8b3667e986593d77a60d7b5a7",
+        "https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb",
+        "https://www.openwall.com/lists/oss-security/2026/12/24/12"
       ],
-      "published": "2026-12-23T14:19:19.653"
+      "published": "2026-12-25T00:21:07.937"
     },
     {
-      "id": "CVE-2026-159156",
-      "description": "Aimeos 2023.04.1 before 2026.10.4 contains an insufficient session expiration vulnerability in PasswordController::update() and NewPasswordController::store() that fails to invalidate sessions or Sanctum tokens. Attackers holding a stolen session cookie or Sanctum token retain access after password changes or resets, including indefinite admin access to the MCP server.",
+      "id": "CVE-2026-159034",
+      "description": "In the cases below a row referred to a large object other than the one the application sent, or a large object was read in place of a column's value, while every call reported success. In an application that serves several users, one user's document could be stored in another user's row or returned to another user.\n\nA 4-byte binary value stored as the OID of an existing large object. A binary parameter for an lo column was sent as bytea, and the server read a value of 4 bytes as the OID of an ex",
       "cvss": {
         "score": 6.8,
         "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N",
@@ -411,34 +299,48 @@
         "ESET"
       ],
       "references": [
-        "https://github.com/aimeos/aimeos/blob/2026.10.3/app/Http/Controllers/Auth/NewPasswordController.php#L44-L49",
-        "https://github.com/aimeos/aimeos/blob/2026.10.3/app/Http/Controllers/Auth/PasswordController.php#L23-L25",
-        "https://github.com/aimeos/aimeos/blob/2026.10.3/config/sanctum.php#L49",
-        "https://github.com/aimeos/aimeos/commit/77bbb299c31ee9d314da0ea06fef209262efe3ed",
-        "https://github.com/aimeos/aimeos/commit/827ea7e162dbf5fe33b0c1404c79e952a4bc9611"
+        "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-mp53-gcm5-x82x",
+        "https://odbc.postgresql.org/changelog/"
       ],
-      "published": "2026-12-24T00:19:21.763"
+      "published": "2026-12-24T15:18:07.217"
     },
     {
-      "id": "CVE-2026-159017",
-      "description": "A missing authorization check in the MongoDB MCP Server HTTP transport lets one user read data that another user exported, on a server instance they share. Any user with basic access to a multi-user deployment can list and read other users' exported database contents. This may result in unintended disclosure of data.",
+      "id": "CVE-2026-159668",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Podlove org Podlove Podcast Publisher podlove-podcasting-plugin-for-wordpress allows Stored XSS.This issue affects Podlove Podcast Publisher: from n/a before 4.5.11.",
       "cvss": {
         "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
         "severity": "MEDIUM"
       },
       "tier": 2,
       "matchedProducts": [
-        "MongoDB"
+        "WordPress"
       ],
       "references": [
-        "https://github.com/mongodb-js/mongodb-mcp-server/releases/tag/v3.6.0"
+        "https://patchstack.com/database/wordpress/plugin/podlove-podcasting-plugin-for-wordpress/vulnerability/wordpress-podlove-podcast-publisher-plugin-4-5-11-cross-site-scripting-xss-vulnerability?_s_id=cve"
       ],
-      "published": "2026-12-23T20:19:40.773"
+      "published": "2026-12-25T08:19:06.013"
     },
     {
-      "id": "CVE-2026-159171",
-      "description": "Workout-tracker before 3.1.0 contains a mass assignment vulnerability in userRegisterHandler() that allows unauthenticated attackers to take over other users' profiles by supplying a chosen profile.ID. Attackers can register via POST /user/register with an existing profile ID, causing GORM to re-parent the profile row, resetting victim settings and disabling their API key.",
+      "id": "CVE-2026-159313",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in AtlasAiDev MCP Server for WordPress ai-workflow-automation-ai-agent-hub allows Stored XSS.This issue affects MCP Server for WordPress: from n/a before 2.0.10.",
+      "cvss": {
+        "score": 6.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://patchstack.com/database/wordpress/plugin/ai-workflow-automation-ai-agent-hub/vulnerability/wordpress-mcp-server-for-wordpress-plugin-2-0-10-cross-site-scripting-xss-vulnerability?_s_id=cve"
+      ],
+      "published": "2026-12-25T09:18:00.523"
+    },
+    {
+      "id": "CVE-2026-159654",
+      "description": "A vulnerability has been found in OpenAirInterface oai-cn5g-udr 2.2.0/2.2.1/2.2.2. The impacted element is the function update_authentication_subscription of the file src/udr_app/database/mysql_db.cpp of the component Nudr_DR. Such manipulation leads to improper neutralization. The attack may be launched remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
       "cvss": {
         "score": 6.5,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
@@ -446,136 +348,58 @@
       },
       "tier": 2,
       "matchedProducts": [
-        "ESET"
+        "MySQL"
       ],
       "references": [
-        "https://github.com/jovandeginste/workout-tracker/blob/v3.0.3/pkg/app/users_handlers.go#L160-L188",
-        "https://github.com/jovandeginste/workout-tracker/commit/d4f93e88eb6c013a282ce7116fdcdaec5735ff01",
-        "https://github.com/jovandeginste/workout-tracker/pull/988",
-        "https://github.com/jovandeginste/workout-tracker/releases/tag/v3.1.0",
-        "https://www.vulncheck.com/advisories/workout-tracker-before-3.1.0-profile-takeover-via-mass-assignment-in-user-register"
+        "https://vuldb.com/cve/CVE-2026-159654",
+        "https://vuldb.com/submit/1122469",
+        "https://vuldb.com/vuln/465165",
+        "https://vuldb.com/vuln/465165/cti"
       ],
-      "published": "2026-12-24T00:19:24.690"
+      "published": "2026-12-25T10:18:02.577"
     },
     {
-      "id": "CVE-2026-159185",
-      "description": "Filestash before commit efb6752 contains a missing authorization vulnerability in the OnlyOffice editor plugin that allows read-only users to save documents by abusing a cached Save function. Attackers with read-only access, such as a read-only share link, can send a status 6 callback to POST /onlyoffice/event to overwrite the office document with arbitrary content.",
+      "id": "CVE-2026-159682",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPKoi WordPress Themes WPKoi Templates for Elementor wpkoi-templates-for-elementor allows Stored XSS.This issue affects WPKoi Templates for Elementor: from n/a before 3.7.8.",
       "cvss": {
         "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
         "severity": "MEDIUM"
       },
       "tier": 2,
       "matchedProducts": [
-        "ONLYOFFICE"
+        "WordPress"
       ],
       "references": [
-        "https://github.com/mickael-kerjean/filestash/blob/a6347229a578c7659257b90e2d5f3980d2afdc44/server/plugin/plg_editor_onlyoffice/index.go#L299-L310",
-        "https://github.com/mickael-kerjean/filestash/blob/a6347229a578c7659257b90e2d5f3980d2afdc44/server/plugin/plg_editor_onlyoffice/index.go#L409",
-        "https://github.com/mickael-kerjean/filestash/blob/a6347229a578c7659257b90e2d5f3980d2afdc44/server/plugin/plg_editor_onlyoffice/index.go#L578-L606",
-        "https://github.com/mickael-kerjean/filestash/commit/efb675213c74d250f2f444b7b57e548ca6ca7f24",
-        "https://www.vulncheck.com/advisories/filestash-before-commit-efb6752-missing-authorization-via-onlyoffice-onlyoffice-event"
+        "https://patchstack.com/database/wordpress/plugin/wpkoi-templates-for-elementor/vulnerability/wordpress-wpkoi-templates-for-elementor-plugin-3-7-8-cross-site-scripting-xss-vulnerability?_s_id=cve"
       ],
-      "published": "2026-12-24T00:19:27.333"
+      "published": "2026-12-25T10:18:03.807"
     },
     {
-      "id": "CVE-2026-154789",
-      "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.11.2 and prior to version 0.12.0, the custom Unicode-aware SQLite LIKE function turns wildcards from user-supplied search patterns into a regular expression that can backtrack excessively. An approved user can block a request worker through chat search or file search; the default single-worker SQLite deployment can become unresponsive. PostgreSQL and MySQL deployments do not r",
+      "id": "CVE-2026-159035",
+      "description": "In the cases below a very long or an unexpected input crashed the application, made it hang, filled the disk that holds the debug log, or made the driver read or write outside a buffer. Several cases need a value of 1 GiB or more, or a hostile server, or someone on the network who poses as the server on a connection without sslmode=verify-full.\n\nSearch patterns of 1 GiB or more. SQLTables, SQLColumns, SQLColumnPrivileges, SQLProcedures, SQLProcedureColumns and SQLTablePrivileges overflowed a hea",
       "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+        "score": 6.4,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:H",
         "severity": "MEDIUM"
       },
       "tier": 2,
       "matchedProducts": [
         "PostgreSQL",
-        "MySQL"
+        "MSSQL"
       ],
       "references": [
-        "https://github.com/open-webui/open-webui/commit/d9dff09c3",
-        "https://github.com/open-webui/open-webui/releases/tag/v0.12.0",
-        "https://github.com/open-webui/open-webui/security/advisories/GHSA-q9fw-h4r9-jxf3"
+        "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-7f4h-7w7f-mqgr",
+        "https://odbc.postgresql.org/changelog/"
       ],
-      "published": "2026-12-24T01:18:05.763"
+      "published": "2026-12-24T15:18:07.433"
     },
     {
-      "id": "CVE-2026-152551",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Store Locator WP Store Locator wp-store-locator allows Stored XSS.This issue affects WP Store Locator: from n/a before 3.1.3.",
+      "id": "CVE-2026-159267",
+      "description": "A vulnerability has been found in grommunio admin-api up to 1.20. Affected is the function resetPasswd of the file endpoints/domain/users.py of the component Password Reset Endpoint. The manipulation leads to incorrect authorization. The attack may be initiated remotely. The identifier of the patch is 226317b89e6f4302e955ec55447d67d0faf91425. It is recommended to apply a patch to fix this issue.",
       "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-store-locator/vulnerability/wordpress-wp-store-locator-plugin-3-1-3-cross-site-scripting-xss-vulnerability-2?_s_id=cve"
-      ],
-      "published": "2026-12-24T09:18:07.380"
-    },
-    {
-      "id": "CVE-2026-152552",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Store Locator WP Store Locator wp-store-locator allows Stored XSS.This issue affects WP Store Locator: from n/a before 3.1.3.",
-      "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-store-locator/vulnerability/wordpress-wp-store-locator-plugin-3-1-3-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-24T09:18:07.560"
-    },
-    {
-      "id": "CVE-2026-159112",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Mamunur Rashid Portfolio \u2013 WordPress Portfolio Plugin tlp-portfolio allows Stored XSS.This issue affects Portfolio \u2013 WordPress Portfolio Plugin: from n/a before 4.0.1.",
-      "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/tlp-portfolio/vulnerability/wordpress-portfolio-wordpress-portfolio-plugin-plugin-4-0-1-cross-site-scripting-xss-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-24T09:18:10.543"
-    },
-    {
-      "id": "CVE-2026-158823",
-      "description": "Teable before 2026-09-02T03-16-51Z.2899 contains a server-side request forgery vulnerability in DataDbPreflightService.validateNetwork() because its isPrivateIp() denylist only blocks the literal 127.0.0.1 address. Authenticated attackers can submit PostgreSQL URLs targeting 127.0.0.2 or 0.0.0.0 to the POST /api/space/data-db/preflight endpoint, reaching loopback databases to read version and database lists and run schema creation probes.",
-      "cvss": {
-        "score": 6.4,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "PostgreSQL"
-      ],
-      "references": [
-        "https://github.com/teableio/teable/blob/release.2026-08-31T02-56-18Z.2853/apps/nestjs-backend/src/features/space/data-db-preflight.service.ts#L167-L182",
-        "https://github.com/teableio/teable/blob/release.2026-08-31T02-56-18Z.2853/apps/nestjs-backend/src/features/space/data-db-preflight.service.ts#L598-L611",
-        "https://github.com/teableio/teable/commit/95293792ea26d184cb81d22f59d1965791e32080",
-        "https://github.com/teableio/teable/releases/tag/release.2026-09-02T03-16-51Z.2899",
-        "https://github.com/teableio/teable/security/advisories/GHSA-p7jc-ccj3-j23x"
-      ],
-      "published": "2026-12-23T15:18:51.697"
-    },
-    {
-      "id": "CVE-2026-158982",
-      "description": "django-allauth 65.10.0 before 65.23.3 contains an insufficient session expiration vulnerability in the OpenID Connect identity provider device authorization grant that fails to bind confirmed device codes to the user's session auth hash. Attackers who had a device code confirmed while holding account access can exchange it for access and ID tokens after a password change or reset, retaining access at relying parties.",
-      "cvss": {
-        "score": 5.9,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:N",
+        "score": 6.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
         "severity": "MEDIUM"
       },
       "tier": 2,
@@ -583,19 +407,76 @@
         "ESET"
       ],
       "references": [
-        "https://codeberg.org/allauth/django-allauth/commit/fed146d8478d912d045d54792cf1505e9ad6ad53",
-        "https://codeberg.org/allauth/django-allauth/src/tag/65.23.2/allauth/idp/oidc/internal/oauthlib/device_codes.py#L86-L136",
-        "https://codeberg.org/allauth/django-allauth/src/tag/65.23.3/ChangeLog.rst",
-        "https://www.vulncheck.com/advisories/django-allauth-65.10.0-before-65.23.3-insufficient-session-expiration-via-oidc-device-code"
+        "https://github.com/grommunio/grommunio-admin-api/commit/f07239128f25e6cff476b1449eac310a866f1995",
+        "https://vuldb.com/cve/CVE-2026-159267",
+        "https://vuldb.com/submit/1158674",
+        "https://vuldb.com/vuln/464904",
+        "https://vuldb.com/vuln/464904/cti"
       ],
-      "published": "2026-12-23T18:19:25.730"
+      "published": "2026-12-24T16:19:04.143"
     },
     {
-      "id": "CVE-2026-149300",
-      "description": "The Foxit Account password-reset flow contains insufficient object-level authorization, allows an unauthenticated remote attacker to access another user\u2019s profile information, potentially exposing sensitive information.",
+      "id": "CVE-2026-111512",
+      "description": "Dell OpenManage Ansible Modules\u00a0\u00a0version prior to 11.0.0, contains an Insertion of Sensitive Information into Log File vulnerability . The module logs the invocation attributes dictionary, including the plaintext password, to the Ansible controller's syslog/journald on every create/modify operation; a separate code path can also echo the plaintext password into the task result if the OME API's error response reflects submitted fields. A local attacker able to read the controller's logs can recov",
+      "cvss": {
+        "score": 5.5,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "Ansible"
+      ],
+      "references": [
+        "https://www.dell.com/support/kbdoc/en-us/000545483/dsa-2026-543-security-update-for-dell-ansible-server-vulnerabilities"
+      ],
+      "published": "2026-12-24T15:18:03.210"
+    },
+    {
+      "id": "CVE-2026-159628",
+      "description": "Dropbear 2024.84 before 2026.95 contains an incorrect authorization vulnerability in newstreamlocal() that never applies the authorized_keys permitopen option to direct-streamlocal@openssh.com channels. Authenticated users whose keys are restricted by permitopen to specific TCP destinations can open channels to any Unix-domain socket the account can reach.",
+      "cvss": {
+        "score": 5.4,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "OpenSSH"
+      ],
+      "references": [
+        "https://github.com/mkj/dropbear/blob/DROPBEAR_2026.94/src/svr-streamfwd.c#L268-L314",
+        "https://github.com/mkj/dropbear/commit/8f6026c80c892966ea97791187ea622c05986393",
+        "https://github.com/mkj/dropbear/releases/tag/DROPBEAR_2026.95",
+        "https://www.vulncheck.com/advisories/dropbear-2024.84-before-2026.95-incorrect-authorization-via-permitopen-in-newstreamlocal"
+      ],
+      "published": "2026-12-25T03:18:12.343"
+    },
+    {
+      "id": "CVE-2026-159416",
+      "description": "jsonpath through 1.3.0 contains an uncontrolled recursion vulnerability in the descend() function inside traverser() in lib/handlers.js that lacks any depth limit for descendant (..) queries. Attackers can supply deeply nested JSON evaluated through jp.query(), jp.paths() or jp.nodes() to exhaust the call stack and crash the Node.js process.",
       "cvss": {
         "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "Node.js"
+      ],
+      "references": [
+        "https://github.com/dchester/jsonpath/blob/5b8b271a29515ab18df64a55f1f6fbb9444ee918/lib/handlers.js#L341-L370",
+        "https://github.com/dchester/jsonpath/issues/205",
+        "https://www.vulncheck.com/advisories/jsonpath-through-1.3.0-uncontrolled-recursion-via-descendant-operator-in-traverser"
+      ],
+      "published": "2026-12-24T14:19:35.883"
+    },
+    {
+      "id": "CVE-2026-159503",
+      "description": "SQLite 3.13.0 before 3.55.0 built with the session extension contains a heap buffer over-read in sqlite3changeset_finalize() caused by a stale column count after allocation failure. Attackers can supply a changeset whose second table header declares more columns than the first to crash the process or free invalid pointers under memory pressure.",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:H",
         "severity": "MEDIUM"
       },
       "tier": 2,
@@ -603,13 +484,38 @@
         "ESET"
       ],
       "references": [
-        "https://www.foxit.com/support/security-bulletins.html"
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/session/sqlite3session.c#L3777-L3812",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/session/sqlite3session.c#L4155-L4168",
+        "https://github.com/sqlite/sqlite/commit/5e030c441d3597354f053180532a46970a401b77",
+        "https://sqlite.org/bugs/forumpost/368e249e56",
+        "https://sqlite.org/releaselog/3_55_0.html"
       ],
-      "published": "2026-12-24T09:18:06.730"
+      "published": "2026-12-24T16:19:05.097"
     },
     {
-      "id": "CVE-2026-158675",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in HTMega HT Builder \u2013 WordPress Theme Builder for Elementor ht-builder allows Code Injection.This issue affects HT Builder \u2013 WordPress Theme Builder for Elementor: from n/a before 1.3.6.",
+      "id": "CVE-2026-159291",
+      "description": "A vulnerability was determined in D-Link DIR-BE3602 1.04-20250721. This affects an unknown function of the file /uhttpd/uhttpd_ubus.so. This manipulation causes improper authentication. The attack may be initiated remotely. The exploit has been publicly disclosed and may be utilized.",
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "Apache HTTP Server"
+      ],
+      "references": [
+        "https://github.com/Xuan-crane/IoT-CVE-Records/tree/main/D-Link/42-d-link-dir-be3602-auth-bypass-uhttpd-ubus",
+        "https://vuldb.com/cve/CVE-2026-159291",
+        "https://vuldb.com/submit/1159390",
+        "https://vuldb.com/vuln/464924",
+        "https://vuldb.com/vuln/464924/cti"
+      ],
+      "published": "2026-12-24T22:19:05.733"
+    },
+    {
+      "id": "CVE-2026-159669",
+      "description": "Missing Authorization vulnerability in Podlove org Podlove Podcast Publisher podlove-podcasting-plugin-for-wordpress allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Podlove Podcast Publisher: from n/a before 4.5.11.",
       "cvss": {
         "score": 5.3,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
@@ -620,16 +526,16 @@
         "WordPress"
       ],
       "references": [
-        "https://patchstack.com/database/wordpress/plugin/ht-builder/vulnerability/wordpress-ht-builder-wordpress-theme-builder-for-elementor-plugin-1-3-6-content-injection-vulnerability?_s_id=cve"
+        "https://patchstack.com/database/wordpress/plugin/podlove-podcasting-plugin-for-wordpress/vulnerability/wordpress-podlove-podcast-publisher-plugin-4-5-11-broken-access-control-vulnerability?_s_id=cve"
       ],
-      "published": "2026-12-24T09:18:09.053"
+      "published": "2026-12-25T08:19:06.193"
     },
     {
-      "id": "CVE-2026-158678",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Stiofan UsersWP &#8211; Social Login userswp-social-login allows Code Injection.This issue affects UsersWP &#8211; Social Login: from n/a before 1.5.12.",
+      "id": "CVE-2026-159677",
+      "description": "Missing Authorization vulnerability in Podlove org Podlove Podcast Publisher podlove-podcasting-plugin-for-wordpress allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Podlove Podcast Publisher: from n/a before 4.5.11.",
       "cvss": {
         "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
         "severity": "MEDIUM"
       },
       "tier": 2,
@@ -637,30 +543,133 @@
         "WordPress"
       ],
       "references": [
-        "https://patchstack.com/database/wordpress/plugin/userswp-social-login/vulnerability/wordpress-userswp-social-login-plugin-1-5-12-content-injection-vulnerability?_s_id=cve"
+        "https://patchstack.com/database/wordpress/plugin/podlove-podcasting-plugin-for-wordpress/vulnerability/wordpress-podlove-podcast-publisher-plugin-4-5-11-broken-access-control-vulnerability-3?_s_id=cve"
       ],
-      "published": "2026-12-24T09:18:09.397"
+      "published": "2026-12-25T09:18:02.053"
     },
     {
-      "id": "CVE-2026-159200",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Mamunur Rashid Portfolio \u2013 WordPress Portfolio Plugin tlp-portfolio allows Code Injection.This issue affects Portfolio \u2013 WordPress Portfolio Plugin: from n/a before 4.0.1.",
+      "id": "CVE-2026-158905",
+      "description": "A vulnerability was found in rsyslog package. When handling a received timestamp rsyslog doesn't limit the fractional seconds of the given timestamp, allowing a malicious actor to send a crafted log message with a overly long timestamp, leading an internal counter to overflow and resulting in one character chosen by the attacker to be included in the formatted timestamp. When rsyslog is running with `ommongodb` module load, a crafted message with a shorter number of digits may lead to a division",
       "cvss": {
-        "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "score": 4.8,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
         "severity": "MEDIUM"
       },
-      "tier": 2,
+      "tier": 3,
       "matchedProducts": [
-        "WordPress"
+        "MongoDB"
       ],
       "references": [
-        "https://patchstack.com/database/wordpress/plugin/tlp-portfolio/vulnerability/wordpress-portfolio-wordpress-portfolio-plugin-plugin-4-0-1-content-injection-vulnerability?_s_id=cve"
+        "https://access.redhat.com/security/cve/CVE-2026-158905",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2606179",
+        "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-mmhq-m3r7-g5fm"
       ],
-      "published": "2026-12-24T09:18:10.760"
+      "published": "2026-12-24T17:18:03.810"
     },
     {
-      "id": "CVE-2026-159149",
-      "description": "Kanboard before 1.2.60 contains a cross-site request forgery vulnerability that allows unauthenticated attackers to reset settings because Request::getValues() returns an empty array on invalid CSRF tokens. Attackers can lure logged-in administrators, project managers or users into opening crafted GET links to ConfigController::save() and similar actions, disabling password reset or global tags.",
+      "id": "CVE-2026-159597",
+      "description": "A missing authorization check in the agent monitoring data ingestion component of MongoDB Ops Manager allows a party holding a valid agent API key for any single project to write monitoring data into other projects and organizations they do not own, and to reactivate deactivated projects. This may result in unauthorized modification of monitoring records and project status across tenant boundaries.",
+      "cvss": {
+        "score": 4.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "MongoDB"
+      ],
+      "references": [
+        "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/#ops-manager-server-900",
+        "https://www.mongodb.com/docs/ops-manager/v8.0/release-notes/application/#ops-manager-server-8027"
+      ],
+      "published": "2026-12-24T19:18:31.600"
+    },
+    {
+      "id": "CVE-2026-159292",
+      "description": "A vulnerability was identified in D-Link DIR-BE3602 1.04-20250721. This impacts an unknown function of the component uhttpd. Such manipulation of the argument set_area leads to cross site scripting. The attack may be launched remotely. The exploit is publicly available and might be used.",
+      "cvss": {
+        "score": 4.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Apache HTTP Server"
+      ],
+      "references": [
+        "https://github.com/Xuan-crane/IoT-CVE-Records/tree/main/D-Link/48-d-link-dir-be3602-xss-setarea",
+        "https://vuldb.com/cve/CVE-2026-159292",
+        "https://vuldb.com/submit/1159391",
+        "https://vuldb.com/vuln/464925",
+        "https://vuldb.com/vuln/464925/cti"
+      ],
+      "published": "2026-12-24T22:19:06.053"
+    },
+    {
+      "id": "CVE-2026-159293",
+      "description": "A security flaw has been discovered in D-Link DIR-BE3602 1.04-20250721. Affected is an unknown function of the component uhttpd Factory Handler. Performing a manipulation of the argument wifi_country results in cross site scripting. Remote exploitation of the attack is possible. The exploit has been released to the public and may be used for attacks.",
+      "cvss": {
+        "score": 4.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "Apache HTTP Server"
+      ],
+      "references": [
+        "https://github.com/Xuan-crane/IoT-CVE-Records/tree/main/D-Link/49-d-link-dir-be3602-xss-wificountry",
+        "https://vuldb.com/cve/CVE-2026-159293",
+        "https://vuldb.com/submit/1159392",
+        "https://vuldb.com/vuln/464926",
+        "https://vuldb.com/vuln/464926/cti"
+      ],
+      "published": "2026-12-24T22:19:06.317"
+    },
+    {
+      "id": "CVE-2026-159332",
+      "description": "A security flaw has been discovered in gastownhall beads up to 1.3.4. This affects the function ValidateSettingWrite of the file internal/workapi/workspaceconfig.go of the component BD Serve HTTP Settings Surface. Performing a manipulation results in cleartext storage of sensitive information. The attack can be initiated remotely. The exploit has been released to the public and may be used for attacks. Upgrading to version 1.4.0 is able to mitigate this issue. The patch is named bf949afb899dc2ca",
+      "cvss": {
+        "score": 4.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "ESET"
+      ],
+      "references": [
+        "https://github.com/gastownhall/beads/",
+        "https://github.com/gastownhall/beads/commit/bf949afb899dc2cab53f876c46b1bb75ccbd42dd",
+        "https://github.com/gastownhall/beads/issues/7559",
+        "https://github.com/gastownhall/beads/pull/7567",
+        "https://github.com/gastownhall/beads/releases/tag/v1.4.0"
+      ],
+      "published": "2026-12-25T00:21:07.220"
+    },
+    {
+      "id": "CVE-2026-159627",
+      "description": "Dropbear 2026.90 through 2026.95 contains an incorrect authorization vulnerability in svr_remotestreamlocalreq() that allows authenticated users to bypass authorized_keys permitlisten restrictions on streamlocal-forward@openssh.com requests. Attackers with keys restricted to specific TCP listen ports can create Unix-domain socket listeners at any writable path, replacing unlinkable files and relaying connections through SSH.",
+      "cvss": {
+        "score": 4.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "OpenSSH"
+      ],
+      "references": [
+        "https://github.com/mkj/dropbear/blob/DROPBEAR_2026.95/src/svr-streamfwd.c#L117-L160",
+        "https://github.com/mkj/dropbear/blob/DROPBEAR_2026.95/src/svr-streamfwd.c#L200-L246",
+        "https://github.com/mkj/dropbear/issues/519",
+        "https://www.vulncheck.com/advisories/dropbear-2026.90-through-2026.95-incorrect-authorization-via-permitlisten-in-svr-remotestreamlocalreq"
+      ],
+      "published": "2026-12-25T03:18:12.153"
+    },
+    {
+      "id": "CVE-2026-159633",
+      "description": "Heimdall before 2.8.8 contains a cross-site request forgery vulnerability that allows remote attackers to perform state-changing actions because routes/web.php registers them as GET routes skipped by VerifyCsrfToken. Attackers can lure logged-in users to a malicious page whose img tags request items/pin, tag/add or settings/clear to modify items, attach tags, and reset settings.",
       "cvss": {
         "score": 4.3,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
@@ -671,110 +680,52 @@
         "ESET"
       ],
       "references": [
-        "https://github.com/kanboard/kanboard/blob/v1.2.59/app/Controller/ConfigController.php#L33-L50",
-        "https://github.com/kanboard/kanboard/blob/v1.2.59/app/Core/Http/Request.php#L96-L104",
-        "https://github.com/kanboard/kanboard/commit/615fa45bf2933fe5faf6070e955313455759feee",
-        "https://github.com/kanboard/kanboard/commit/fd1f4dfbf39aacd90831eb39306f0983495446bb",
-        "https://github.com/kanboard/kanboard/releases/tag/v1.2.60"
+        "https://github.com/linuxserver/Heimdall/blob/v2.8.7/routes/web.php#L100-L104",
+        "https://github.com/linuxserver/Heimdall/blob/v2.8.7/routes/web.php#L40-L54",
+        "https://github.com/linuxserver/Heimdall/blob/v2.8.7/routes/web.php#L67-L72",
+        "https://github.com/linuxserver/Heimdall/commit/74e39b14e62d674f5667fcf3ab916cc55b6abeb0",
+        "https://github.com/linuxserver/Heimdall/pull/1645"
       ],
-      "published": "2026-12-24T00:19:20.440"
+      "published": "2026-12-25T03:18:13.293"
     },
     {
-      "id": "CVE-2026-154788",
-      "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in 0.7.0 and prior to version 0.13.5, the group listing omits the membership check when filtering for groups whose sharing setting is No one. A signed-in non-member can read those groups' permissions, configuration, owner IDs and member counts but cannot read member lists or modify the groups. The advisory covers PostgreSQL throughout the affected range and additionally SQLite in 0.7.0 thr",
+      "id": "CVE-2026-159670",
+      "description": "Missing Authorization vulnerability in Podlove org Podlove Podcast Publisher podlove-podcasting-plugin-for-wordpress allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Podlove Podcast Publisher: from n/a before 4.5.11.",
       "cvss": {
         "score": 4.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
         "severity": "MEDIUM"
       },
       "tier": 3,
       "matchedProducts": [
-        "PostgreSQL"
+        "WordPress"
       ],
       "references": [
-        "https://github.com/open-webui/open-webui/commit/d3e87f8b1",
-        "https://github.com/open-webui/open-webui/releases/tag/v0.13.5",
-        "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+        "https://patchstack.com/database/wordpress/plugin/podlove-podcasting-plugin-for-wordpress/vulnerability/wordpress-podlove-podcast-publisher-plugin-4-5-11-broken-access-control-vulnerability-2?_s_id=cve"
       ],
-      "published": "2026-12-24T01:18:05.603"
+      "published": "2026-12-25T08:19:06.370"
     },
     {
-      "id": "CVE-2026-159196",
-      "description": "In Forgejo before 15.0.15 and 16.x before 17.0.5, the search implementation (for bleve, elasticsearch, and meilisearch) allows information to be revealed about an issue in a public repository with a private owner.",
+      "id": "CVE-2026-159549",
+      "description": "In ProFTPD through 1.3.9g and 1.3.10rc1 through 1.3.10rc7, mod_sftp's SCP download (send_data() in contrib/mod_sftp/scp.c) loops forever when the file being sent is truncated during the transfer: the read returns 0 at the new end of the file, the sent length never reaches the size taken when the transfer started, and each iteration resets the NoTransfer and Stalled timers. An authenticated SCP user who downloads a file that they (or another process) truncate during the transfer makes the session",
       "cvss": {
-        "score": 3.7,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:L",
         "severity": "LOW"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "Elasticsearch"
-      ],
-      "references": [
-        "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/15.0.15.md",
-        "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md"
-      ],
-      "published": "2026-12-24T01:18:07.880"
-    },
-    {
-      "id": "CVE-2026-157200",
-      "description": "In the N-able MailAssure ProSpamFilter add-on for cPanel from v3.0.1797600620 and before v3.0.1798026582, the setuid-root getconfig helper verifies only that it was started beneath the cPanel service daemon and does not verify which account is calling it. Code running as an unprivileged cPanel account within a cPanel session can obtain the root WHM API token and the add-on's mail filtering cluster API credentials, resulting in root access to the server.",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://me.n-able.com/s/security-advisory/aArVy0000002z4DKAQ"
-      ],
-      "published": "2026-12-23T20:19:39.087"
-    },
-    {
-      "id": "CVE-2026-146782",
-      "description": "Improper neutralization of CRLF sequences ('CRLF injection') vulnerability in Apache Beam Java SDK ElasticsearchIO (org.apache.beam:beam-sdks-java-io-elasticsearch).\n\n\nThis issue affects Apache Beam Java SDK ElasticsearchIO: from 0.5.0 before 2.79.0.\n\n\nIn affected versions, `ElasticsearchIO.write()` and `ElasticsearchIO.docToBulk()` interpolate input elements directly into Elasticsearch newline-delimited `_bulk` API requests and JSON action wrappers without validating that each element is a sing",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "Elasticsearch"
-      ],
-      "references": [
-        "https://lists.apache.org/thread.html/q8r567b457jwpokdv58fmf1jwj1lwnmo",
-        "http://www.openwall.com/lists/oss-security/2026/12/23/11"
-      ],
-      "published": "2026-12-23T21:18:40.303"
-    },
-    {
-      "id": "CVE-2026-158231",
-      "description": "In libjxl versions 0.7.0 through 0.12.0 (fixed in 0.13.0), per-frame and per-decode output buffers, callbacks, and JPEG reconstruction state in lib/jxl/decode.cc and lib/jxl/decode_to_jpeg.h were not completely reset across frame completions, frame skips (JxlDecoderSkipCurrentFrame), decoder rewinds (JxlDecoderRewind), or decoder resets (JxlDecoderReset): (1) Per-frame image output callbacks (JxlDecoderSetImageOutCallback / JxlDecoderSetMultithreadedImageOutCallback) and init_opaque were not cle",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
       },
       "tier": 3,
       "matchedProducts": [
         "ESET"
       ],
       "references": [
-        "https://github.com/libjxl/libjxl/commit/153aa4adf1f25a3373aa9324885c777aca8f0904",
-        "https://github.com/libjxl/libjxl/commit/5a7da83447212fe4900fc29ce97430b881caa67e",
-        "https://github.com/libjxl/libjxl/commit/ee558e954094079fdac63c96cde6f11b962dfde1",
-        "https://github.com/libjxl/libjxl/commit/f23e813be793fa5cd15c0eeca4ae32c2ed7c6add",
-        "https://github.com/libjxl/libjxl/pull/5026"
+        "https://github.com/proftpd/proftpd/commit/1694ab31264b037fcade10e326658289525cb34a",
+        "https://github.com/proftpd/proftpd/pull/2597"
       ],
-      "published": "2026-12-23T21:18:42.780"
+      "published": "2026-12-24T17:18:06.817"
     },
     {
-      "id": "CVE-2026-159268",
-      "description": "Lookyloo is a web application for monitoring and analyzing web captures. In versions prior to 1.43.3, the investigator endpoints, including POST /tables/<table_name>/<value> (post_table), are accessible without authentication. When an unauthenticated user submits a request with a non-empty search[value] parameter to endpoints such as /tables/hostnameTable/<value>, the application performs an unbounded Redis index scan (zscan_iter without count or limit) to retrieve all capture UUIDs associated w",
+      "id": "CVE-2026-105954",
+      "description": "The Pods  WordPress plugin before 3.3.9.3 does not perform object-level authorization when saving its front-end form submissions, allowing users with the Subscriber role and above to overwrite the fields of items exposed through those forms, including reassigning the author and taking ownership of another user's content.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -782,12 +733,182 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "Redis"
+        "WordPress"
       ],
       "references": [
-        "https://github.com/Lookyloo/lookyloo/commit/db20f3526b84e435761fa6b92b255101a95b27d9"
+        "https://wpscan.com/vulnerability/ef4081dc-5472-425b-afb5-5e51cef3b2f1/"
       ],
-      "published": "2026-12-24T09:18:10.960"
+      "published": "2026-12-25T06:18:20.523"
+    },
+    {
+      "id": "CVE-2026-132059",
+      "description": "The Webcomic WordPress plugin through 5.0.8 does not validate user-supplied request values before unserializing them, allowing unauthenticated attackers to inject arbitrary PHP objects. If a suitable gadget chain is present on the site, for example via another installed Webcomic WordPress plugin through 5.0.8 or , this could lead to code execution, file deletion or data disclosure.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpscan.com/vulnerability/6690949b-b992-4c80-90d2-99543ec1923e/"
+      ],
+      "published": "2026-12-25T06:18:21.170"
+    },
+    {
+      "id": "CVE-2026-132066",
+      "description": "The Amazon Product in a Post Plugin WordPress plugin through 5.2.2 does not check authorisation or a nonce before creating posts from submitted form data, allowing unauthenticated attackers to create published posts and pages with arbitrary content attributed to any user.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpscan.com/vulnerability/cca922fc-6988-4dca-84e5-4aec630f0895/"
+      ],
+      "published": "2026-12-25T06:18:21.273"
+    },
+    {
+      "id": "CVE-2026-137780",
+      "description": "The Migrate Guru  WordPress plugin before 6.86 does not use a network-level capability check on its multisite network admin screen, allowing any subsite Administrator who is not a Super Admin to read the network's migration key and connection secret, which the vendor's migration service accepts as authority to copy the entire network's database, files and configuration.\n\nSingle-site installs are not affected.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpscan.com/vulnerability/63d85164-3bd5-4bbe-bd03-5230c34d5b69/"
+      ],
+      "published": "2026-12-25T06:18:21.377"
+    },
+    {
+      "id": "CVE-2026-141466",
+      "description": "The Ultimate Addons for WPBakery Page Builder WordPress plugin before 3.21.7 does not sanitise and escape the responsive typography attributes of its shortcodes before they are turned into a style block on the page, which could allow users with the contributor role and above to perform Stored Cross-Site Scripting attacks.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpscan.com/vulnerability/409fb2e7-f4f6-4b8f-a1b4-b487430d8490/"
+      ],
+      "published": "2026-12-25T06:18:21.473"
+    },
+    {
+      "id": "CVE-2026-141467",
+      "description": "The Ultimate Addons for WPBakery Page Builder WordPress plugin before 3.21.7 does not sanitise and escape the title and description values decoded from an attribute of its range slider shortcode before outputting them in the page, which could allow users with the contributor role and above to perform Stored Cross-Site Scripting attacks.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpscan.com/vulnerability/b37f1016-57a4-41ac-9c54-0b6f507d83e0/"
+      ],
+      "published": "2026-12-25T06:18:21.570"
+    },
+    {
+      "id": "CVE-2026-141473",
+      "description": "The Ultimate Addons for WPBakery Page Builder WordPress plugin before 3.21.7 does not validate and escape an attribute of its Google Map shortcode after decoding it, before outputting it inside an inline script, which could allow users with the contributor role and above to perform Stored Cross-Site Scripting attacks.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpscan.com/vulnerability/385a9311-1917-4c32-9be5-7ee6bb9c13a6/"
+      ],
+      "published": "2026-12-25T06:18:21.663"
+    },
+    {
+      "id": "CVE-2026-146976",
+      "description": "The Gravity Forms Zero Spam WordPress plugin before 1.10.3 does not sanitise email values that match its email rejection rules before writing them into entry notes, which could allow unauthenticated users to inject arbitrary HTML into the entry screen viewed by administrators when a log or flag rule is configured and the form contains an email field that is not validated.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpscan.com/vulnerability/9bf27056-8c9d-43b7-beb4-94e6530e8d28/"
+      ],
+      "published": "2026-12-25T06:18:21.760"
+    },
+    {
+      "id": "CVE-2026-152200",
+      "description": "The Kadence Blocks \u2014 Page Builder Toolkit for Gutenberg Editor WordPress plugin before 3.9.5 does not check that a form belongs to a published post before processing a submission, and takes the recipients, sender and subject from that form's stored settings, allowing users with a role as low as Contributor to configure a form in an unpublished draft that makes the site send email to arbitrary recipients.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpscan.com/vulnerability/da9570ca-0bc0-4098-9f37-33b85c3db135/"
+      ],
+      "published": "2026-12-25T06:18:21.860"
+    },
+    {
+      "id": "CVE-2026-152202",
+      "description": "The Kadence Blocks \u2014 Page Builder Toolkit for Gutenberg Editor WordPress plugin before 3.9.5 does not sanitise and escape the messages of its Advanced Form block, which could allow high privilege users such as editors to perform Stored Cross-Site Scripting attacks even when the unfiltered_html capability is disallowed (for example in multisite setup).",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpscan.com/vulnerability/c1f0b21b-5646-420c-8b43-e0460f4c150d/"
+      ],
+      "published": "2026-12-25T06:18:21.960"
+    },
+    {
+      "id": "CVE-2026-155922",
+      "description": "The WP Database Backup  WordPress plugin before 7.18 does not restrict its database backup, download, restore and deletion features to network Super Admins on multisite, allowing sub-site Administrators to download a dump of the entire network database, including every user's password hash, and to drop every table in it.",
+      "cvss": {
+        "score": null,
+        "vector": null,
+        "severity": "UNKNOWN"
+      },
+      "tier": 3,
+      "matchedProducts": [
+        "WordPress"
+      ],
+      "references": [
+        "https://wpscan.com/vulnerability/a82a7f43-5a46-4fcc-bcce-191d6186547c/"
+      ],
+      "published": "2026-12-25T06:18:22.060"
     }
   ]
 }
