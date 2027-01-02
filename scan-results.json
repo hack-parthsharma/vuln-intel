@@ -1,83 +1,84 @@
 {
-  "scanTime": "2027-01-01 11:36:18 UTC",
-  "totalMatched": 56,
+  "scanTime": "2027-01-02 10:40:31 UTC",
+  "totalMatched": 16,
   "productsMonitored": 147,
   "tierCounts": {
-    "0": 0,
-    "1": 6,
-    "2": 22,
-    "3": 28
+    "0": 3,
+    "1": 4,
+    "2": 6,
+    "3": 3
   },
   "vulnerabilities": [
     {
-      "id": "CVE-2026-163768",
-      "description": "WGDashboard 4.3.0 before 4.3.5 contains an improper restriction of excessive authentication attempts vulnerability that allows unauthenticated attackers to take over client accounts by brute-forcing six-digit reset tokens. Attackers knowing a client's email can request a token, guess all values via /client/api/resetPassword, reset the password and TOTP secret, and read WireGuard private keys.",
+      "id": "CVE-2027-26760",
+      "description": "drag-drop-content-types-strapi5 before 1.1.1 contains a missing authentication vulnerability that allows unauthenticated attackers to access arbitrary content types via admin routes registered with auth disabled. Attackers can send requests to the sort-index and batch-update routes with a chosen contentType to read admin::user entries and a Super Admin's password reset token, taking over the administrator account.",
       "cvss": {
-        "score": 9.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "score": 9.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
         "severity": "CRITICAL"
       },
-      "tier": 1,
+      "tier": 0,
       "matchedProducts": [
         "ESET"
       ],
       "references": [
-        "https://github.com/WGDashboard/WGDashboard/blob/v4.3.4/src/client.py#L98-L160",
-        "https://github.com/WGDashboard/WGDashboard/blob/v4.3.4/src/modules/DashboardClients.py#L418-L460",
-        "https://github.com/WGDashboard/WGDashboard/commit/0a9f37cd2eee67af9440370a0525e48c23501656",
-        "https://github.com/WGDashboard/WGDashboard/releases/tag/v4.3.5",
-        "https://github.com/WGDashboard/WGDashboard/security/advisories/GHSA-6r42-rh28-558x"
+        "https://github.com/yunusemrejs/drag-drop-content-types-strapi5/blob/v1.1.0/server/src/controllers/dragdrop.ts#L22-L50",
+        "https://github.com/yunusemrejs/drag-drop-content-types-strapi5/blob/v1.1.0/server/src/routes/dragdrop.ts#L17-L34",
+        "https://github.com/yunusemrejs/drag-drop-content-types-strapi5/commit/70c8f7ccdae378540f8d23252fa89098c2189d94",
+        "https://github.com/yunusemrejs/drag-drop-content-types-strapi5/security/advisories/GHSA-469j-2wcw-wrpc",
+        "https://www.vulncheck.com/advisories/CVE-2027-26760"
       ],
-      "published": "2027-01-01T03:17:42.807"
+      "published": "2027-01-01T18:19:24.063"
     },
     {
-      "id": "CVE-2026-146619",
-      "description": "A flaw was found in Red Hat Ansible Automation Platform's Automation Hub. When a collection is imported, the documentation-generation step loads plugin files as Python modules, causing their module-level code to execute inside the Hub import worker before any content review or approval. A low-privileged authenticated user able to submit a collection can therefore execute arbitrary code on the Hub worker.",
+      "id": "CVE-2026-156503",
+      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 3.4.3 via the 'language' parameter of trp-ajax.php. This is due to password reset emails being stored in the translation dictionary when the wp-login.php check in the wp_mail_filter function is evaded, and to an SQL comment injection that exposes every dictionary row. This makes it possible for unauthenticated attackers t",
       "cvss": {
-        "score": 8.8,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
+        "score": 9.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "severity": "CRITICAL"
       },
-      "tier": 1,
+      "tier": 0,
       "matchedProducts": [
-        "Ansible"
+        "ESET",
+        "WordPress"
       ],
       "references": [
-        "https://access.redhat.com/errata/RHSA-2026:123222",
-        "https://access.redhat.com/errata/RHSA-2026:123223",
-        "https://access.redhat.com/errata/RHSA-2026:123224",
-        "https://access.redhat.com/errata/RHSA-2026:123225",
-        "https://access.redhat.com/errata/RHSA-2026:123229"
+        "https://plugins.trac.wordpress.org/browser/translatepress-multilingual/tags/3.4.3/includes/class-translation-render.php#L2609",
+        "https://plugins.trac.wordpress.org/browser/translatepress-multilingual/tags/3.4.3/includes/class-translation-render.php#L2656",
+        "https://plugins.trac.wordpress.org/browser/translatepress-multilingual/tags/3.4.3/includes/class-translation-render.php#L93",
+        "https://plugins.trac.wordpress.org/browser/translatepress-multilingual/tags/3.4.3/includes/external-functions.php#L148",
+        "https://plugins.trac.wordpress.org/browser/translatepress-multilingual/tags/3.4.3/includes/trp-ajax.php#L264"
       ],
-      "published": "2026-12-31T13:17:49.020"
+      "published": "2027-01-01T20:18:34.843"
     },
     {
-      "id": "CVE-2026-163487",
-      "description": "LUYA luya-module-admin 3.0.0 before 5.0.9 and 6.0.0 before 6.0.4 contains an information disclosure vulnerability in User::fields() that exposes password_verification_token, login_2fa_secret and login_2fa_backup_key in admin API output. Attackers with any admin account can read embedded user data, such as file uploaders from the storage data-files action, to obtain two-factor secrets and plaintext reset tokens and take over administrator accounts.",
+      "id": "CVE-2026-163962",
+      "description": "TrailSnap before 0.23.1 contains an improper restriction of excessive authentication attempts vulnerability in the password reset flow of package/server/app/api/auth.py that allows unauthenticated attackers to guess security answers without limit. Attackers can retrieve a user's security question via POST /auth/check-reset-user and brute force answers via POST /auth/reset-password to reset passwords and take over accounts, including the administrator.",
       "cvss": {
-        "score": 8.8,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "score": 7.4,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
         "severity": "HIGH"
       },
-      "tier": 1,
+      "tier": 0,
       "matchedProducts": [
         "ESET"
       ],
       "references": [
-        "https://github.com/luyadev/luya-module-admin/blob/6.0.3/src/models/User.php#L395-L400",
-        "https://github.com/luyadev/luya-module-admin/commit/92fd074090bcb049dee94b871d03ffb3284a1356",
-        "https://github.com/luyadev/luya-module-admin/commit/a55949bd77c02695f9d6d2f9c9eb6915992edf31",
-        "https://github.com/luyadev/luya-module-admin/releases/tag/5.0.9",
-        "https://github.com/luyadev/luya-module-admin/releases/tag/6.0.4"
+        "https://github.com/LC044/TrailSnap/blob/v0.23.0/package/server/app/api/auth.py#L154-L187",
+        "https://github.com/LC044/TrailSnap/commit/4a6364be168077fa5450f7fc5d32e7da78c967b8",
+        "https://github.com/LC044/TrailSnap/releases/tag/v0.23.1",
+        "https://github.com/LC044/TrailSnap/security/advisories/GHSA-gwvw-5h9m-99pq",
+        "https://www.vulncheck.com/advisories/CVE-2026-163962"
       ],
-      "published": "2026-12-31T13:17:59.333"
+      "published": "2027-01-01T18:19:19.477"
     },
     {
-      "id": "CVE-2026-163734",
-      "description": "The webbrowser crate before 1.22 for Rust (i.e., on Unix platforms handled by src/unix.rs) substitutes the caller-supplied URL into the BROWSER environment-variable template before tokenizing the resulting string with split_ascii_whitespace(). An application that passes an attacker-controlled non-HTTP(S) URL whose parsed form retains spaces, combined with a BROWSER template containing %s, causes text that should remain within one URL argument to become additional command-line arguments of the la",
+      "id": "CVE-2027-26739",
+      "description": "DeskDuet 9.0.0 before 9.1.0 contains an authentication bypass vulnerability in vncd that allows agents with limited tokens to gain full scopes through an unauthenticated loopback health-check listener on port 6079. Attackers holding browser:observe and browser:act scoped tokens can open the loopback listener in the desktop Chromium and script exec, read_file and write_file calls to run commands and access files as the desktop user.",
       "cvss": {
-        "score": 8.1,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
         "severity": "HIGH"
       },
       "tier": 1,
@@ -85,187 +86,94 @@
         "Google Chrome"
       ],
       "references": [
-        "https://crates.io/crates/webbrowser",
-        "https://github.com/amodm/webbrowser-rs/commit/31d1b924885551c0e553909d27c738ca6958a0f3",
-        "https://github.com/amodm/webbrowser-rs/releases/tag/v1.2.2",
-        "https://github.com/amodm/webbrowser-rs/security/advisories/GHSA-2ph8-5cr8-hr33",
-        "https://rustsec.org/advisories/RUSTSEC-2026-0257.html"
+        "https://github.com/fcwu/deskduet/blob/v9.0.0/vncd/src/main.rs#L317-L320",
+        "https://github.com/fcwu/deskduet/blob/v9.0.0/vncd/src/web.rs#L209-L226",
+        "https://github.com/fcwu/deskduet/commit/edb776d31fec5cc1a4a8c93b9cfba3895a02afcd",
+        "https://github.com/fcwu/deskduet/pull/392",
+        "https://github.com/fcwu/deskduet/releases/tag/v9.1.0"
       ],
-      "published": "2027-01-01T00:19:45.023"
+      "published": "2027-01-01T15:17:35.440"
     },
     {
-      "id": "CVE-2026-111857",
-      "description": "A stack-based buffer overflow in message_guid_decode in Cyrus IMAP 3.0.0 through 3.12.4 allows an authenticated remote user to cause a denial of service (httpd worker crash) or possibly execute arbitrary code via a JMAP blob download request whose blob id contains an overlong GUID, because the GUID text was decoded into a fixed-size buffer before its length was checked.",
+      "id": "CVE-2026-163922",
+      "description": "jmal-cloud-server before 2.16.11 contains an authorization bypass vulnerability in UserServiceImpl.updatePass and resetPass that allows low-privilege users to change any account's password. Attackers can send a client-supplied id to PUT /api/user/update-pass or /api/user/reset-pass to set or reset administrator passwords and take over accounts.",
       "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:L",
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
         "severity": "HIGH"
       },
       "tier": 1,
       "matchedProducts": [
-        "Apache HTTP Server"
+        "ESET"
       ],
       "references": [
-        "https://www.cyrusimap.org/imap/download/release-notes/3.12/x/3.12.5.html"
+        "https://github.com/jamebal/jmal-cloud-server/blob/v2.16.10/src/main/java/com/jmal/clouddisk/controller/rest/UserController.java#L60-L74",
+        "https://github.com/jamebal/jmal-cloud-server/blob/v2.16.10/src/main/java/com/jmal/clouddisk/service/impl/UserServiceImpl.java#L350-L376",
+        "https://github.com/jamebal/jmal-cloud-server/commit/657533d589b96eefaa3a824f940e1615595c26ec",
+        "https://github.com/jamebal/jmal-cloud-server/releases/tag/v2.16.11",
+        "https://github.com/jamebal/jmal-cloud-server/security/advisories/GHSA-ccmq-hq9w-fwf7"
       ],
-      "published": "2027-01-01T07:18:04.900"
+      "published": "2027-01-01T17:17:38.277"
     },
     {
-      "id": "CVE-2026-159830",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Brainstorm Force Astra WordPress Theme astra allows Stored XSS.This issue affects Astra WordPress Theme: from n/a before 4.14.6.",
+      "id": "CVE-2026-97727",
+      "description": "ONLYOFFICE Document Server before 10.0.0 allows path traversal via insufficient validation of a user-controlled file path for the complete-save format path. An unauthenticated remote attacker may exploit this to write arbitrary content to filesystem locations accessible by the Document Server service account, potentially leading to unauthorized file modification or further system compromise.",
       "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
-        "severity": "MEDIUM"
+        "score": 8.6,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N",
+        "severity": "HIGH"
       },
       "tier": 1,
+      "matchedProducts": [
+        "ONLYOFFICE"
+      ],
+      "references": [
+        "https://github.com/ONLYOFFICE/DocumentServer/blob/master/CHANGELOG.md",
+        "https://www.rapid7.com/blog/post/ve-from-view-only-access-to-container-root-five-vulnerabilities-in-onlyoffice-docs-fixed/"
+      ],
+      "published": "2027-01-01T23:18:11.703"
+    },
+    {
+      "id": "CVE-2026-163903",
+      "description": "7-Zip before 26.07 contains a use of uninitialized resource vulnerability in XzUnpacker_CodeFull() that allows attackers to leak heap memory by supplying multi-block XZ streams. Attackers can craft archives such as XZ-compressed SquashFS images so undecoded heap bytes are written into extracted file contents when users open or extract them.",
+      "cvss": {
+        "score": 3.3,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "severity": "LOW"
+      },
+      "tier": 1,
+      "matchedProducts": [
+        "7-Zip"
+      ],
+      "references": [
+        "https://github.com/ip7z/7zip/blob/26.06/C/XzDec.c#L1185-L1192",
+        "https://github.com/ip7z/7zip/blob/26.06/CPP/7zip/Archive/SquashfsHandler.cpp#L1296-L1305",
+        "https://github.com/ip7z/7zip/blob/26.07/DOC/src-history.txt#L4-L12",
+        "https://github.com/ip7z/7zip/commit/c1cca6e5e2f62b5db537c5ab7c2d918e6718cc9b",
+        "https://github.com/ip7z/7zip/releases/tag/26.07"
+      ],
+      "published": "2027-01-01T15:17:31.523"
+    },
+    {
+      "id": "CVE-2026-163907",
+      "description": "HyScribe before 0.2.13 contains an inefficient algorithmic complexity vulnerability in parse_slug_list() that allows unauthenticated remote attackers to exhaust CPU through quadratic duplicate slug removal. Attackers can send requests with tens of thousands of distinct slugs in the subtype parameter of /wp-json/wp/v2/search or the status parameter of /wp-json/wp/v2/posts. The work keeps running on blocking threads after the connections close, denying uncached pages, search and REST responses to ",
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "severity": "HIGH"
+      },
+      "tier": 2,
       "matchedProducts": [
         "WordPress"
       ],
       "references": [
-        "https://patchstack.com/database/wordpress/theme/astra/vulnerability/wordpress-astra-wordpress-theme-theme-4-14-6-cross-site-scripting-xss-vulnerability?_s_id=cve"
+        "https://github.com/hyscaler/HyScribe/blob/v0.2.11/crates/hyscribe-rest/src/schema.rs#L101-L110",
+        "https://github.com/hyscaler/HyScribe/blob/v0.2.11/crates/hyscribe-rest/src/search.rs#L56",
+        "https://github.com/hyscaler/HyScribe/commit/4a142293a91dbbbb816d9200ce7b4d0fa145a6b3",
+        "https://github.com/hyscaler/HyScribe/releases/tag/v0.2.13",
+        "https://www.vulncheck.com/advisories/CVE-2026-163907"
       ],
-      "published": "2026-12-31T12:19:48.160"
-    },
-    {
-      "id": "CVE-2026-162937",
-      "description": "A vulnerability was identified in Tenda AC15 15.03.05.19. This affects the function formGetSysToolDDNS of the file /goform/setcfm of the component httpd. The manipulation of the argument adv.ddns1.pwd leads to stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit is publicly available and might be used.",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Apache HTTP Server"
-      ],
-      "references": [
-        "https://github.com/qwq-nm/CVE/tree/main/CVE35",
-        "https://vuldb.com/cve/CVE-2026-162937",
-        "https://vuldb.com/submit/1171378",
-        "https://vuldb.com/vuln/467976",
-        "https://vuldb.com/vuln/467976/cti"
-      ],
-      "published": "2026-12-31T17:18:06.900"
-    },
-    {
-      "id": "CVE-2026-162938",
-      "description": "A security flaw has been discovered in Tenda AC15 15.03.05.19. This vulnerability affects the function formGetPortStatus of the file /bin/httpd. The manipulation of the argument wan.ipv6.en results in stack-based buffer overflow. The attack can be executed remotely. The exploit has been released to the public and may be used for attacks.",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Apache HTTP Server"
-      ],
-      "references": [
-        "https://github.com/qwq-nm/CVE/tree/main/CVE36",
-        "https://vuldb.com/cve/CVE-2026-162938",
-        "https://vuldb.com/submit/1171379",
-        "https://vuldb.com/vuln/467977",
-        "https://vuldb.com/vuln/467977/cti"
-      ],
-      "published": "2026-12-31T18:19:39.393"
-    },
-    {
-      "id": "CVE-2026-163718",
-      "description": "evaluateControlChannel() in controlChannel/controlChannel.c (lines 102-131) in uFTP before 4.2.0 has a long loop because it retries non-blocking SSL_accept() on every main-loop iteration whenever a socket with tlsIsNegotiating == 1 is readable in select(), without distinguishing SSL_ERROR_WANT_READ/WRITE from peer TCP EOF (SSL_ERROR_ZERO_RETURN / 0-byte SSL_ERROR_SYSCALL). A remote unauthenticated attacker who sends AUTH TLS (receiving 234) and immediately closes the TCP socket makes select() re",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "OpenSSL"
-      ],
-      "references": [
-        "https://github.com/kingk85/uFTP/commit/3cceb67fe6f7aaad6ca6b90bf092b51ab220c766",
-        "https://github.com/kingk85/uFTP/releases/tag/v4.2.0",
-        "https://github.com/kingk85/uFTP/security/advisories/GHSA-vhm4-qfxx-62hg"
-      ],
-      "published": "2027-01-01T00:19:41.820"
-    },
-    {
-      "id": "CVE-2026-163720",
-      "description": "handleThreadReuse() in library/serverHelpers.c in uFTP before 4.2.0 has a race condition. It joins a prior data-channel worker thread only when workerData.threadHasBeenCreated == 1, but that flag is set asynchronously inside the spawned worker thread (connectionWorkerHandle() in dataChannel/dataChannel.c) after pthread_create() returns in parseCommandPasv/Epsv/Port/Eprt (ftpCommandElaborate.c). Pipelining back-to-back PASV/EPSV/PORT/EPRT commands in a single TCP segment spawns two concurrent wor",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "OpenSSL",
-        "ESET"
-      ],
-      "references": [
-        "https://github.com/kingk85/uFTP/commit/3cceb67fe6f7aaad6ca6b90bf092b51ab220c766",
-        "https://github.com/kingk85/uFTP/releases/tag/v4.2.0",
-        "https://github.com/kingk85/uFTP/security/advisories/GHSA-mr59-wr44-vcg6"
-      ],
-      "published": "2027-01-01T00:19:42.157"
-    },
-    {
-      "id": "CVE-2026-163744",
-      "description": "Needle before 2.9.2 and 3.5.2 contains an uncaught exception in send_request() and StreamDecoder that allows malicious servers to crash clients via inherited property names. Attackers can return Content-Encoding, Content-Type, or charset values of constructor to trigger a TypeError that terminates the requesting Node.js process.",
-      "cvss": {
-        "score": 7.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Node.js"
-      ],
-      "references": [
-        "https://github.com/tomas/needle/blob/v3.5.0/lib/decoder.js#L25-L36",
-        "https://github.com/tomas/needle/blob/v3.5.0/lib/needle.js#L604-L626",
-        "https://github.com/tomas/needle/commit/1b047ac9cd966e865f0bd995e65c767280d0716a",
-        "https://github.com/tomas/needle/commit/ab82c746eba011e243773b1b5e65c8e342e588e3",
-        "https://github.com/tomas/needle/security/advisories/GHSA-6h6v-wwpx-f4wr"
-      ],
-      "published": "2027-01-01T03:17:38.017"
-    },
-    {
-      "id": "CVE-2026-163044",
-      "description": "A flaw was found in glib-networking. The macOS OpenSSL TLS backend does not retain User or Admin domain kSecTrustSettingsResultDeny decisions when building the OpenSSL trust store, so a System keychain root CA that was explicitly distrusted can still be imported as a TLS trust anchor. An attacker who can present a certificate chain anchored by such a CA may cause applications using this backend to accept a connection that should have been rejected.",
-      "cvss": {
-        "score": 7.4,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "OpenSSL"
-      ],
-      "references": [
-        "https://access.redhat.com/security/cve/CVE-2026-163044",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2609569",
-        "https://gitlab.gnome.org/GNOME/glib-networking/-/work_items/245"
-      ],
-      "published": "2026-12-31T12:19:55.160"
-    },
-    {
-      "id": "CVE-2026-163730",
-      "description": "In uFTP before 4.2.0, resetWorkerData() in ftpData.c initializes workerData.socketConnection and passiveListeningSocket to 0 rather than -1, while workerCleanup() in dataChannel/dataChannel.c unconditionally closes those descriptor fields on worker teardown. A failed active-mode PORT data connection leaves passiveListeningSocket == 0 and calls close(0), freeing descriptor 0 so the next accepted victim control connection receives fd 0. A second failed data-worker teardown closes fd 0 underneath t",
-      "cvss": {
-        "score": 7.1,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:L",
-        "severity": "HIGH"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://github.com/kingk85/uFTP/commit/3cceb67fe6f7aaad6ca6b90bf092b51ab220c766",
-        "https://github.com/kingk85/uFTP/releases/tag/v4.2.0",
-        "https://github.com/kingk85/uFTP/security/advisories/GHSA-fcw5-jr4h-4wg2"
-      ],
-      "published": "2027-01-01T00:19:43.897"
+      "published": "2027-01-01T15:17:32.433"
     },
     {
       "id": "CVE-2026-159979",
@@ -285,11 +193,32 @@
       "published": "2027-01-01T11:17:43.367"
     },
     {
-      "id": "CVE-2026-159945",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bootstrapped Ventures WP Recipe Maker wp-recipe-maker allows Stored XSS.This issue affects WP Recipe Maker: from n/a before 20.0.3.",
+      "id": "CVE-2026-163895",
+      "description": "DeskcommCRM before 1.180.0 contains an incorrect authorization vulnerability in the Supabase idempotency_keys table that allows authenticated organization members to read other members' stored responses. Attackers can query the table directly through the PostgREST API, bypassing the organization-only idempotency_tenant policy, to read response_body data revealing message text sent by colleagues.",
       "cvss": {
         "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "MEDIUM"
+      },
+      "tier": 2,
+      "matchedProducts": [
+        "PostgreSQL"
+      ],
+      "references": [
+        "https://github.com/melgarafael/DeskcommCRM/blob/v1.177.0/supabase/baseline.sql#L4117",
+        "https://github.com/melgarafael/DeskcommCRM/commit/d97a5b39ad4b1755ad0f564325445647e05cde24",
+        "https://github.com/melgarafael/DeskcommCRM/pull/7306",
+        "https://github.com/melgarafael/DeskcommCRM/releases/tag/v1.180.0",
+        "https://www.vulncheck.com/advisories/CVE-2026-163895"
+      ],
+      "published": "2027-01-01T15:17:30.063"
+    },
+    {
+      "id": "CVE-2026-147263",
+      "description": "The Email Log plugin for WordPress is vulnerable to Stored Cross-Site Scripting via logged email content in all versions up to, and including, 2.64 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload is delivered through a public comment whose entity-encoded markup WordPress core decodes into the logged notification email, ",
+      "cvss": {
+        "score": 6.4,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
         "severity": "MEDIUM"
       },
       "tier": 2,
@@ -297,54 +226,41 @@
         "WordPress"
       ],
       "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-recipe-maker/vulnerability/wordpress-wp-recipe-maker-plugin-20-0-3-cross-site-scripting-xss-vulnerability?_s_id=cve"
+        "https://plugins.trac.wordpress.org/browser/email-log/tags/2.64/include/Core/EmailLogger.php#L69",
+        "https://plugins.trac.wordpress.org/browser/email-log/tags/2.64/include/Core/Request/LogListAction.php#L102",
+        "https://plugins.trac.wordpress.org/browser/email-log/tags/2.64/include/Core/UI/Page/LogListPage.php#L95",
+        "https://plugins.trac.wordpress.org/changeset/3885676/email-log",
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/6edbae4c-7940-432a-bb3a-33efda3facec?source=cve"
       ],
-      "published": "2026-12-31T12:19:51.103"
+      "published": "2027-01-01T20:18:33.643"
     },
     {
-      "id": "CVE-2026-159962",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in MainWP MainWP Child mainwp-child allows Stored XSS.This issue affects MainWP Child: from n/a before 6.5.2.",
+      "id": "CVE-2026-163884",
+      "description": "Onyx before 4.9.0 contains an authorization bypass vulnerability that allows authenticated users to copy other users' chat sessions through the POST /chat/seed-chat-session-from-slack endpoint. Attackers who know a victim's chat session UUID can duplicate it into their own account, bypassing owner and permission checks to read full conversations and attachments.",
       "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
         "severity": "MEDIUM"
       },
       "tier": 2,
       "matchedProducts": [
-        "WordPress"
+        "Slack"
       ],
       "references": [
-        "https://patchstack.com/database/wordpress/plugin/mainwp-child/vulnerability/wordpress-mainwp-child-plugin-6-5-2-cross-site-scripting-xss-vulnerability?_s_id=cve"
+        "https://github.com/onyx-dot-app/onyx/blob/v4.8.10/backend/onyx/db/chat.py#L282-L300",
+        "https://github.com/onyx-dot-app/onyx/blob/v4.8.10/backend/onyx/db/chat.py#L525-L545",
+        "https://github.com/onyx-dot-app/onyx/blob/v4.8.10/backend/onyx/server/query_and_chat/chat_backend.py#L1124-L1145",
+        "https://github.com/onyx-dot-app/onyx/commit/cb5d5477249e66823a54482eb5bbc511a524f850",
+        "https://github.com/onyx-dot-app/onyx/pull/13324"
       ],
-      "published": "2026-12-31T12:19:51.697"
+      "published": "2027-01-01T15:17:28.030"
     },
     {
-      "id": "CVE-2026-163632",
-      "description": "nginx-stream-upsync-module 1.0.0 before 1.4.0 contains an out-of-bounds write vulnerability in src/ngx_stream_upsync_module.c caused by unchecked lengths when copying Consul or etcd reply data. Attackers controlling the registry or the network path can send crafted replies overflowing the 3-byte status, sockaddr, or 1024-byte buffers to crash nginx workers.",
+      "id": "CVE-2026-52079",
+      "description": "Cesanta Mongoose before 7.22 has an RX descriptor handling flaw in the RW612 ENET driver. ENET_IRQHandler() does not re-own or advance RX descriptors for partial or errored frames, and thus a single malformed Ethernet frame can permanently stall the receive path until device reset, aka a denial of service.",
       "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Nginx"
-      ],
-      "references": [
-        "https://github.com/xiaokai-wang/nginx-stream-upsync-module/blob/v1.3.0/src/ngx_stream_upsync_module.c#L3409-L3421",
-        "https://github.com/xiaokai-wang/nginx-stream-upsync-module/commit/b16dc5adb121da06580872a814899574b07dad15",
-        "https://github.com/xiaokai-wang/nginx-stream-upsync-module/pull/50",
-        "https://github.com/xiaokai-wang/nginx-stream-upsync-module/releases/tag/v1.4.0",
-        "https://www.vulncheck.com/advisories/nginx-stream-upsync-module-1.0.0-before-1.4.0-out-of-bounds-write-via-ngx-stream-http-status"
-      ],
-      "published": "2026-12-31T19:18:38.670"
-    },
-    {
-      "id": "CVE-2026-163717",
-      "description": "parseCommandAuth() in ftpCommandElaborate.c in uFTP before 4.2.0 sometimes transmits cleartext data. It clears only login.userLoggedIn = 0 upon accepting AUTH TLS, without calling cleanLoginData() or resetting workerData, pbszIsSet, or dataChannelIsTls. Pre-TLS login fields (login.name, homePath, absolutePath, password, ownerShip) and pre-TLS data-channel endpoints established via PORT/EPRT or PASV/EPSV (ftpCommandElaborate.c; dataChannel/dataChannel.c accept() without peer-IP binding) survive t",
-      "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
         "severity": "MEDIUM"
       },
       "tier": 2,
@@ -352,207 +268,13 @@
         "ESET"
       ],
       "references": [
-        "https://github.com/kingk85/uFTP/commit/3cceb67fe6f7aaad6ca6b90bf092b51ab220c766",
-        "https://github.com/kingk85/uFTP/releases/tag/v4.2.0",
-        "https://github.com/kingk85/uFTP/security/advisories/GHSA-fcx4-3frv-96wj"
+        "https://github.com/cesanta/mongoose/releases/tag/7.22"
       ],
-      "published": "2027-01-01T00:19:41.440"
+      "published": "2027-01-02T03:18:33.200"
     },
     {
-      "id": "CVE-2026-163728",
-      "description": "processListNlst() in dataChannel/dataChannel.c, writeListDataInfoToSocket() in ftpData.c, and workerCleanup() / resetWorkerData() (ftpData.c) in uFTP before 4.2.0 allocate the entire directory entry list in workerData.memoryTable and free entries only upon normal transfer completion. If a client initiates LIST or NLST without reading the data socket (blocking the worker in write()) and cancels via ABOR, QUIT, or TCP disconnect, thread cancellation runs workerCleanup() / resetWorkerData() without",
-      "cvss": {
-        "score": 6.5,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://github.com/kingk85/uFTP/commit/3cceb67fe6f7aaad6ca6b90bf092b51ab220c766",
-        "https://github.com/kingk85/uFTP/releases/tag/v4.2.0",
-        "https://github.com/kingk85/uFTP/security/advisories/GHSA-xh88-8gfg-68rp"
-      ],
-      "published": "2027-01-01T00:19:43.557"
-    },
-    {
-      "id": "CVE-2026-162765",
-      "description": "A vulnerability was identified in Dataelement BiSheng 2.6.0-fix2/2.6.0-fix3/3.0.0/3.0.1/3.0.2. The impacted element is the function amget of the file src/backend/bisheng/core/cache/redis_conn.py of the component Linsight Workbench file-parsing-status Endpoint. Such manipulation of the argument file_ids leads to deserialization. The attack may be launched remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any ",
-      "cvss": {
-        "score": 6.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Redis"
-      ],
-      "references": [
-        "https://github.com/dataelement/bisheng/",
-        "https://github.com/dataelement/bisheng/issues/2940",
-        "https://raw.githubusercontent.com/ybyu-ieu/agent-security-advisories/main/bisheng/bisheng-2.6.0-fix2-redis-pickle-deserialization.md",
-        "https://vuldb.com/cve/CVE-2026-162765",
-        "https://vuldb.com/submit/1154069"
-      ],
-      "published": "2026-12-31T14:19:18.540"
-    },
-    {
-      "id": "CVE-2026-163638",
-      "description": "pigallery2 before 4.0.0 contains a mass assignment vulnerability in UserManager.createUser() that allows authenticated Admins to modify higher-privileged accounts by supplying an id in PUT /user. Attackers can submit a Developer account id to reset its password, rename it, and downgrade its role, taking over or locking out that account.",
-      "cvss": {
-        "score": 6.0,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:H/A:L",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://github.com/bpatrik/pigallery2/blob/3.8.0/src/backend/middlewares/user/UserMWs.ts#L13-L36",
-        "https://github.com/bpatrik/pigallery2/blob/3.8.0/src/backend/model/database/UserManager.ts#L55-L73",
-        "https://github.com/bpatrik/pigallery2/commit/7c0ae08da29f7a35f497bdbe793735c37c8668ba",
-        "https://github.com/bpatrik/pigallery2/releases/tag/4.0.0",
-        "https://github.com/bpatrik/pigallery2/security/advisories/GHSA-26c6-3qgc-pvqr"
-      ],
-      "published": "2026-12-31T19:18:39.887"
-    },
-    {
-      "id": "CVE-2026-163712",
-      "description": "@green-tea/core before 26.11.0-rc.2 on Node.js does not bound slow request headers, allowing unauthenticated remote attackers to exhaust connections and cause a denial of service when the server is exposed without a connection-limiting proxy.",
-      "cvss": {
-        "score": 5.9,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Node.js"
-      ],
-      "references": [
-        "https://github.com/Expressive-Tea/green-tea/releases/tag/v26.11.0-rc.2",
-        "https://github.com/Expressive-Tea/green-tea/security/advisories/GHSA-g96c-wq2v-87vc"
-      ],
-      "published": "2026-12-31T23:18:17.637"
-    },
-    {
-      "id": "CVE-2026-163713",
-      "description": "@green-tea/core before 26.11.0-rc.2 on Node.js does not bound half-open WebSocket connections, allowing unauthenticated remote attackers to exhaust connections and cause a denial of service when the server is exposed without a connection-limiting proxy.",
-      "cvss": {
-        "score": 5.9,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "Node.js"
-      ],
-      "references": [
-        "https://github.com/Expressive-Tea/green-tea/releases/tag/v26.11.0-rc.2",
-        "https://github.com/Expressive-Tea/green-tea/security/advisories/GHSA-g96c-wq2v-87vc"
-      ],
-      "published": "2026-12-31T23:18:17.800"
-    },
-    {
-      "id": "CVE-2026-163726",
-      "description": "parseCommandCcc() in ftpCommandElaborate.c in uFTP before 4.2.0 allows a downgrade. It shuts down control-channel TLS via SSL_shutdown() and sets tlsIsEnabled = 0 without resetting or freezing pbszIsSet and dataChannelIsTls, while parseCommandProt() checks only pbszIsSet == 1 rather than requiring an encrypted control connection. After a client transitions the control channel to plaintext via CCC (RFC 4217 Section 5), an on-path attacker on the cleartext control stream can inject 'PROT C' (recei",
-      "cvss": {
-        "score": 5.9,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://github.com/kingk85/uFTP/commit/3cceb67fe6f7aaad6ca6b90bf092b51ab220c766",
-        "https://github.com/kingk85/uFTP/releases/tag/v4.2.0",
-        "https://github.com/kingk85/uFTP/security/advisories/GHSA-pq72-grf4-5wqw"
-      ],
-      "published": "2027-01-01T00:19:43.220"
-    },
-    {
-      "id": "CVE-2026-138526",
-      "description": "Insertion of Sensitive Information Into Sent Data vulnerability in WPExperts All In One Login change-wp-admin-login allows Retrieve Embedded Sensitive Data.This issue affects All In One Login: from n/a before 2.6.0.",
-      "cvss": {
-        "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/change-wp-admin-login/vulnerability/wordpress-all-in-one-login-plugin-2-6-0-sensitive-data-exposure-vulnerability?_s_id=cve"
-      ],
-      "published": "2026-12-31T12:19:42.983"
-    },
-    {
-      "id": "CVE-2026-159908",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Themeum WP Crowdfunding wp-crowdfunding allows Code Injection.This issue affects WP Crowdfunding: from n/a before 2.3.0.",
-      "cvss": {
-        "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://patchstack.com/database/wordpress/plugin/wp-crowdfunding/vulnerability/wordpress-wp-crowdfunding-plugin-2-3-0-content-injection-vulnerability-2?_s_id=cve"
-      ],
-      "published": "2026-12-31T12:19:50.293"
-    },
-    {
-      "id": "CVE-2026-162758",
-      "description": "A weakness has been identified in TOTOLINK A3700R 9.1.2u.6322_20220609. Affected by this vulnerability is the function getSysStatusCfg of the file /www/cgi-bin/cstecgi.cgi. This manipulation of the argument topicurl causes missing authentication. The attack is possible to be carried out remotely. The exploit has been made available to the public and could be used for attacks.",
-      "cvss": {
-        "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "sysstat"
-      ],
-      "references": [
-        "https://hackmd.io/ajnUZgetTP2KFZIhFFP_UQ",
-        "https://vuldb.com/cve/CVE-2026-162758",
-        "https://vuldb.com/submit/1143730",
-        "https://vuldb.com/vuln/467798",
-        "https://vuldb.com/vuln/467798/cti"
-      ],
-      "published": "2026-12-31T13:17:49.737"
-    },
-    {
-      "id": "CVE-2026-163737",
-      "description": "Simple CAPTCHA with Cloudflare Turnstile WordPress plugin before 1.46.1 contains a race condition that allows unauthenticated attackers to reuse verified tokens via non-atomic transient checks. Attackers can send concurrent Forminator, Easy Digital Downloads checkout, or MemberPress submissions with one solved token to get multiple submissions accepted.",
-      "cvss": {
-        "score": 5.3,
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-        "severity": "MEDIUM"
-      },
-      "tier": 2,
-      "matchedProducts": [
-        "WordPress"
-      ],
-      "references": [
-        "https://github.com/ElliotSowersby/simple-cloudflare-turnstile/blob/2de7949d770c828540f7ee624676db30c80085ea/inc/integrations/forms/forminator.php#L160-L167",
-        "https://github.com/ElliotSowersby/simple-cloudflare-turnstile/blob/2de7949d770c828540f7ee624676db30c80085ea/inc/verification.php#L60-L80",
-        "https://github.com/ElliotSowersby/simple-cloudflare-turnstile/commit/2bd6d17a3eff7cb078799f9c571bd1f8e9d4c5cb",
-        "https://wordpress.org/plugins/simple-cloudflare-turnstile/#developers",
-        "https://www.vulncheck.com/advisories/CVE-2026-163737"
-      ],
-      "published": "2027-01-01T03:17:36.610"
-    },
-    {
-      "id": "CVE-2026-163634",
-      "description": "Warracker before 1.1.0 contains an insufficient verification vulnerability in the OIDC callback in backend/oidc_handler.py that overwrites linked account emails without checking email_verified. Attackers controlling their identity provider email can set a case variant of another user's email to collide in password reset lookups or trigger repeated login failures.",
+      "id": "CVE-2026-163963",
+      "description": "ClassicPress 2.6.0 before 2.8.0 contains an authorization bypass vulnerability in the wp-admin/revisions-list.php bulk-delete action that allows authenticated Contributors to delete other users' revisions. Attackers can supply their own draft as post_parent with foreign revision_ids[] values, since ownership is never verified, to permanently delete revision history of posts they cannot edit.",
       "cvss": {
         "score": 4.3,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
@@ -560,23 +282,23 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "ESET"
+        "WordPress"
       ],
       "references": [
-        "https://github.com/sassanix/Warracker/blob/1.0.9/backend/oidc_handler.py#L251-L268",
-        "https://github.com/sassanix/Warracker/commit/e912d23cc2a53c8d51bba5bc8164a7717fbb40ff",
-        "https://github.com/sassanix/Warracker/releases/tag/1.1.0",
-        "https://github.com/sassanix/Warracker/security/advisories/GHSA-vgmm-hpcp-9cw9",
-        "https://www.vulncheck.com/advisories/warracker-before-1.1.0-unverified-email-overwrite-via-oidc-callback"
+        "https://github.com/ClassicPress/ClassicPress-release/releases/tag/2.8.0",
+        "https://github.com/ClassicPress/ClassicPress/blob/14f3a9d2d253cc6f768b3c6fb83608709631f971/src/wp-admin/includes/class-cp-post-revisions-list-table.php#L136-L144",
+        "https://github.com/ClassicPress/ClassicPress/blob/14f3a9d2d253cc6f768b3c6fb83608709631f971/src/wp-admin/revisions-list.php#L19-L21",
+        "https://github.com/ClassicPress/ClassicPress/commit/8ac30b33c9c30d5c53bd73a69407809a5e75dfd9",
+        "https://github.com/ClassicPress/ClassicPress/security/advisories/GHSA-5fv2-259g-m524"
       ],
-      "published": "2026-12-31T19:18:39.100"
+      "published": "2027-01-01T18:19:19.660"
     },
     {
-      "id": "CVE-2026-163483",
-      "description": "SlowBooks Pro 2026 before 2.9.2 contains a race condition vulnerability that allows authenticated users to over-apply payments because create_batch_payment() and create_bill_payment() check balance_due without row locks. Attackers with payment entry rights can send concurrent payment requests against the same invoice or bill on PostgreSQL deployments to drive balance_due negative and mark documents paid.",
+      "id": "CVE-2026-163908",
+      "description": "Modoboa 2.14.0 before 2.14.2 contains an authorization bypass vulnerability in WritableAccountSerializer.validate_aliases() that lets domain administrators modify inaccessible aliases by altering letter case. On PostgreSQL or SQLite deployments, attackers can submit /api/v2/accounts/ requests with case-varied alias entries to add their mailbox as a recipient and receive copies of mail.",
       "cvss": {
-        "score": 3.1,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N",
+        "score": 3.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:L/A:N",
         "severity": "LOW"
       },
       "tier": 3,
@@ -584,57 +306,17 @@
         "PostgreSQL"
       ],
       "references": [
-        "https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/blob/v2.9.1/app/routes/batch_payments.py#L81-L102",
-        "https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/commit/99cfc94d9ab071f08a80ede9097aeb9bb14397b0",
-        "https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/releases/tag/v2.9.2",
-        "https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/security/advisories/GHSA-rm5h-555g-vpjj",
-        "https://www.vulncheck.com/advisories/slowbooks-pro-2026-before-2.9.2-race-condition-via-create-batch-payment-and-create-bill-payment"
+        "https://github.com/modoboa/modoboa/blob/2.14.1/modoboa/admin/api/v2/serializers.py#L719-L736",
+        "https://github.com/modoboa/modoboa/commit/91670b26aa753f0b7bd5d6a65ee0059a5b010984",
+        "https://github.com/modoboa/modoboa/releases/tag/2.14.2",
+        "https://github.com/modoboa/modoboa/security/advisories/GHSA-wx2x-42h4-xp9v",
+        "https://www.vulncheck.com/advisories/CVE-2026-163908"
       ],
-      "published": "2026-12-31T13:17:58.523"
+      "published": "2027-01-01T15:17:32.633"
     },
     {
-      "id": "CVE-2026-163732",
-      "description": "In uFTP before 4.3.0, parseCommandRest() and parseCommandRetr() in ftpCommandElaborate.c, together with processCommand() in controlChannel/controlChannel.c and processRetr() in dataChannel/dataChannel.c fail to clear workerData.retrRestartAtByte when a RETR command fails with '425 Use PORT or PASV first' or '550 Failed to open file'. Because isTransferCommand() exempts RETR from the generic non-transfer reset and processRetr() resets the offset only after writeRetrFile() succeeds, a failed RETR ",
-      "cvss": {
-        "score": 3.1,
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N",
-        "severity": "LOW"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://github.com/kingk85/uFTP/commit/30b2704c1111c953e2b4c1958dc58246687339e4",
-        "https://github.com/kingk85/uFTP/releases/tag/v4.3.0",
-        "https://github.com/kingk85/uFTP/security/advisories/GHSA-pfj7-7mpp-q9cv"
-      ],
-      "published": "2027-01-01T00:19:44.390"
-    },
-    {
-      "id": "CVE-2026-163696",
-      "description": "OpenPanel before 3.35.5 contains a sensitive information exposure vulnerability because log redaction checks only object keys, leaving __path, __referrer and other payload values unsanitized. Anyone with log read access can obtain visitor IP addresses, user agents and custom properties, plus password-reset tokens and OAuth codes carried in tracked URLs.",
-      "cvss": {
-        "score": 2.3,
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:L/I:N/A:N",
-        "severity": "LOW"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "ESET"
-      ],
-      "references": [
-        "https://github.com/Openpanel-dev/openpanel/blob/v3.30.0/packages/core/src/http/context.ts#L130",
-        "https://github.com/Openpanel-dev/openpanel/blob/v3.30.0/packages/core/src/modules/ingest/src/incoming-event-handler.ts#L237",
-        "https://github.com/Openpanel-dev/openpanel/commit/46048aa250726f57cad82b666c2bbcd849db441d",
-        "https://github.com/Openpanel-dev/openpanel/security/advisories/GHSA-5rf8-m9r9-c9ch",
-        "https://www.vulncheck.com/advisories/openpanel-before-3.35.5-sensitive-information-in-logs-via-track-request-bodies"
-      ],
-      "published": "2026-12-31T22:19:19.057"
-    },
-    {
-      "id": "CVE-2026-163565",
-      "description": "The unoserver_launcher.py component in pandora-analysis/pandora (version 1.14.1 per supplied context) fails to recover when the LibreOffice subprocess terminates unexpectedly. The _to_run_forever method, which is responsible for maintaining the service lifecycle, was implemented as a no-op (ellipsis body). As a result, when the underlying AbstractManager.run loop observed that the LibreOffice process had exited, the service stopped permanently instead of restarting the document converter. Becaus",
+      "id": "CVE-2026-132052",
+      "description": "The WCFM  WordPress plugin before 1.6.4 does not check that an order belongs to the requesting vendor before returning or adding order notes through its REST API, allowing any Store Vendor to read the notes of every order in the marketplace, including private notes, and to add notes, including customer notes that are emailed to the order's customer, to orders belonging to other vendors.",
       "cvss": {
         "score": null,
         "vector": null,
@@ -642,434 +324,12 @@
       },
       "tier": 3,
       "matchedProducts": [
-        "LibreOffice"
+        "WordPress"
       ],
       "references": [
-        "https://github.com/pandora-analysis/pandora/commit/3e518fd1177384d653dab74cfcd5bdee1da07d70"
+        "https://wpscan.com/vulnerability/d142c9ea-a044-45fe-b496-193b02c32cbe/"
       ],
-      "published": "2026-12-31T15:18:10.180"
-    },
-    {
-      "id": "CVE-2026-130881",
-      "description": "Cpanel::JSON::XS versions from 3.0103 before 4.82 for Perl read outside the incremental buffer when the saved parse position underflows in incr_parse.\n\nThe incremental parser scans ahead for the end of a value and saves that position. After the value is decoded, the number of bytes the decoder consumed is subtracted from it. With allow_tags, whitespace after the closing parenthesis of a tag ends the scan before the tagged value is complete. With allow_barekey, which relaxed also sets, a closing ",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/bfc4a03b60cdad522aa5dbfff901cecd9710f02c.patch",
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/e04d217a8f8d73770a4e96a97b11564e9f4a04bf.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.82/changes"
-      ],
-      "published": "2026-12-31T20:19:12.073"
-    },
-    {
-      "id": "CVE-2026-130882",
-      "description": "Cpanel::JSON::XS versions from 4.13 before 4.82 for Perl write past the output buffer when encoding an integer as JSON_TYPE_FLOAT with allow_bignum in encode_sv.\n\nWith allow_bignum, a value encoded as JSON_TYPE_FLOAT that is not already a floating-point number is converted with Math::BigFloat. Space is reserved for its digits and a terminating NUL only. When the digits contain no \".\" or exponent, \".0\" and a NUL are appended, which can extend past the end of the heap buffer.",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/03131803fd9115a0fda873393333fe7b6ec5eb84.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.82/changes"
-      ],
-      "published": "2026-12-31T20:19:12.200"
-    },
-    {
-      "id": "CVE-2026-130883",
-      "description": "Cpanel::JSON::XS versions from 4.42 before 4.82 for Perl crash when encoding a reference to a scalar other than 0 or 1 as JSON_TYPE_BOOL in encode_bool.\n\nA reference to a scalar that is neither 0 nor 1 is rejected with an error. The error message is built from the package of the referenced scalar without checking that it is blessed. For an unblessed scalar the field read as the package holds unrelated data, and it is dereferenced.\n\nThe process crashes instead of raising an error the caller can c",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/97a968275cd2dbcab34fa7c0efc3676ac8fdd2ae.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.82/changes"
-      ],
-      "published": "2026-12-31T20:19:12.313"
-    },
-    {
-      "id": "CVE-2026-131931",
-      "description": "Cpanel::JSON::XS versions before 4.82 for Perl negate the most negative integer when decoding it in decode_num.\n\nA negative integer is parsed as an unsigned magnitude, converted to a signed integer and negated. For the most negative integer, -9223372036854775808 with 64-bit integers, the converted value cannot be negated without signed overflow, which is undefined behaviour in C.\n\nNo incorrect result was observed.",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/d4d590566991635471727f84d6a3d97fbf7aac4f.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.82/changes"
-      ],
-      "published": "2026-12-31T20:19:12.423"
-    },
-    {
-      "id": "CVE-2026-131932",
-      "description": "Cpanel::JSON::XS versions before 4.82 for Perl leak the arrays and hashes enclosing an object when a filter callback dies in decode_av and decode_hv.\n\nA filter_json_object or filter_json_single_key_object callback runs when an object has been decoded, while the arrays and hashes around it are still being decoded. Those containers are referenced only from local C variables, so a callback that dies skips their release and the partly decoded document stays allocated.\n\nEach rejected document leaks d",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/b2778112f72df892550cdf0af1916404cf9cae59.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.82/changes"
-      ],
-      "published": "2026-12-31T20:19:12.533"
-    },
-    {
-      "id": "CVE-2026-131933",
-      "description": "Cpanel::JSON::XS versions from 4.20 before 4.81 for Perl leak the copied keys of a tied hash when a value croaks during canonical encoding in encode_hv.\n\nWith canonical, the entries of a tied hash are copied before they are sorted, and each copy is freed only after its value has been encoded. When encoding a value croaks, for example in a TO_JSON or FREEZE method or a \"\" overload, the copies for the remaining keys are never freed.\n\nA process that catches the error and keeps running leaks memory ",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/9ac2de9e05c359c972cc88b331b61b5724c254b3.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.81/changes"
-      ],
-      "published": "2026-12-31T20:19:12.640"
-    },
-    {
-      "id": "CVE-2026-131934",
-      "description": "Cpanel::JSON::XS versions before 4.82 for Perl leak the partial string when a string longer than 16384 bytes fails to decode in _decode_str.\n\nA string is decoded through a 16384-byte buffer, and a longer one is accumulated in a new scalar. An error later in the string, such as a control character, an invalid escape, malformed UTF-8 or the end of input, returns without freeing that scalar. This happens with default options.\n\nA process that keeps running after a failed decode retains the string of",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/c70fe313d4489101d4acc2dc96a305a44908de77.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.82/changes"
-      ],
-      "published": "2026-12-31T20:19:12.743"
-    },
-    {
-      "id": "CVE-2026-131936",
-      "description": "Cpanel::JSON::XS versions before 4.84 for Perl allow memory exhaustion by encoding exponent notation as full decimal digits under allow_bignum with JSON_TYPE_INT or JSON_TYPE_STRING in encode_sv.\n\nWith allow_bignum, a JSON number with a fraction or exponent decodes to a Math::BigFloat, which stores the exponent separately and so decodes cheaply. Encoding it as JSON_TYPE_INT or JSON_TYPE_STRING writes the plain decimal form with one digit per unit of exponent. The 15-byte text {\"n\":1e1000000} enc",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/0a8315374b2df2253d1eb26634e9b272bb2dfca8.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.84/changes",
-        "https://www.cve.org/CVERecord?id=CVE-2026-110676"
-      ],
-      "published": "2026-12-31T20:19:12.850"
-    },
-    {
-      "id": "CVE-2026-131937",
-      "description": "Cpanel::JSON::XS versions before 4.82 for Perl stop returning values and buffer all further input after a NUL byte in incr_parse.\n\nThe incremental parser treats a NUL byte as the end of the buffered input and waits for more. A NUL byte that is followed by more input is never passed, so every later call stops at the same byte, returns no value and raises no error. This happens with default options.\n\nAll input after the NUL byte is kept in the buffer, so a peer that sends one NUL byte stalls the p",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/e2453f2fd39db69abc9596de579f8866784be73b.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.82/changes",
-        "https://www.cve.org/CVERecord?id=CVE-2026-110678"
-      ],
-      "published": "2026-12-31T20:19:12.957"
-    },
-    {
-      "id": "CVE-2026-134876",
-      "description": "Cpanel::JSON::XS versions from 3.0222 before 4.83 for Perl leak a scalar on every decode of input that starts with a UTF-16 or UTF-32 byte order mark in decode_bom.\n\nInput that starts with a UTF-16 or UTF-32 byte order mark is converted with Encode::decode before it is parsed. The encoding name passed to Encode::decode is allocated on each call and never freed. This happens with default options and before parsing, so rejected documents leak as well.\n\nA process that keeps decoding such input grow",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/09e88848d786d65f2e73b428823a7fedc246529f.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.83/changes"
-      ],
-      "published": "2026-12-31T20:19:13.060"
-    },
-    {
-      "id": "CVE-2026-134877",
-      "description": "Cpanel::JSON::XS versions from 3.0103 before 4.83 for Perl leak the arrays and hashes enclosing a tagged value when its THAW method dies in decode_av and decode_hv.\n\nWith allow_tags, a tagged value is passed to its class's THAW method while the arrays and hashes around it are still being decoded. Those containers are referenced only from local C variables, so a THAW that dies skips their release and the partly decoded document stays allocated.\n\nEach rejected document leaks data of a size the sen",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/5846ccfb31c17d24e11d964e16d07d1031c36c2e.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.83/changes",
-        "https://www.cve.org/CVERecord?id=CVE-2026-110685"
-      ],
-      "published": "2026-12-31T20:19:13.163"
-    },
-    {
-      "id": "CVE-2026-134878",
-      "description": "Cpanel::JSON::XS versions before 4.83 for Perl leak the key of every enclosing object member when a filter callback or THAW method dies in decode_hv.\n\nA quoted key of 24 or more bytes, or one containing a non-ASCII byte or an escape sequence, is decoded into a new scalar, as is every key under allow_singlequote. That scalar is held only in a local C variable while the member's value is decoded. When a filter_json_object or filter_json_single_key_object callback, or with allow_tags a THAW method,",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/10070c516060939048f588aeede2e97507eb3683.patch",
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/5846ccfb31c17d24e11d964e16d07d1031c36c2e.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.83/changes"
-      ],
-      "published": "2026-12-31T20:19:13.270"
-    },
-    {
-      "id": "CVE-2026-134879",
-      "description": "Cpanel::JSON::XS versions from 4.80 before 4.83 for Perl leak a string copy or an overloaded object when a stringified value cannot be encoded in encode_stringify.\n\nencode_stringify writes a value in its string form, for example a scalar reference under allow_stringify or an object with a \"\" overload. It takes a copy of the string, and for an array or hash object an extra reference to the object, and releases both only after the string is encoded. Encoding croaks on a string it cannot represent,",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/51958294011fac4fdf6528be565fd126c290e783.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.83/changes",
-        "https://www.cve.org/CVERecord?id=CVE-2026-110684"
-      ],
-      "published": "2026-12-31T20:19:13.377"
-    },
-    {
-      "id": "CVE-2026-163595",
-      "description": "Cpanel::JSON::XS versions from 4.43 before 4.44 for Perl hang and read out of bounds when sorting non-ASCII Latin-1 keys during canonical encoding in utf16_cmp.\n\nWith canonical, a hash with any key above U+00FF has all its keys compared as UTF-8. A decoded key in the range U+0080 to U+00FF is stored as Latin-1 bytes, which are malformed UTF-8. A malformed sequence is reported as the largest unsigned length, which the test for it does not catch, so the cursor moves backwards and the remaining len",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/c4cf912fdba3cf2650731b1c46846fabbf98f728.patch",
-        "https://github.com/rurban/Cpanel-JSON-XS/issues/252",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.44/changes"
-      ],
-      "published": "2026-12-31T20:19:14.403"
-    },
-    {
-      "id": "CVE-2026-163596",
-      "description": "Cpanel::JSON::XS versions from 4.80 before 4.84 for Perl accept a hash or array for a field declared Str in decode_and_validate.\n\ndecode_and_validate checks the decoded structure against a schema. For a scalar field, a value that is a reference is classified as a string, so a nested object or array passes a field declared Str. Int and Bool fields reject it.\n\nExample:\n\n  my $json = Cpanel::JSON::XS->new;\n  $json->decode_and_validate(\n    '{ \"name\": { \"$ne\": \"\" } }', { name => 'Str' });\n  # return",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/0a8315374b2df2253d1eb26634e9b272bb2dfca8.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.84/changes"
-      ],
-      "published": "2026-12-31T20:19:14.513"
-    },
-    {
-      "id": "CVE-2026-163597",
-      "description": "Cpanel::JSON::XS versions before 4.84 for Perl return two values in list context when decoding input with a UTF-16 or UTF-32 byte order mark in decode_bom.\n\nInput that starts with a UTF-16 or UTF-32 byte order mark is converted with Encode::decode before it is parsed. The converted text is left on the Perl stack, so in list context decode_json, decode and decode_prefix return it ahead of the decoded value. This happens with default options.\n\nExample:\n\n  my $body = Encode::encode(\"UTF-16\", '{\"rol",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/0a8315374b2df2253d1eb26634e9b272bb2dfca8.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.84/changes"
-      ],
-      "published": "2026-12-31T20:19:14.613"
-    },
-    {
-      "id": "CVE-2026-163598",
-      "description": "Cpanel::JSON::XS versions before 4.84 for Perl release attacker-chosen pointers from a forged object in DESTROY.\n\nA Cpanel::JSON::XS object is a blessed scalar holding a C struct. Methods accept any scalar blessed into the class as that struct, at most checking a magic number stored in the same bytes. DESTROY then releases pointers read from it. Storable and Sereal recreate a blessed scalar from serialized bytes, and DESTROY runs when the result goes out of scope.\n\nAn attacker whose data is dese",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/0a8315374b2df2253d1eb26634e9b272bb2dfca8.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.84/changes"
-      ],
-      "published": "2026-12-31T20:19:14.713"
-    },
-    {
-      "id": "CVE-2026-163599",
-      "description": "Cpanel::JSON::XS versions before 4.84 for Perl allow memory exhaustion by copying keys on every sort comparison during canonical encoding in he_cmp_slow.\n\nWith canonical, a hash with a UTF-8 key, such as any decoded key above U+00FF, has both keys copied into temporary scalars on every sort comparison. The copies are freed only after the sort. A decoded 2.6 MB document of 200000 short keys and one such key takes 506 MB to encode.\n\nUntrusted JSON decoded and encoded again with canonical can exhau",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/0a8315374b2df2253d1eb26634e9b272bb2dfca8.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.84/changes"
-      ],
-      "published": "2026-12-31T20:19:14.810"
-    },
-    {
-      "id": "CVE-2026-163600",
-      "description": "Cpanel::JSON::XS versions before 4.84 for Perl leak the tag of a tagged value when decoding its value dies in decode_tag.\n\nWith allow_tags, a tag is decoded first and held only in a local C variable while its value is decoded. When decoding the value dies, for example in the THAW method of a nested tagged value, the tag is never freed. Version 4.80 added the release for a tag whose own THAW method dies.\n\nA tag can be any JSON string, so each rejected document leaks data of a size the sender choo",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/0a8315374b2df2253d1eb26634e9b272bb2dfca8.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.84/changes",
-        "https://www.cve.org/CVERecord?id=CVE-2026-110685"
-      ],
-      "published": "2026-12-31T20:19:14.910"
-    },
-    {
-      "id": "CVE-2026-163601",
-      "description": "Cpanel::JSON::XS versions before 4.84 for Perl leave a decoder in utf8 mode after a document with a byte order mark fails to decode in decode_json.\n\nA byte order mark at the start of the input turns on utf8 on the decoder for that call, and it is turned off again only when decoding succeeds. A document that fails after the mark leaves a decoder created without utf8 expecting UTF-8 octets on every later call. This happens with default options.\n\nExample:\n\n  my $json = Cpanel::JSON::XS->new;\n  eval",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/0a8315374b2df2253d1eb26634e9b272bb2dfca8.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.84/changes"
-      ],
-      "published": "2026-12-31T20:19:15.017"
-    },
-    {
-      "id": "CVE-2026-163602",
-      "description": "Cpanel::JSON::XS versions before 4.84 for Perl free a buffer twice when appending to incremental text shared with a copy in incr_parse.\n\nOn Perl 5.20 and later, copying the value of incr_text shares the parser's buffer copy-on-write. New input is appended to that buffer in place, without first taking a private copy. When the terminating NUL lands on the last byte of the buffer it overwrites the copy-on-write reference count, and the buffer is freed twice.\n\nA sender who controls the length of the",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/0a8315374b2df2253d1eb26634e9b272bb2dfca8.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.84/changes"
-      ],
-      "published": "2026-12-31T20:19:15.117"
-    },
-    {
-      "id": "CVE-2026-163621",
-      "description": "Cpanel::JSON::XS versions from 3.0206 before 3.0223 for Perl execute text from a JSON document as Perl code under allow_bignum in decode_num.\n\nWith allow_bignum, a number with a fraction or exponent, or an integer too long for a native type, becomes a Math::BigFloat or Math::BigInt through an evaluated Perl statement. The statement takes the input from the number to the end of the document, not the number alone. A JSON string later in the document can close its string literal, and the text after",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/6c20c8106bc76162cf84347771e7d357813fe7a6.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-3.0223/changes"
-      ],
-      "published": "2026-12-31T20:19:15.220"
-    },
-    {
-      "id": "CVE-2026-163622",
-      "description": "Cpanel::JSON::XS versions before 4.84 for Perl produce malformed UTF-8 from a string mixing byte escapes with non-ASCII characters under binary in _decode_str.\n\nWith binary, a \\xHH or octal escape is decoded to a single raw byte. When the same string also contains a non-ASCII character, the result is flagged as UTF-8, so an escaped byte above 0x7f becomes an invalid sequence in it.\n\nEncoding the decoded data again without binary dies with a malformed UTF-8 error.",
-      "cvss": {
-        "score": null,
-        "vector": null,
-        "severity": "UNKNOWN"
-      },
-      "tier": 3,
-      "matchedProducts": [
-        "cPanel"
-      ],
-      "references": [
-        "https://github.com/rurban/Cpanel-JSON-XS/commit/0a8315374b2df2253d1eb26634e9b272bb2dfca8.patch",
-        "https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.84/changes"
-      ],
-      "published": "2026-12-31T20:19:15.330"
+      "published": "2027-01-02T06:18:03.377"
     }
   ]
 }
